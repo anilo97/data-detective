@@ -1,0 +1,198 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPDAC 데이터 탐구 과정 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8f9;color:#18344a;font:16px/1.5 Pretendard,system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:clamp(10px,2vw,22px)}
+header,.actions,.right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:14px}header b,.tag{color:#00776d;letter-spacing:1px;font-size:14px}header b{border-left:5px solid;padding-left:9px}
+.right{margin-left:auto}button,a,input{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}
+.right button,a,.btn,input{border:1px solid #ccdce0;background:#fff;border-radius:8px;padding:5px 11px;font-size:14px;font-weight:600}
+button:hover,a:hover{background:#e1f3ef}button:focus-visible,a:focus-visible{outline:3px solid #da8749;outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#e3ecef;border-radius:12px;padding:4px}
+nav button{border:none;background:transparent;display:grid;align-content:center;border-radius:9px;font-weight:700;line-height:1.35;padding:10px 0;gap:3px}
+nav button>span{color:#00776d;font-size:14px}nav [aria-pressed=true]{background:#18344a;color:white}nav [aria-pressed=true]>span{color:#9be6d9}
+section{border:1px solid #dbe4e8;background:white;border-radius:14px;padding:18px 22px;margin:12px 0}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,2.5vw,26px);letter-spacing:-.035em;line-height:1.35}h2{font-size:18px;margin:6px 0}
+small,.sub{color:#506777;font-size:14px}small{display:block;margin-top:7px}.actions{margin:10px 0}
+.lead{margin:5px 0 14px;color:#435f74}
+.hint{background:#e0f3ef;color:#10564f;border-radius:10px;padding:12px 16px}
+.hint b{display:inline-block;margin-right:12px}
+.display{min-height:236px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.forecast,.split{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;background:#eff5f7;border-radius:12px;padding:18px 0}
+.forecast div+div{border-left:1px solid #cadce2}
+strong{display:block;font-size:clamp(23px,3.2vw,32px);line-height:1.3}
+.big{text-align:center;font-size:clamp(18px,2.3vw,22px);font-weight:700}
+em{color:#00776d;font-style:normal}
+.plan{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;border-bottom:1px solid #dbe4e8;padding:10px 0}
+.plan b{color:#00776d}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+th,td{padding:4px 2px;border-bottom:1px solid #e4ebef}
+th{color:#476075;font-size:14px}.rain{background:#e5f6f1;color:#005f57;font-weight:700}
+.legend{display:flex;gap:16px;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.fan{color:#ac471a}.legend span:before,.legend em:before{content:"";display:inline-block;background:currentColor;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.bar{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;font-size:14px}
+.line{display:flex;gap:7px;align-items:center;font-weight:700;line-height:1.3;color:#006e66}
+.line+.line{color:#ac471a;margin-top:3px}
+.line i{display:block;background:#09877a;height:12px;border-radius:0 4px 4px 0}
+.line+.line i{background:#df824e}
+.line b{white-space:nowrap}.plot{padding-left:1px;border-left:1px solid #bacfd5}
+.split{grid-template-columns:1fr 1fr;gap:10px;background:none;padding:0}
+.split div{border-radius:12px;background:#e2f4ef;color:#00695e;padding:17px 0;font-weight:700}
+.split .fan{background:#fff0e4;color:#a44218}
+.split strong{font-size:34px}
+.why{background:#f2f6f8;border-radius:9px;padding:12px 16px}
+[hidden]{display:none!important}
+@media(max-width:650px){section{padding:13px 10px}nav{gap:2px}nav button{font-size:14px;padding:8px 1px}nav button>span{font-size:14px}nav .tail{display:none}.plan{grid-template-columns:67px 1fr;gap:6px}.bar{grid-template-columns:47px 1fr}.forecast{grid-template-columns:1fr 1fr;gap:12px}.forecast div:nth-child(3){border:0}table{font-size:14px}th,td{padding:5px 1px}.display{gap:12px}.hideS{display:none}.right{gap:5px}.right button,a{padding:4px 7px}.hint{padding:10px}.hint b{display:block}.line i{height:10px}header{gap:6px}header small{margin:0}.long{display:none}}
+</style>
+<main><header><b>DATA LAB</b><small style="margin:0">01 · PPDAC<span class="long"> 데이터 탐구 과정</span></small><div class="right"><a id="home" href="#list">목록</a><button id="fs">확대</button></div></header>
+<div id="catalog" hidden></div>
+<div id="lab"><nav aria-label="PPDAC 다섯 단계" id="tabs"></nav>
+<div aria-live="polite"><section><h1 id="question"></h1><p id="desc" class="lead"></p><div class="display" id="case"></div></section>
+<div class="hint"><b>생각해 보기</b><span id="hint"></span></div></div></div></main>
+<script>
+const $=id=>document.getElementById(id),rows=[[1, "맑음", 25, 0, "월", 3, 18], [2, "비", 24, 5, "화", 31, 7], [6, "맑음", 32, 0, "토", 5, 46], [7, "비", 30, 7, "일", 38, 25], [10, "흐림", 29, null, "수", 7, 27], [13, "비", 28, 10, "토", 54, 22], [14, "맑음", 30, 0, "일", 4, 39], [18, "비", 22, 15, "목", 63, 3]]
+ const catalogItems=[{file:'LAB-01-01.html',title:'과거 판매 기록 탐색하기',lesson:'01. 데이터 분석의 시작',parts:[['all','전체 기록','우산 부채 8일 판매량'],['umbrella','우산 최다 판매','우산 최대'],['fan','부채 최다 판매','부채 최대'],['rain','비 오는 날의 부채','비 날씨'],['forecast','내일과 비슷한 날','강수량 토요일 기온 예보'],['variation','같은 날씨, 다른 판매량','변이성 우산 비']]}, {file:'LAB-01-02.html',title:'PPDAC 데이터 탐구 과정',lesson:'01. 데이터 분석의 시작',parts:[['problem','문제 정의','문제 발견 탐구 질문'],['plan','탐구 계획','분석 방법'],['data','데이터 수집 및 관리','수집 정리'],['analysis','데이터 분석','우산 부채 판매 비율'],['conclusion','결론 도출','의사결정 한계']]}, {file:'LAB-02-01.html',title:'기초 통계량 한눈에 보기',lesson:'02. 데이터 이해와 전처리',parts:[['center','평균과 중앙값','단체 주문 대표값 이상값 우산'],['freq','빈도와 최빈값','날씨 비율 맑음'],['spread','흩어진 정도','분산 표준편차 범위 산포도 가게'],['all','전체 보기','합계 최솟값 최댓값 통계량']]},{file:'LAB-02-02.html',title:'데이터 전처리 전후 비교하기',lesson:'02. 데이터 이해와 전처리',parts:[['type','자료형 변환','기온 숫자 문자열 단위 변환'],['duplicate','중복값','주문 중복 제거 판매량'],['outlier','이상값','이상치 999 평균 표준편차 결측값'],['normalize','표현 통일','날씨 요일 빈도 비옴 정제']]}]
+function catalog(){
+ $('home').hidden=true;$('lab').hidden=true;$('catalog').hidden=false
+ $('catalog').innerHTML='<h1>데이터 분석 실험실</h1><p>차시 또는 개념을 검색하고 원하는 실습을 여세요.</p><input id="search" type="search" placeholder="예) 판매 기록, 변이성, 중앙값" aria-label="실습 검색" style="width:100%;margin:10px 0 18px;padding:14px"><div id="found"></div>'
+ $('search').oninput=()=>{
+ let q=$('search').value.replace(/\s/g,'').toLowerCase()
+ $('found').innerHTML=catalogItems.map(item=>{
+ let parts=item.parts.filter(p=>(item.title+item.lesson+item.file+p.join('')).replace(/\s/g,'').toLowerCase().includes(q))
+ if(!parts.length)return ''
+ let path=item.file==="LAB-01-02.html"?"":item.file
+ return '<section><span class="tag">'+item.lesson+'</span><h2 style="margin-top:8px">'+item.title+'</h2><div class="actions">'+parts.map(p=>'<a class="btn" href="'+path+'#'+p[0]+'">'+p[1]+' ↗</a>').join('')+'</div><small>'+(item.file.includes('01-02')?'우산과 부채 100개를 어떻게 나눌지 다섯 단계로 탐구합니다.':item.file.includes('01-01')?'7월의 판매 기록을 내일 예보와 비교하고 날씨가 같은 날의 차이를 찾아봅니다.':item.file.includes('02-02')?'처리 방법에 따라 기록과 분석 결과가 어떻게 달라지는지 살펴봅니다.':'우산 판매량과 날씨 기록을 바꿔 가며 통계량을 비교합니다.')+'</small></section>'}).join('')||'<p>일치하는 실습이 없습니다. 다른 검색어를 입력해 보세요.</p>'}
+ $('search').oninput()
+}
+
+
+
+const keys=['problem','plan','data','analysis','conclusion']
+const eng=['Problem','Plan','Data','Analysis','Conclusion']
+const names=['문제 정의','탐구 계획','데이터 수집 및 관리','데이터 분석','결론 도출']
+const question=['내일 우산과 부채를 각각 몇 개 준비할까?','어떤 기록을 어떻게 비교할까?','8일 중 어떤 기록을 사용할까?','비가 온 날에는 무엇이 더 많이 팔렸을까?','판매 기록을 근거로 어떤 결정을 내릴까?']
+const desc=['결정할 일을 정하고, 과거 기록으로 답할 수 있는 질문을 만듭니다.','질문에 답하려면 어떤 정보가 필요하고 어떻게 분석할지 정합니다.','내일은 비가 올 예정이므로 8일 중 비가 온 4일의 기록을 모두 사용합니다.','비가 온 4일의 판매량을 날짜별로 비교하고 상품별로 합합니다.','처음 질문에 답하고, 판단의 근거와 한계를 함께 설명합니다.']
+const hint=['내일의 판매량은 아직 모르지만, 비가 온 날 두 상품이 얼마나 팔렸는지는 확인할 수 있어요.','첫 번째 P는 무엇을 알아볼지, 두 번째 P는 어떻게 알아볼지 정하는 단계예요.','7월 10일 강수량은 미확인이에요. 이날을 뺀 이유는 날씨가 흐림이기 때문이에요.','4일 모두 우산이 더 많이 팔렸지만, 비가 와도 부채를 찾는 사람이 있었어요.','판매 비율은 여러 판단 기준 중 하나예요. 기온이나 재고가 부족했던 날까지 고려하면 결정이 어떻게 달라질까요?']
+const rain=rows.filter(r=>r[1]==='비'),sum=j=>rain.reduce((s,r)=>s+r[j],0),u=sum(5),f=sum(6),n=Math.round(100*u/(u+f))
+const plan=[['분석 대상','두 가게의 7월 판매 기록 8일분'],['필요한 정보','날짜, 날씨, 우산 판매량, 부채 판매량'],['선택 기준','내일 예보처럼 비가 온 날만 고릅니다.'],['비교 방법','우산과 부채가 각각 몇 개 팔렸는지 비교하고 전체 판매량에서 차지하는 비율을 구합니다.']]
+const views=[
+'<div class="forecast">'+[['내일','토요일'],['날씨','비'],['최고기온','29℃'],['예상 강수량','8mm']].map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')+'</div><p class="big">두 가게가 준비할 수 있는 상품은 모두 <em>100개</em>입니다.</p><div class="why"><b>탐구 질문</b>　비가 온 날에 팔린 상품 중 우산과 부채는 각각 얼마나 차지했을까요?</div>',
+plan.map(([a,b])=>'<div class="plan"><b>'+a+'</b><p>'+b+'</p></div>').join(''),
+'<table aria-label="7월 판매 기록 8일분"><thead><tr><th>날짜</th><th>날씨</th><th class="hideS">최고기온</th><th>강수량</th><th class="hideS">요일</th><th>우산</th><th>부채</th></tr></thead><tbody>'+rows.map(([d,w,t,r,y,a,b])=>'<tr class="'+(w==='비'?'rain':'')+'"><td>7월 '+d+'일</td><td>'+w+'</td><td class="hideS">'+t+'℃</td><td>'+(r===null?'미확인':r+'mm')+'</td><td class="hideS">'+y+'</td><td>'+a+'개</td><td>'+b+'개</td></tr>').join('')+'</tbody></table><p class="sub">수업용 모의 데이터 · 한 행은 하루의 기록입니다. <em>비가 온 4일</em>을 강조했습니다.</p>',
+'<div class="legend"><em>우산</em><span class="fan">부채</span></div>'+rain.map(r=>'<div class="bar"><b>7월 '+r[0]+'일</b><div class="plot">'+r.slice(5).map((x,i)=>'<div class="line" aria-label="'+(i?'부채':'우산')+' '+x+'개"><i style="width:'+x/80*100+'%"></i><b>'+x+'개</b></div>').join('')+'</div></div>').join('')+'<p class="big">4일 합계　<em>우산 '+u+'개</em> · <span class="fan">부채 '+f+'개</span></p>',
+'<p class="big">준비 수량을 정하는 한 가지 예시</p><div class="split"><div>우산<strong>'+n+'개</strong></div><div class="fan">부채<strong>'+(100-n)+'개</strong></div></div><div class="why">비가 온 4일 동안 팔린 상품 '+(u+f)+'개 중 우산은 '+u+'개로 약 '+(100*u/(u+f)).toFixed(1)+'%였어요. 이번에는 내일도 비슷한 비율로 팔린다고 가정하고, 이 비율에 맞춰 100개를 나눠 봤어요.</div>'
+]
+$('tabs').innerHTML=eng.map((word,i)=>'<button aria-label="'+word+' '+names[i]+'" data-step="'+i+'"><span>'+word[0]+'<span class="tail">'+word.slice(1)+'</span></span>'+(i===2?'<b>데이터<span class="tail"> 수집 및 관리</span></b>':names[i])+'</button>').join('')
+function route(){
+ let h=location.hash.slice(1)
+ if(h==='list'){catalog();return}
+ $('catalog').hidden=true;$('home').hidden=$('lab').hidden=false
+ const i=Math.max(0,keys.indexOf(h))
+ document.querySelectorAll('#tabs button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ $('question').textContent=question[i];$('desc').textContent=desc[i];$('case').innerHTML=views[i];$('hint').textContent=hint[i]
+}
+$('tabs').onclick=e=>{const btn=e.target.closest('button');if(btn)location.hash=keys[+btn.dataset.step]}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'축소':'확대'
+if(location.protocol!=='file:')$('home').href='../index.html'
+window.onhashchange=route;route()
+</script></html>
