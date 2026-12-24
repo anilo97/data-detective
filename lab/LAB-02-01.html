@@ -115,7 +115,19 @@ footer{margin-top:12px}.actions{margin:12px 0}.soft{background:#e3f5f1;border-co
 main{padding:12px 16px}header,nav,h1{margin-bottom:8px}header button,header a.btn,.row button{padding:5px 10px}nav button{padding:7px 4px}section{padding:14px}h1{font-size:25px}.chart{height:131px;margin:12px 0 5px}.nums{margin:6px 0}.hint{margin-top:9px;padding:9px 12px}details{margin-top:7px;padding:7px 12px}th,td{padding:5px}h2{margin-bottom:6px}footer{margin-top:8px}#lower{display:flex;gap:10px}#lower details{flex:1;min-width:0}#lower:has(details[open]){display:block}
 }
 .bar b{z-index:2;text-shadow:1px 1px white,-1px -1px white}.nums input{color:#18344a}
-#slider{display:block;margin:6px 0 0}#amount{font-weight:700;color:var(--t)}.scale{display:grid;grid-template-columns:1fr 1fr 1fr;color:#526879;font-size:14px}.scale span:nth-child(2){text-align:center}.scale span:last-child{text-align:right}.experiment{margin-top:5px;line-height:1.4}</style>
+#slider{display:block;margin:6px 0 0}#amount{font-weight:700;color:var(--t)}.scale{display:grid;grid-template-columns:1fr 1fr 1fr;color:#526879;font-size:14px}.scale span:nth-child(2){text-align:center}.scale span:last-child{text-align:right}.experiment{margin-top:5px;line-height:1.4}#spread{display:block;margin:6px 0 0}
+#stage{color:var(--t);font-weight:700}
+.sdTitle{display:flex;justify-content:space-between;font-size:14px;margin-top:5px}
+.sdTitle span{color:#aa4414;font-weight:700}
+.sdPlot{position:relative;margin:0 18px 23px;height:75px;background:linear-gradient(to right,#dee8ea 1px,transparent 1px) 0 0/20% 100%;border-right:1px solid #dee8ea;border-bottom:1px solid #90adb6}
+.sdPlot span{position:absolute;top:100%;transform:translateX(-50%);color:#526879;font-size:14px}
+.sdMean{position:absolute;height:100%;width:3px;transform:translateX(-50%);background:#cf591a}
+button.sdDot{position:absolute;padding:0;border-radius:50%;background:#00776d;border:1px solid white;width:14px;height:14px;transform:translateX(-50%)}
+button.sdDot:hover,button.sdDot:focus{background:#18344a;outline:2px solid #00776d;z-index:2}
+#manual{margin:6px 0}
+#readDot{min-height:22px}
+#lab:has(#spread) #out td,#lab:has(#spread) #out th{padding:3px 5px}
+</style>
 <main><header><b>DATA LAB</b><small>02 · 기초 통계량</small><a id="home" class="push btn" href="#list">목록</a><button id="fs">확대</button></header>
 <div id="catalog" hidden></div>
 <div id="lab"><nav id="tabs" aria-label="학습 주제"></nav><div class="row"><span id="tag" class="tag"></span><button class="push" id="show"></button><button id="reset">초기화</button></div>
@@ -133,11 +145,23 @@ function stats(d){
 function nums(d,k){return '<div class="nums">'+d.map((v,i)=>'<label>'+(i+1)+'일<input aria-label="'+({x:'판매량',a:'A 가게',b:'B 가게'}[k])+' '+(i+1)+'일" data-k="'+k+'" data-i="'+i+'" type="number" min="0" max="'+(k==='x'&&i===4?500:1000)+'" step="1"  value="'+v+'"></label>').join('')+'</div>'}
 const tbl=(heads,rows)=>'<table><thead><tr>'+heads.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const metric=(k,v,l,u)=>'<div class="metric"><div>'+k+'<strong>'+v+'</strong></div><div>'+l+'<strong>'+u+'</strong></div></div>'
+const patterns=[[20,20,20,20,20],A,[16,17,19,22,26],[14,16,19,23,28],[12,14,18,24,32],[10,13,17,25,35],[8,11,17,26,38],[6,10,16,27,41],[4,8,16,28,44],[2,7,15,29,47],B]
+function applySpread(i){
+ b=patterns[i].slice()
+ document.querySelectorAll('[data-k="b"]').forEach((el,j)=>el.value=b[j])
+ $('warn').textContent=''
+ update()
+}
+function pointInfo(e){
+ if(e.target.classList.contains('sdDot'))$('readDot').textContent=e.target.dataset.text
+}
+for(const event of ['mouseover','focusin','click'])$('work').addEventListener(event,pointInfo)
+$('work').addEventListener('mouseout',e=>{if(e.target.classList.contains('sdDot'))$('readDot').textContent='점 하나는 하루, 주황색 선은 평균입니다.'})
 function render(){
  $('catalog').hidden=true;$('lab').hidden=false;$('home').hidden=false
  $('tabs').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="location.hash=keys['+i+']">'+n+'</button>').join('')
  $('question').textContent=qs[tab];$('tag').textContent=['OVERVIEW','CENTER','FREQUENCY','SPREAD'][tab]
- let left=tab<2?'<h2>우산 판매량 <small style="display:inline">· 5일간, 단위 개</small></h2><div id="chart"></div>'+nums(x,'x')+'<div class="row"><label for="slider"><b>마지막 날(5일째) 판매량 조절</b></label><output class="push" for="slider" id="amount"></output></div><input type="range" min="0" max="500" step="1" id="slider" value="'+x[4]+'"><div class="scale"><span>0개</span><span>250개</span><span>500개</span></div><small class="experiment">마지막 날의 판매량을 20개에서 200개로 바꿔 보세요. 평균과 중앙값은 각각 어떻게 달라지나요?</small>':tab===2?'<h2>10일간의 날씨</h2><p class="muted">날짜별 날씨를 바꾸고 빈도와 비율을 비교하세요.</p><div class="nums">'+w.map((v,i)=>'<label>'+(i+1)+'일<select data-i="'+i+'">'+weather.map(s=>'<option '+(v===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'</div><button onclick="w=[0,1,0,2,0,1,0,1,2,1].map(i=>weather[i]);render()">공동 최빈값 예제</button>':'<h2>두 가게의 판매량 · 개</h2><b>A 가게</b>'+nums(a,'a')+'<b>B 가게</b>'+nums(b,'b')+'<button onclick="b=Array(5).fill(20);render()">B 가게 매일 20개</button>'
+ let left=tab<2?'<h2>우산 판매량 <small style="display:inline">· 5일간, 단위 개</small></h2><div id="chart"></div>'+nums(x,'x')+'<div class="row"><label for="slider"><b>마지막 날(5일째) 판매량 조절</b></label><output class="push" for="slider" id="amount"></output></div><input type="range" min="0" max="500" step="1" id="slider" value="'+x[4]+'"><div class="scale"><span>0개</span><span>250개</span><span>500개</span></div><small class="experiment">마지막 날의 판매량을 20개에서 200개로 바꿔 보세요. 평균과 중앙값은 각각 어떻게 달라지나요?</small>':tab===2?'<h2>10일간의 날씨</h2><p class="muted">날짜별 날씨를 바꾸고 빈도와 비율을 비교하세요.</p><div class="nums">'+w.map((v,i)=>'<label>'+(i+1)+'일<select data-i="'+i+'">'+weather.map(s=>'<option '+(v===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'</div><button onclick="w=[0,1,0,2,0,1,0,1,2,1].map(i=>weather[i]);render()">공동 최빈값 예제</button>':'<h2>두 가게의 판매량 · 개</h2><b>A 가게</b>'+nums(a,'a')+'<b>B 가게</b>'+nums(b,'b')+'<div class="row"><label for="spread"><b>B 가게의 흩어진 정도</b></label><output class="push" id="stage" for="spread"></output></div><input type="range" id="spread" min="0" max="10" step="1" value="10"><div class="scale" id="axisLabels"><span>0 · 매일 같음</span><span>5</span><span>10 · 원래 기록</span></div><button id="manual" hidden onclick="applySpread(10)">평균 20개 실험으로 돌아가기</button><small class="experiment">슬라이더를 왼쪽 끝까지 옮긴 뒤 천천히 오른쪽으로 움직여 보세요. B 가게의 평균은 20개로 유지됩니다.</small>'
  $('work').innerHTML='<div class="grid"><section>'+left+'<small id="warn" role="status"></small></section><section id="out" aria-live="polite"></section></div>'
  update()
 }
@@ -159,10 +183,34 @@ function update(){
  info=weather.map((v,i)=>'<p>'+v+'의 비율 = '+counts[i]+' ÷ 10 × 100 = '+counts[i]*10+'%</p>').join('')
  py+='s = pd.Series('+JSON.stringify(w)+')\ncounts = s.value_counts().reindex(["맑음","비","흐림"], fill_value=0)\nprint(pd.DataFrame({"빈도": counts, "비율(%)": counts / len(s) * 100}))\nprint("최빈값", s.mode().tolist())'
  }else{
- let u=stats(a),v=stats(b),max=Math.max(1,u.hi,v.hi)
- out='<h2>같은 눈금에서 비교하기</h2><small>점은 하루 판매량, 주황색 선은 평균입니다. 같은 값은 겹칩니다.</small>'+[a,b].map((d,i)=>'<b>'+(i?'B':'A')+' 가게</b><div class="track" style="margin:8px 10px 14px">'+d.map(k=>'<i class="dot" style="left:'+100*k/max+'%"></i>').join('')+'<i class="mark" style="left:'+100*stats(d).avg/max+'%"></i></div>').join('')+'<div class="row muted">0개<span class="push">'+max+'개</span></div>'+tbl(['통계량','A 가게','B 가게'],[['평균',fmt(u.avg),fmt(v.avg)],['범위',u.range,v.range],['분산',fmt(u.v),fmt(v.v)],['표준편차',fmt(u.sd),fmt(v.sd)]])
- tip=(u.avg===v.avg?'평균이 같습니다. ':'평균이 달라졌습니다. ')+(u.sd===v.sd?'표준편차도 같습니다.':(u.sd<v.sd?'A':'B')+' 가게의 표준편차가 더 작습니다.')+' 평균을 20으로 유지하면서 가장 일정한 판매 기록을 만들어 보세요.'
- info=[u,v].map((s,i)=>'<p>'+(i?'B':'A')+' 가게의 표본분산 = '+fmt(s.v*4)+' ÷ (5 − 1) = '+fmt(s.v)+'개²<br>표본표준편차 = √'+fmt(s.v)+' ≈ '+fmt(s.sd)+'개</p>').join('')+'각 값에서 평균을 빼고 그 차이를 제곱한 뒤 더한 값이 분자입니다.'
+  let u=stats(a),v=stats(b),max=Math.max(50,Math.ceil(Math.max(u.hi,v.hi)/5)*5)
+ let level=patterns.findIndex(d=>d.every((x,i)=>x===b[i]))
+ let control=$('spread')
+ control.hidden=level<0
+ $('manual').hidden=level>=0
+ $('axisLabels').hidden=level<0
+ $('stage').textContent=level<0?'직접 입력':level+' / 10'
+ if(level>=0){control.value=level;control.setAttribute('aria-valuetext',level+'단계, 평균 20개')}
+ let plots=[a,b].map((d,i)=>{
+   const shop=i?'B':'A',avg=stats(d).avg
+   const pos=x=>100*x/max+'%'
+   let stack=[]
+   let dots=d.map((x,j)=>{
+    let line=0
+    while(stack.some(p=>p.line===line&&Math.abs(p.x-x)/max<.073))line++
+    stack.push({x,line})
+    const title=shop+' 가게 '+(j+1)+'일째 · '+x+'개'
+    return '<button type="button" class="sdDot" aria-label="'+title+'" data-text="'+title+'" style="left:'+pos(x)+';bottom:'+(line*14+2)+'px"></button>'
+   }).join('')
+   let ticks=Array.from({length:6},(_,j)=>'<span style="left:'+j*20+'%">'+max*j/5+'</span>').join('')
+   return '<div class="sdTitle"><b>'+shop+' 가게</b><span>평균 '+fmt(avg)+'개</span></div><div class="sdPlot"><div class="sdMean" style="left:'+pos(avg)+'"></div>'+dots+ticks+'</div>'
+ }).join('')
+ out='<h2>하루 판매량 비교 <small style="display:inline">· 단위 개</small></h2><small id="readDot">점 하나는 하루, 주황색 선은 평균입니다.</small>'+plots+tbl(['통계량','A 가게','B 가게'],[['평균',fmt(u.avg),fmt(v.avg)],['범위',u.range,v.range],['분산',fmt(u.v),fmt(v.v)],['표준편차',fmt(u.sd),fmt(v.sd)]])
+ const shortage=d=>d.reduce((s,x)=>s+Math.max(0,x-20),0)
+ const focus=v.sd===0?'B 가게는 매일 '+b[0]+'개씩 팔려서 점 5개가 한곳에 쌓이고 표준편차가 0입니다.':u.v===v.v?'두 가게의 표준편차가 같습니다. 슬라이더를 움직여 점들이 얼마나 퍼지는지 비교해 보세요.':(u.v<v.v?'B':'A')+' 가게의 표준편차가 더 큽니다. 표준편차가 클수록 하루 판매량의 변동이 큽니다.'
+ tip='주황색 평균선에서 점들이 좌우로 얼마나 떨어져 있는지 보세요. '+(u.avg===v.avg?'두 가게의 평균은 '+fmt(v.avg)+'개로 같습니다. ':'')+focus
+ info='<p><b>매일 우산을 20개씩 준비했다면?</b> 판매 기록만큼 수요가 있고 남은 재고는 이월하지 않는다고 가정합니다. 매일 20개를 넘는 수량만 더하면 5일간 A 가게는 '+shortage(a)+'개, B 가게는 '+shortage(b)+'개가 부족합니다.</p>'
+ info+=[u,v].map((s,i)=>'<p>'+(i?'B':'A')+' 가게의 표본분산 = '+fmt(s.v*4)+' ÷ (5 − 1) = '+fmt(s.v)+'개²<br>표본표준편차 = √'+fmt(s.v)+' ≈ '+fmt(s.sd)+'개</p>').join('')+'각 값에서 평균을 빼고 그 차이를 제곱한 뒤 더한 값이 분자입니다.'
  py+='df = pd.DataFrame({"A": '+JSON.stringify(a)+', "B": '+JSON.stringify(b)+'})\nprint(df.agg(["mean", "min", "max", "var", "std"]))\nprint("범위", df.max() - df.min())'
  }
  $('out').innerHTML=visible?out:'<div class="mask"><h2>먼저 예상해 보세요</h2>'+ask+'</div>'
@@ -172,7 +220,8 @@ function update(){
 }
 $('work').oninput=e=>{
  let t=e.target,i=+t.dataset.i
- if(t.id==='slider'){x[4]=+t.value;document.querySelector('[data-i="4"]').value=t.value}
+ if(t.id==='spread'){applySpread(+t.value);return}
+ else if(t.id==='slider'){x[4]=+t.value;document.querySelector('[data-i="4"]').value=t.value}
  else if(t.tagName==='SELECT')w[i]=t.value
  else if(t.dataset.k){if(!t.value||!t.validity.valid||!Number.isInteger(+t.value)){$('warn').textContent='0~'+t.max+' 사이의 정수를 입력하세요. 직전 값으로 계산 중입니다.';return}({x,a,b})[t.dataset.k][i]=+t.value}
  $('warn').textContent='';update()
