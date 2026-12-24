@@ -1,0 +1,235 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터 전처리 전후 비교하기 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+
+*{box-sizing:border-box}body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:clamp(10px,2.4vw,26px)}header,nav,.row,.actions,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:13px}header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}header b{border-left:5px solid;padding-left:9px}.push{margin-left:auto}a{color:var(--t);text-decoration:none}button,a.btn,input,select{font:inherit;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}button,a.btn{font-size:14px}button:hover,a.btn:hover{background:#e7f6f4}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,3vw,30px);letter-spacing:-.05em;margin:0 0 14px;line-height:1.4}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0}small,.muted,footer{color:#526879;font-size:14px}nav{gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin-bottom:15px}nav button{background:transparent;border:0;flex:1;padding:9px 4px;white-space:nowrap}nav button[aria-pressed=true],.dark,.dark:hover{background:#18344a;color:white}
+section,.card{border:1px solid var(--b);background:white;padding:clamp(12px,2vw,21px);border-radius:14px;min-width:0}section{box-shadow:0 4px 18px #18344a06}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;text-align:center;margin:10px 0}.nums input,.nums select{width:100%;padding:6px 0;text-align:center;font-size:17px;cursor:auto;appearance:textfield}.nums input::-webkit-inner-spin-button{appearance:none}.nums label{font-size:14px;color:#425c6d}.nums select{font-size:14px;cursor:pointer}.nums input:invalid{border-color:var(--o)}input[type=range]{width:100%;accent-color:var(--t);padding:0;margin:8px 0}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin:12px 0 0;padding:12px 15px}.hint b{margin-right:10px}.metric{display:flex;gap:10px;margin:12px 0}.metric>div{border-radius:10px;background:#e6f5f3;color:var(--t);padding:10px 14px;flex:1;font-weight:700}.metric>div+div{background:#fff1e6;color:var(--o)}strong{font-size:clamp(23px,3.1vw,34px);line-height:1.25;display:block}
+.chart{height:163px;position:relative;margin:21px 0 8px;display:flex;align-items:end;background:repeating-linear-gradient(to top,#edf2f4 0 1px,transparent 1px 25%);border-bottom:1px solid #cbd9df}.col{width:20%;display:flex;justify-content:center;position:relative;height:100%;align-items:end}.bar{background:#bad2de;border-radius:5px 5px 0 0;width:55%;position:relative;min-height:1px}.bar b{position:absolute;bottom:100%;width:100%;text-align:center;font-size:14px}.col:last-of-type .bar{background:#375d76}.rule{position:absolute;width:100%;border-top:2px dashed var(--t);pointer-events:none}.med{border-color:var(--o);border-top-style:dotted}.legend{display:flex;justify-content:center;gap:18px;color:var(--t);font-size:14px}.legend span+span{color:var(--o)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 5px;border-bottom:1px solid #e5eaed;text-align:right}th{color:#526879;font-size:14px}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:700}tr:last-child td{border-bottom:none}.track{background:#eff3f5;border-radius:6px;margin:8px 0 15px;position:relative;height:18px}.track i{display:block;background:#139589;border-radius:6px;height:100%}.track .dot{position:absolute;width:16px;height:16px;top:1px;transform:translateX(-50%);background:#066f69;border-radius:50%;border:2px solid white}.track .mark{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--o)}
+footer{margin-top:12px}.actions{margin:12px 0}.soft{background:#e3f5f1;border-color:#b5ded8;color:#00665e}details{background:white;border-radius:9px;margin-top:8px;border:1px solid var(--b);padding:10px 14px}summary{font-weight:700;cursor:pointer}pre{padding:14px;overflow:auto;background:#132f42;color:white;border-radius:8px;font-size:14px}code{font-size:14px}small{display:block}#overview td:nth-child(2){text-align:left}.mask{padding:28px 12px;text-align:center;background:#f1f5f7;border-radius:10px} [hidden]{display:none!important}
+@media(max-width:710px){.grid{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}.chart{height:125px}header b{letter-spacing:.5px}button,a.btn{font-size:14px;padding:7px 8px}table{font-size:14px}.nums{gap:4px}.nums select{padding:5px 0;font-size:14px}.optional{display:none}}
+@media(min-width:711px) and (max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:711px){
+main{padding:12px 16px}header,nav,h1{margin-bottom:8px}header button,header a.btn,.row button{padding:5px 10px}nav button{padding:7px 4px}section{padding:14px}h1{font-size:25px}.chart{height:131px;margin:12px 0 5px}.nums{margin:6px 0}.hint{margin-top:9px;padding:9px 12px}details{margin-top:7px;padding:7px 12px}th,td{padding:5px}h2{margin-bottom:6px}footer{margin-top:8px}#lower{display:flex;gap:10px}#lower details{flex:1;min-width:0}#lower:has(details[open]){display:block}
+}
+.bar b{z-index:2;text-shadow:1px 1px white,-1px -1px white}.nums input{color:#18344a}
+#tools{margin-bottom:12px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#tools button[aria-pressed=true]{background:var(--t);color:white;border-color:var(--t)}
+#tools label{font-weight:600;font-size:14px} select{max-width:100%;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair section{margin:0;min-width:0}
+.pair h2{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.pair h2 small{letter-spacing:0;color:var(--t)}
+.hot{background:#fff1e6;color:#a43f12;font-weight:700}
+.new{background:#def4ee;color:#00685e;font-weight:700}
+tr.skip{text-decoration:line-through;color:#687581;background:#f1f4f6}
+.stat{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.stat div{background:#eff4f7;flex:1;padding:8px;border-radius:8px;min-width:75px;font-size:14px}
+.stat b{display:block;font-size:18px}
+.pair section+section .stat div{background:#e6f5f3;color:#00685e}
+.track{display:grid;grid-template-columns:60px 1fr 32px;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.track i{background:#e6edf1;border-radius:4px;overflow:hidden}
+.track em{display:block;height:11px;background:var(--t)}
+.pair section:first-child em{background:#547289}
+#answer{margin-top:12px} #answer[hidden]{display:none} #value{width:90px}
+#tools button{white-space:normal} pre{white-space:pre;max-width:100%;font-size:14px}
+@media(max-width:740px){.pair{grid-template-columns:1fr}nav#tabs{display:grid;grid-template-columns:1fr 1fr}.pair section{padding:12px}th,td{padding:6px 3px}#tools label{max-width:100%}}
+</style>
+<main><header><b>DATA LAB</b><small>02 · 데이터 전처리</small><a id="home" class="push btn" href="#list">목록</a><button id="fs">확대</button></header>
+<div id="catalog" hidden></div>
+<div id="lab"><nav id="tabs" aria-label="학습 주제"></nav>
+<div class="row"><span class="tag" id="tag"></span><button class="push" id="show">결과 가리기</button><button id="reset">초기화</button></div>
+<h1 id="question"></h1><div id="tools"></div>
+<div class="pair"><section id="left"></section><section id="right" aria-live="polite"></section></div>
+<div id="answer"><div class="hint" id="hint"></div>
+<details id="py"><summary>현재 데이터로 Python 코드 보기</summary><pre id="code"></pre></details></div>
+<footer>DATA DETECTIVE · LAB-02-02 <span class="push">수업용 예시 데이터</span></footer></div></main>
+<script>
+const $=id=>document.getElementById(id),defaultView='type'
+const catalogItems=[{file:'LAB-01-01.html',title:'과거 판매 기록 탐색하기',lesson:'01. 데이터 분석의 시작',parts:[['all','전체 기록','우산 부채 8일 판매량'],['umbrella','우산 최다 판매','우산 최대'],['fan','부채 최다 판매','부채 최대'],['rain','비 오는 날의 부채','비 날씨'],['forecast','내일과 비슷한 날','강수량 토요일 기온 예보'],['variation','같은 날씨, 다른 판매량','변이성 우산 비']]}, {file:'LAB-02-01.html',title:'기초 통계량 한눈에 보기',lesson:'02. 데이터 이해와 전처리',parts:[['center','평균과 중앙값','단체 주문 대표값 이상값 우산'],['freq','빈도와 최빈값','날씨 비율 맑음'],['spread','흩어진 정도','분산 표준편차 범위 산포도 가게'],['all','전체 보기','합계 최솟값 최댓값 통계량']]},{file:'LAB-02-02.html',title:'데이터 전처리 전후 비교하기',lesson:'02. 데이터 이해와 전처리',parts:[['type','자료형 변환','기온 숫자 문자열 단위 변환'],['duplicate','중복값','주문 중복 제거 판매량'],['outlier','이상값','이상치 999 평균 표준편차 결측값'],['normalize','표현 통일','날씨 요일 빈도 비옴 정제']]}]
+function catalog(){
+ $('home').hidden=true;$('lab').hidden=true;$('catalog').hidden=false
+ $('catalog').innerHTML='<h1>데이터 분석 실험실</h1><p>차시 또는 개념을 검색하고 원하는 실습을 여세요.</p><input id="search" type="search" placeholder="예) 판매 기록, 변이성, 중앙값" aria-label="실습 검색" style="width:100%;margin:10px 0 18px;padding:14px"><div id="found"></div>'
+ $('search').oninput=()=>{
+ let q=$('search').value.replace(/\s/g,'').toLowerCase()
+ $('found').innerHTML=catalogItems.map(item=>{
+ let parts=item.parts.filter(p=>(item.title+item.lesson+item.file+p.join('')).replace(/\s/g,'').toLowerCase().includes(q))
+ if(!parts.length)return ''
+ let path=defaultView==="center"&&item.file==="LAB-02-01.html"?"":item.file
+ return '<section><span class="tag">'+item.lesson+'</span><h2 style="margin-top:8px">'+item.title+'</h2><div class="actions">'+parts.map(p=>'<a class="btn" href="'+path+'#'+p[0]+'">'+p[1]+' ↗</a>').join('')+'</div><small>'+(item.file.includes('01-01')?'7월의 판매 기록을 내일 예보와 비교하고 날씨가 같은 날의 차이를 찾아봅니다.':item.file.includes('02-02')?'처리 방법에 따라 기록과 분석 결과가 어떻게 달라지는지 살펴봅니다.':'우산 판매량과 날씨 기록을 바꿔 가며 통계량을 비교합니다.')+'</small></section>'}).join('')||'<p>일치하는 실습이 없습니다. 다른 검색어를 입력해 보세요.</p>'}
+ $('search').oninput()
+}
+
+const topics=['type','duplicate','outlier','normalize'], names=['자료형 변환','중복값','이상값','표현 통일']
+let k,m,c,v,hide
+const opt=(a,i)=>a.map((x,j)=>'<option '+(j===i?'selected':'')+'>'+x+'</option>').join('')
+const btns=a=>a.map((x,j)=>'<button data-m="'+j+'" aria-pressed="'+(j===m)+'">'+x+'</button>').join('')
+const choose=(title,a)=>'<label>'+title+' <select id="case">'+opt(a,c)+'</select></label>'
+const fmt=x=>Number(x.toFixed(2)).toLocaleString('ko-KR')
+const tbl=(head,rows,mark=-1,cl='hot')=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===mark?cl:'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const stat=a=>'<div class="stat">'+a.map(([x,y])=>'<div>'+x+'<b>'+y+'</b></div>').join('')+'</div>'
+function render(){
+ let L,R,h,code,t,sub='처리 결과',before='원본 데이터'
+ if(k===0){
+ const a=[25,28,30,32],table=j=>tbl(['날짜','최고기온','자료형'],a.map((x,i)=>[(i+1)+'일',j===0?'"'+x+'℃"':j===1?'"'+x+'"':x,j<2?'문자열':'숫자형']))
+ t=btns(['① 원본 확인','② ℃ 제거','③ 숫자형 변환','④ 평균 계산'])
+ L=table(0)+stat([['평균 계산','변환 필요']])
+ R=table(m)+stat([['평균 계산',['변환 필요','변환 필요','계산 가능','28.75℃'][m]]])
+ h=['따옴표 안의 값은 문자열입니다. 기온을 더하려면 무엇부터 바꿔야 할까요?','단위를 지운 “25”도 아직 문자열입니다. 숫자로 바꾸는 단계를 선택하세요.','이제 네 값 모두 숫자입니다. 평균을 예상한 다음 평균 계산을 눌러 보세요.','(25 + 28 + 30 + 32) ÷ 4 = 28.75℃입니다. 계산을 마친 뒤 단위를 붙여 읽습니다.'][m]
+ code='s = pd.Series(["25℃","28℃","30℃","32℃"], dtype="string")\n'+(m>0?'s = s.str.replace("℃", "", regex=False).str.strip()\n':'')+(m>1?'s = pd.to_numeric(s, errors="coerce")\n':'')+'print(s, s.dtype)'+(m===3?'\nprint(s.mean())':'')
+ }else if(k===1){
+ t=choose('한 행의 의미',['하루 판매 기록','개별 주문 기록'])+btns(['두 행 유지','중복 행 제거'])
+ const a=[['7월 1일','맑음',25,3],['7월 2일','비',24,31],['7월 13일','비',28,54],['7월 13일','비',28,54]],b=['날짜','날씨','기온(℃)','우산(개)']
+ const display=(drop,cl)=>tbl(b,a,3,drop?'skip':cl)+stat([['기록',drop?'3행':'4행'],['합계',drop?'88개':'142개'],[c?'주문당 평균':'하루 평균',drop?'29.33개':'35.5개']])
+ L=display(false,'hot');R=display(m,'new')
+ h=c?(m?'서로 다른 주문이라면 54개가 누락됩니다. 주문 번호를 확인하기 전에는 삭제를 보류하세요.':'날짜와 수량이 같아도 서로 다른 주문일 수 있습니다. 두 주문을 구분할 정보는 무엇일까요?'):(m?'하루 한 번만 기록하는 장부에서 중복 입력이 확인됐다면 7월 13일은 한 번만 계산합니다.':'7월 13일이 두 번 집계됐습니다. 하루 한 번만 기록하는 장부라면 합계가 얼마나 커졌을까요?')
+ code='df = pd.DataFrame('+JSON.stringify(a)+', columns='+JSON.stringify(b)+')\nprint(df[df.duplicated(keep=False)])\n'+(m?'df = df.drop_duplicates()\n':'')+'print(df["우산(개)"].agg(["count","sum","mean"]))'
+ }else if(k===2){
+ t=choose('6일 기록의 배경',['확인 전','9개를 잘못 입력','999는 미기록 표시','실제 단체 주문'])+btns(['원본 유지','값 수정','결측값 처리','행 제외'])+(m===1?'<label>수정값 <input id="value" type="number" min="0" max="99999" step="1" value="'+v+'"> 개</label>':'')
+ const a=[12,15,18,10,14,999,16]
+ function report(x,cl){
+ let d=a.slice();d[5]=x
+ let z=d.filter(Number.isFinite).sort((a,b)=>a-b),n=z.length,avg=z.reduce((a,b)=>a+b)/n,sd=Math.sqrt(z.reduce((s,x)=>s+(x-avg)**2,0)/(n-1))
+ return tbl(['날짜','우산 판매량(개)'],d.map((y,i)=>[i+1+'일',y===null?'결측값':y===undefined?'999 (제외)':y]),5,cl)+stat([['평균',fmt(avg)],['중앙값',fmt((z[Math.floor(n/2)]+z[Math.floor((n-1)/2)])/2)],['최댓값',z[n-1]],['표본 표준편차',fmt(sd)],['유효값 / 전체 행',n+' / '+(x===undefined?6:7)]])
+ }
+ L=report(999,'hot');R=report([999,v,null,undefined][m],m===3?'skip':'new')
+ h=['999가 유난히 크다는 사실만으로 오류라고 단정할 수 없습니다. 기록의 배경을 바꿔 보세요.',m===1&&v===9?'원본 장부와 대조해 9개로 바로잡았습니다. 평균과 중앙값 중 어느 쪽이 더 많이 달라졌나요?':'원본 장부에는 9개로 적혀 있습니다. 확인한 수량으로 수정해 보세요.','미기록 표시는 결측값으로 바꾸면 다른 열의 정보가 남습니다. 행을 제외했을 때와 전체 행 수를 비교하세요.','실제 판매라면 전체 판매 실적에 포함합니다. 평소의 판매량을 설명할 때는 중앙값도 함께 살펴보세요.'][c]
+ code='s = pd.Series('+JSON.stringify(a)+', index=range(1, 8), dtype="Int64")\n'+['','s.loc[6] = '+v+'\n','s.loc[6] = pd.NA\n','s = s.drop(index=6)\n'][m]+'print(s)\nprint(s.agg(["mean","median","max","std","count"]))\nprint(len(s))'
+ }else{
+ t=btns(['원본 확인','날씨 통일','요일 통일','모두 통일'])
+ const a=[['7월 1일','맑음','월'],['7월 2일','비','화'],['7월 6일','맑음','토'],['7월 7일','비가 옴','일요일'],['7월 13일','비옴','토요일']]
+ function report(j){
+ let d=a.map(([date,w,y])=>[date,j&1?w.replace(/^비.*/,'비'):w,j&2?y.replace('요일',''):y])
+ return tbl(['날짜','날씨','요일'],d.map((r,i)=>r.map((x,l)=>x!==a[i][l]?'<span class="new">'+x+'</span>':x)))+stat([['날씨 종류',j&1?2:4],['‘비’로 집계',j&1?'3일':'1일'],['‘토’로 집계',j&2?'2일':'1일']])+[...new Set(d.map(r=>r[1]))].map(w=>{let n=d.filter(r=>r[1]===w).length;return '<div class="track">'+w+'<i><em style="width:'+20*n+'%"></em></i>'+n+'일</div>'}).join('')
+ }
+ L=report(0);R=report(m)
+ h=['비가 온 날을 직접 세어 보세요. 컴퓨터가 ‘비’로 집계한 날과 같은가요?','‘비가 옴’과 ‘비옴’을 ‘비’로 통일하니 3일이 집계됩니다. 토요일 기록도 확인해 보세요.','‘토요일’과 ‘토’를 합치면 토요일은 2일입니다. 날씨 기록은 여전히 네 종류입니다.','관측한 날은 그대로 5일입니다. 표현을 통일하자 비가 온 날은 3일, 토요일은 2일로 집계됩니다.'][m]
+ code='df = pd.DataFrame('+JSON.stringify(a)+', columns=["날짜","날씨","요일"])\n'+(m&1?'df["날씨"] = df["날씨"].str.strip().replace({"비옴":"비", "비가 옴":"비"})\n':'')+(m&2?'df["요일"] = df["요일"].str.strip().str.replace("요일", "", regex=False)\n':'')+'print(df)\nprint(df["날씨"].value_counts())\nprint(df["요일"].value_counts())'
+ }
+ if(!$('value')||document.activeElement!==$('value'))$('tools').innerHTML=t
+ $('left').innerHTML='<h2>'+before+'<small>처리 전</small></h2>'+L
+ $('right').innerHTML=hide?'<h2>결과를 예상해 보세요.</h2><p>값을 바꾸면 어떤 차이가 생길까요?</p>':'<h2>'+sub+'<small>'+names[k]+'</small></h2>'+R
+ $('answer').hidden=hide;$('show').textContent=hide?'결과 보기':'결과 가리기'
+ $('hint').textContent=h;$('code').textContent='import pandas as pd\n\n'+code
+}
+function route(){
+ let hash=location.hash.slice(1)
+ if(hash==='list'){catalog();return}
+ $('catalog').hidden=true;$('home').hidden=$('lab').hidden=false
+ k=Math.max(0,topics.indexOf(hash));m=c=0;v=9;hide=false;$('py').open=false
+ $('tabs').innerHTML=names.map((x,i)=>'<button data-tab="'+topics[i]+'" aria-pressed="'+(k===i)+'">'+x+'</button>').join('')
+ $('tag').textContent='02 · '+['4-4','6-1','6-3','7-1'][k]+'  /  '+names[k]
+ $('question').textContent=['℃를 지우면 바로 평균을 구할 수 있을까?','똑같은 두 행, 하나를 지워도 될까?','6일에 팔린 우산 999개, 어떻게 처리할까?','비가 온 날은 정말 하루뿐일까?'][k]
+ render();window.scrollTo(0,0)
+}
+$('tabs').onclick=e=>{if(e.target.dataset.tab)location.hash=e.target.dataset.tab}
+$('tools').onclick=e=>{if(e.target.dataset.m!==undefined){m=+e.target.dataset.m;render();$('tools').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
+$('tools').onchange=e=>{if(e.target.id==='case'){c=e.target.selectedIndex;render();$('case').focus({preventScroll:true})}else if(e.target.id==='value')e.target.value=v}
+$('tools').oninput=e=>{if(e.target.id==='value'&&e.target.value!==''&&e.target.validity.valid){v=+e.target.value;render()}}
+$('reset').onclick=route;$('show').onclick=()=>{hide=!hide;render()}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+if(location.protocol!=='file:')$('home').href='../index.html'
+window.onhashchange=route;route()
+</script></html>

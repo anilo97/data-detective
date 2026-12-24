@@ -1,0 +1,262 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과거 판매 기록 탐색하기 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+
+*{box-sizing:border-box}body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:clamp(10px,2.4vw,26px)}header,nav,.row,.actions,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:13px}header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}header b{border-left:5px solid;padding-left:9px}.push{margin-left:auto}a{color:var(--t);text-decoration:none}button,a.btn,input,select{font:inherit;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600}button,a.btn{font-size:14px}button:hover,a.btn:hover{background:#e7f6f4}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,3vw,30px);letter-spacing:-.05em;margin:0 0 14px;line-height:1.4}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0}small,.muted,footer{color:#526879;font-size:14px}nav{gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin-bottom:15px}nav button{background:transparent;border:0;flex:1;padding:9px 4px;white-space:nowrap}nav button[aria-pressed=true],.dark,.dark:hover{background:#18344a;color:white}
+section,.card{border:1px solid var(--b);background:white;padding:clamp(12px,2vw,21px);border-radius:14px;min-width:0}section{box-shadow:0 4px 18px #18344a06}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;text-align:center;margin:10px 0}.nums input,.nums select{width:100%;padding:6px 0;text-align:center;font-size:17px;cursor:auto;appearance:textfield}.nums input::-webkit-inner-spin-button{appearance:none}.nums label{font-size:14px;color:#425c6d}.nums select{font-size:14px;cursor:pointer}.nums input:invalid{border-color:var(--o)}input[type=range]{width:100%;accent-color:var(--t);padding:0;margin:8px 0}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin:12px 0 0;padding:12px 15px}.hint b{margin-right:10px}.metric{display:flex;gap:10px;margin:12px 0}.metric>div{border-radius:10px;background:#e6f5f3;color:var(--t);padding:10px 14px;flex:1;font-weight:700}.metric>div+div{background:#fff1e6;color:var(--o)}strong{font-size:clamp(23px,3.1vw,34px);line-height:1.25;display:block}
+.chart{height:163px;position:relative;margin:21px 0 8px;display:flex;align-items:end;background:repeating-linear-gradient(to top,#edf2f4 0 1px,transparent 1px 25%);border-bottom:1px solid #cbd9df}.col{width:20%;display:flex;justify-content:center;position:relative;height:100%;align-items:end}.bar{background:#bad2de;border-radius:5px 5px 0 0;width:55%;position:relative;min-height:1px}.bar b{position:absolute;bottom:100%;width:100%;text-align:center;font-size:14px}.col:last-of-type .bar{background:#375d76}.rule{position:absolute;width:100%;border-top:2px dashed var(--t);pointer-events:none}.med{border-color:var(--o);border-top-style:dotted}.legend{display:flex;justify-content:center;gap:18px;color:var(--t);font-size:14px}.legend span+span{color:var(--o)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 5px;border-bottom:1px solid #e5eaed;text-align:right}th{color:#526879;font-size:14px}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:700}tr:last-child td{border-bottom:none}.track{background:#eff3f5;border-radius:6px;margin:8px 0 15px;position:relative;height:18px}.track i{display:block;background:#139589;border-radius:6px;height:100%}.track .dot{position:absolute;width:16px;height:16px;top:1px;transform:translateX(-50%);background:#066f69;border-radius:50%;border:2px solid white}.track .mark{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--o)}
+footer{margin-top:12px}.actions{margin:12px 0}.soft{background:#e3f5f1;border-color:#b5ded8;color:#00665e}details{background:white;border-radius:9px;margin-top:8px;border:1px solid var(--b);padding:10px 14px}summary{font-weight:700;cursor:pointer}pre{padding:14px;overflow:auto;background:#132f42;color:white;border-radius:8px;font-size:14px}code{font-size:14px}small{display:block}#overview td:nth-child(2){text-align:left}.mask{padding:28px 12px;text-align:center;background:#f1f5f7;border-radius:10px} [hidden]{display:none!important}
+@media(max-width:710px){.grid{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}.chart{height:125px}header b{letter-spacing:.5px}button,a.btn{font-size:14px;padding:7px 8px}table{font-size:14px}.nums{gap:4px}.nums select{padding:5px 0;font-size:14px}.optional{display:none}}
+@media(min-width:711px) and (max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:711px){
+main{padding:12px 16px}header,nav,h1{margin-bottom:8px}header button,header a.btn,.row button{padding:5px 10px}nav button{padding:7px 4px}section{padding:14px}h1{font-size:25px}.chart{height:131px;margin:12px 0 5px}.nums{margin:6px 0}.hint{margin-top:9px;padding:9px 12px}details{margin-top:7px;padding:7px 12px}th,td{padding:5px}h2{margin-bottom:6px}footer{margin-top:8px}#lower{display:flex;gap:10px}#lower details{flex:1;min-width:0}#lower:has(details[open]){display:block}
+}
+.bar b{z-index:2;text-shadow:1px 1px white,-1px -1px white}.nums input{color:#18344a}
+[hidden]{display:none!important}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);margin:12px 0}
+#tabs button{font-size:14px}
+.fore{display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;background:#18344a;color:#fff;padding:10px 16px;border-radius:11px}
+.fore b{color:#90ebda}.fore span{font-weight:650}.fore small{color:#daebf3;margin-left:auto}
+#lab h1{font-size:clamp(21px,2.6vw,27px);margin:6px 0 10px}
+#lab section{padding:10px 15px}
+.filters{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.filters button{padding:5px 11px}
+.filters button[aria-pressed=true],#reveal{background:#00776d;color:white;border-color:#00776d}
+#lab table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px}
+#lab th,#lab td{text-align:center;padding:5px 2px;height:35px}
+#lab th{font-size:14px;background:#f2f6f8}
+#lab td button{background:none;border:0;padding:1px 3px;font-size:15px;color:#18344a;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a1b8c5}
+#lab tr.mute td,#lab tr.mute button{color:#708293}
+#lab tr.mute .meter{opacity:.26}
+#lab tr.chosen{background:#fff4dc}
+#lab tr.chosen td:first-child{box-shadow:inset 4px 0 #cb8016}
+#lab tr.key{background:#e3f6f1}
+#lab tr.key td:first-child{box-shadow:inset 4px 0 #00776d}
+#lab th.u,#lab .u{color:#00776d}#lab th.f,#lab .f{color:#b74618}
+.track01{display:flex;align-items:center;gap:8px;padding:0 8px;font-weight:700}
+.track01 b{min-width:24px;text-align:right}
+.meter{flex:1;background:#eaf0f2;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:11px;background:currentColor;border-radius:3px}
+#lab .hint{margin-top:9px;padding:10px 14px}
+#lab .hint span{display:block;font-size:14px;margin-top:3px}
+#lab footer{margin-top:8px}#lab small{font-size:14px}
+#lab .note{font-size:14px;color:#526879;margin-top:7px}
+#lab .rain{font-weight:700;color:#225988}
+#lab .narrow{display:none}
+#lab #criteria{background:#edf3f7;border-radius:8px;padding:7px}
+#criteria[hidden]{display:none}
+#found section{margin:10px 0}
+@media(max-width:800px){#tabs{grid-template-columns:repeat(3,1fr)}.fore small{display:none}.track01{padding:0 3px;gap:3px}#lab section{padding:8px}#lab td button{font-size:14px}}
+@media(max-width:590px){#lab .wide{display:none}#lab .narrow{display:inline}#lab table,#lab td button{font-size:14px}#lab th,#lab td{padding:4px 0}#lab td button{padding:0}#lab col:first-child{width:20%!important}#lab col:nth-child(2){width:12%!important}#lab col:nth-child(3){width:12%!important}#lab col:nth-child(4){width:16%!important}#lab col:nth-child(5),#lab col:nth-child(6){width:20%!important}.track01{display:block;position:relative}.track01 .meter{display:block;margin:0 3px}.meter i{height:5px}.fore{justify-content:space-between;gap:3px;padding:9px;font-size:14px}#lab section{padding:6px}.filters button{padding:4px 7px}#tabs button{padding:6px 0}#lab .row{gap:5px}#lab .row button{padding:6px 8px}main{padding:8px}#lab .tag{letter-spacing:.4px}}
+</style>
+<main><header><b>DATA LAB</b><small>01 · 데이터 분석의 시작</small><a class="btn push" id="home" href="#list">목록</a><button id="fs">확대</button></header>
+<div id="catalog" hidden></div>
+<div id="lab">
+<div class="fore"><b>내일 예보</b><span>토요일</span><span>비</span><span>최고 29℃</span><span>8mm</span><small>우산과 부채를 합쳐 100개 준비</small></div>
+<nav id="tabs" aria-label="탐색 질문"></nav>
+<div class="row"><span class="tag" id="step"></span><button class="push" id="reset">초기화</button><button id="reveal">결과 보기</button></div>
+<h1 id="q"></h1>
+<section>
+<div class="filters" id="filters"><small>날씨 강조</small></div>
+<div class="filters" id="criteria" hidden><small>비교 기준</small></div>
+<table aria-label="7월의 판매 기록 8일분"><colgroup><col style="width:17%"><col style="width:10%"><col style="width:13%"><col style="width:14%"><col style="width:23%"><col style="width:23%"></colgroup>
+<thead><tr><th>날짜<span class="wide"> · 요일</span></th><th>날씨</th><th>최고<span class="wide">기온</span><span class="narrow"><br>℃</span></th><th>강수량<span class="narrow"><br>mm</span></th><th class="u">우산<span class="wide"> 판매량</span>(개)</th><th class="f">부채<span class="wide"> 판매량</span>(개)</th></tr></thead><tbody id="records"></tbody></table>
+<div class="note" id="guide"></div>
+</section>
+<div class="hint" id="answer" aria-live="polite"></div>
+<footer>DATA DETECTIVE · LAB-01-01 <span class="push">2024년 7월 · 수업용 모의 데이터 8일분</span></footer>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),rows=[[1, "맑음", 25, 0, "월", 3, 18], [2, "비", 24, 5, "화", 31, 7], [6, "맑음", 32, 0, "토", 5, 46], [7, "비", 30, 7, "일", 38, 25], [10, "흐림", 29, null, "수", 7, 27], [13, "비", 28, 10, "토", 54, 22], [14, "맑음", 30, 0, "일", 4, 39], [18, "비", 22, 15, "목", 63, 3]]
+ const catalogItems=[{file:'LAB-01-01.html',title:'과거 판매 기록 탐색하기',lesson:'01. 데이터 분석의 시작',parts:[['all','전체 기록','우산 부채 8일 판매량'],['umbrella','우산 최다 판매','우산 최대'],['fan','부채 최다 판매','부채 최대'],['rain','비 오는 날의 부채','비 날씨'],['forecast','내일과 비슷한 날','강수량 토요일 기온 예보'],['variation','같은 날씨, 다른 판매량','변이성 우산 비']]}, {file:'LAB-02-01.html',title:'기초 통계량 한눈에 보기',lesson:'02. 데이터 이해와 전처리',parts:[['center','평균과 중앙값','단체 주문 대표값 이상값 우산'],['freq','빈도와 최빈값','날씨 비율 맑음'],['spread','흩어진 정도','분산 표준편차 범위 산포도 가게'],['all','전체 보기','합계 최솟값 최댓값 통계량']]},{file:'LAB-02-02.html',title:'데이터 전처리 전후 비교하기',lesson:'02. 데이터 이해와 전처리',parts:[['type','자료형 변환','기온 숫자 문자열 단위 변환'],['duplicate','중복값','주문 중복 제거 판매량'],['outlier','이상값','이상치 999 평균 표준편차 결측값'],['normalize','표현 통일','날씨 요일 빈도 비옴 정제']]}]
+function catalog(){
+ $('home').hidden=true;$('lab').hidden=true;$('catalog').hidden=false
+ $('catalog').innerHTML='<h1>데이터 분석 실험실</h1><p>차시 또는 개념을 검색하고 원하는 실습을 여세요.</p><input id="search" type="search" placeholder="예) 판매 기록, 변이성, 중앙값" aria-label="실습 검색" style="width:100%;margin:10px 0 18px;padding:14px"><div id="found"></div>'
+ $('search').oninput=()=>{
+ let q=$('search').value.replace(/\s/g,'').toLowerCase()
+ $('found').innerHTML=catalogItems.map(item=>{
+ let parts=item.parts.filter(p=>(item.title+item.lesson+item.file+p.join('')).replace(/\s/g,'').toLowerCase().includes(q))
+ if(!parts.length)return ''
+ let path=item.file==="LAB-01-01.html"?"":item.file
+ return '<section><span class="tag">'+item.lesson+'</span><h2 style="margin-top:8px">'+item.title+'</h2><div class="actions">'+parts.map(p=>'<a class="btn" href="'+path+'#'+p[0]+'">'+p[1]+' ↗</a>').join('')+'</div><small>'+(item.file.includes('01-01')?'7월의 판매 기록을 내일 예보와 비교하고 날씨가 같은 날의 차이를 찾아봅니다.':item.file.includes('02-02')?'처리 방법에 따라 기록과 분석 결과가 어떻게 달라지는지 살펴봅니다.':'우산 판매량과 날씨 기록을 바꿔 가며 통계량을 비교합니다.')+'</small></section>'}).join('')||'<p>일치하는 실습이 없습니다. 다른 검색어를 입력해 보세요.</p>'}
+ $('search').oninput()
+}
+
+const ids=['all','umbrella','fan','rain','forecast','variation'],names=['전체 기록','① 우산 최다','② 부채 최다','③ 비와 부채','④ 내일 예보','⑤ 판매량 차이']
+const qs=['과거 판매 기록 탐색하기','우산이 가장 많이 팔린 날은 언제인가요?','부채가 가장 많이 팔린 날은 언제인가요?','비가 오는 날에는 부채가 전혀 팔리지 않았나요?','내일과 가장 비슷한 날은 언제인가요?','비가 오는 날의 우산 판매량은 모두 같았나요?']
+const weathers=['전체','맑음','흐림','비'],criteria=['기온','강수량','요일']
+const rainy=rows.filter(r=>r[1]==='비'),biggest=(a,i)=>a.reduce((x,y)=>x[i]>y[i]?x:y)
+let k,w,c,openResult,chosen
+function buttons(el,labels,action){
+ labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>action(i);$(el).append(b)})
+}
+function press(el,i){$(el).querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
+function jump(i){if(location.hash==='#'+ids[i])route();else location.hash=ids[i]}
+buttons('tabs',names,jump)
+buttons('filters',weathers,i=>{w=i;openResult=false;chosen=[];render()})
+buttons('criteria',criteria,i=>{c=i;openResult=false;chosen=[];render()})
+function meter(n,cls){return '<td><div class="track01 '+cls+'"><span class="meter"><i style="width:'+100*n/70+'%"></i></span><b>'+n+'</b></div></td>'}
+function pick(day){
+ if(openResult){openResult=false;chosen=[]}
+ if(chosen.includes(day))chosen=chosen.filter(x=>x!==day)
+ else chosen=[...chosen.slice(-1),day]
+ render();$('records').querySelector('[data-day="'+day+'"]').focus({preventScroll:true})
+}
+function render(){
+ $('step').textContent=k?'질문 '+k+' / 5':'01 · 2-1'
+ $('q').textContent=qs[k];$('criteria').hidden=k!==4;$('filters').hidden=k!==4?false:true
+ press('tabs',k);press('filters',w);press('criteria',c)
+ $('reveal').textContent=openResult?'결과 가리기':k?'결과 보기':'탐색 안내'
+ let key=[],txt='',note='',active=rows.filter(r=>!w||r[1]===weathers[w])
+ if(k===0){
+  txt='날씨를 선택하면 해당하는 날의 기록이 진하게 표시됩니다. 날짜를 두 개 눌러 판매량을 비교해 보세요.'
+  note='우산과 부채의 막대는 같은 눈금입니다. 질문 ①부터 차례로 살펴보세요.'
+ }else if(k<3){
+  let i=k+4,r=biggest(rows,i);key=[r[0]]
+  txt='7월 '+r[0]+'일에 '+(i===5?'우산이 ':'부채가 ')+r[i]+'개로 가장 많이 팔렸습니다.'
+  note='8일 전체에서 찾은 결과입니다. 그날은 '+r[1]+', 최고기온은 '+r[2]+'℃였습니다.'
+ }else if(k===3){
+  key=rainy.map(r=>r[0]);txt='비가 온 네 날 모두 부채가 팔렸습니다. 날짜순으로 '+rainy.map(r=>r[6]+'개').join(', ')+'입니다.'
+  note='비가 온 날 중 부채가 가장 많이 팔린 7월 7일의 기온은 어땠나요?'
+ }else if(k===4){
+  let dist=r=>[Math.abs(r[2]-29),Math.abs(r[3]-8),r[4]==='토'?0:1][c]
+  let min=Math.min(...rainy.map(dist)),matches=rainy.filter(r=>dist(r)===min);key=matches.map(r=>r[0])
+  txt='비가 온 날 중 '+matches.map(r=>'7월 '+r[0]+'일').join('과 ')+['의 최고기온이 예보와 각각 1℃ 차이로 가장 가깝습니다.','의 강수량이 7mm로 예보와 1mm 차이입니다.','이 내일과 같은 토요일입니다.'][c]
+  note='비교 기준을 바꿔 보세요. 어떤 조건을 중요하게 보느냐에 따라 후보가 달라집니다.'
+ }else{
+  key=rainy.map(r=>r[0]);txt='비가 온 날의 우산 판매량은 31개, 38개, 54개, 63개입니다. 가장 많이 팔린 날과 가장 적게 팔린 날은 32개 차이가 납니다.'
+  note='이처럼 관측값이 서로 다른 특성을 변이성이라고 합니다. 강수량, 기온, 요일 외에 어떤 정보가 더 필요할까요?'
+ }
+ if(openResult&&k)active=k<3?rows:rainy
+ $('records').innerHTML=rows.map(r=>{
+  let [d,weather,temp,rain,day,u,f]=r
+  let sel=chosen.includes(d)&&!openResult
+  let cls=openResult&&key.includes(d)?'key':sel?'chosen':active.includes(r)?'':'mute'
+  return '<tr class="'+cls+'"><td><button data-day="'+d+'" aria-label="7월 '+d+'일 '+day+'요일 비교" aria-pressed="'+sel+'"><span class="wide">7월 </span>'+d+'일('+day+')</button></td><td class="'+(weather==='비'?'rain':'')+'">'+weather+'</td><td>'+temp+'<span class="wide">℃</span></td><td>'+(rain===null?'미확인':rain+'<span class="wide">mm</span>')+'</td>'+meter(u,'u')+meter(f,'f')+'</tr>'
+ }).join('')
+ $('guide').textContent=(k===4?'비가 온 날만 비교합니다. ':active.length+'일 강조 · ')+'막대 눈금 0~70개 · 미확인은 0mm와 다릅니다.'
+ if(!openResult){
+  txt=['날짜를 두 개 선택하면 우산과 부채 판매량을 비교할 수 있어요.','우산 열의 막대 길이를 살펴보고 날짜를 눌러 보세요.','부채 열에서 가장 긴 막대를 찾아보세요.','비가 온 날의 부채 판매량을 한 줄씩 읽어 보세요.','비가 온 날 중 '+['최고기온이 29℃에 가장 가까운 날을 모두 골라 보세요.','강수량이 8mm에 가장 가까운 날을 찾아보세요.','내일과 요일이 같은 날을 찾아보세요.'][c],'비가 온 날 중 우산이 가장 적게 팔린 날과 가장 많이 팔린 날을 선택해 보세요.'][k]
+  note=k===4?'예보와 비교할 기준을 하나씩 바꿔 보세요.':'날짜를 다시 누르면 선택이 해제됩니다.'
+  let [a,b]=chosen.map(d=>rows.find(r=>r[0]===d))
+  if(a)note='7월 '+a[0]+'일 선택 · '+(b?'7월 '+b[0]+'일과 비교하면 우산은 '+Math.abs(a[5]-b[5])+'개, 부채는 '+Math.abs(a[6]-b[6])+'개 차이입니다.':'비교할 날짜를 하나 더 선택하세요.')
+ }
+ $('answer').innerHTML='<b>'+(openResult?(k?'확인':'사용 방법'):'살펴보기')+'</b>'+txt+'<span>'+note+'</span>'
+}
+$('records').onclick=e=>{let b=e.target.closest('button');if(b)pick(+b.dataset.day)}
+$('reveal').onclick=()=>{openResult=!openResult;if(openResult&&k)w=k<3?0:3;render()}
+$('reset').onclick=()=>jump(0)
+function route(){
+ let h=location.hash.slice(1)
+ if(h==='list'){catalog();return}
+ $('catalog').hidden=true;$('home').hidden=$('lab').hidden=false
+ k=Math.max(0,ids.indexOf(h));w=k>=3?3:0;c=0;chosen=[];openResult=false
+ render();window.scrollTo(0,0)
+}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+if(location.protocol!=='file:')$('home').href='../index.html'
+window.onhashchange=route;route()
+</script></html>
