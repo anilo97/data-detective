@@ -115,7 +115,7 @@ footer{margin-top:12px}.actions{margin:12px 0}.soft{background:#e3f5f1;border-co
 main{padding:12px 16px}header,nav,h1{margin-bottom:8px}header button,header a.btn,.row button{padding:5px 10px}nav button{padding:7px 4px}section{padding:14px}h1{font-size:25px}.chart{height:131px;margin:12px 0 5px}.nums{margin:6px 0}.hint{margin-top:9px;padding:9px 12px}details{margin-top:7px;padding:7px 12px}th,td{padding:5px}h2{margin-bottom:6px}footer{margin-top:8px}#lower{display:flex;gap:10px}#lower details{flex:1;min-width:0}#lower:has(details[open]){display:block}
 }
 .bar b{z-index:2;text-shadow:1px 1px white,-1px -1px white}.nums input{color:#18344a}
-</style>
+#slider{display:block;margin:6px 0 0}#amount{font-weight:700;color:var(--t)}.scale{display:grid;grid-template-columns:1fr 1fr 1fr;color:#526879;font-size:14px}.scale span:nth-child(2){text-align:center}.scale span:last-child{text-align:right}.experiment{margin-top:5px;line-height:1.4}</style>
 <main><header><b>DATA LAB</b><small>02 · 기초 통계량</small><a id="home" class="push btn" href="#list">목록</a><button id="fs">확대</button></header>
 <div id="catalog" hidden></div>
 <div id="lab"><nav id="tabs" aria-label="학습 주제"></nav><div class="row"><span id="tag" class="tag"></span><button class="push" id="show"></button><button id="reset">초기화</button></div>
@@ -130,18 +130,18 @@ function stats(d){
  const n=d.length,total=d.reduce((p,q)=>p+q,0),avg=total/n,sorted=[...d].sort((p,q)=>p-q),m=sorted[2],v=d.reduce((p,q)=>p+(q-avg)**2,0)/(n-1),counts=sorted.map(u=>d.filter(v=>v===u).length),max=Math.max(...counts)
  return {n,total,avg,m,sorted,v,sd:Math.sqrt(v),lo:sorted[0],hi:sorted[4],range:sorted[4]-sorted[0],mode:max===1?'모두 1회':[...new Set(sorted.filter((u,i)=>counts[i]===max))].join(', ')}
 }
-function nums(d,k){return '<div class="nums">'+d.map((v,i)=>'<label>'+(i+1)+'일<input aria-label="'+({x:'판매량',a:'A 가게',b:'B 가게'}[k])+' '+(i+1)+'일" data-k="'+k+'" data-i="'+i+'" type="number" min="0" max="1000" step="1" value="'+v+'"></label>').join('')+'</div>'}
+function nums(d,k){return '<div class="nums">'+d.map((v,i)=>'<label>'+(i+1)+'일<input aria-label="'+({x:'판매량',a:'A 가게',b:'B 가게'}[k])+' '+(i+1)+'일" data-k="'+k+'" data-i="'+i+'" type="number" min="0" max="'+(k==='x'&&i===4?500:1000)+'" step="1"  value="'+v+'"></label>').join('')+'</div>'}
 const tbl=(heads,rows)=>'<table><thead><tr>'+heads.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const metric=(k,v,l,u)=>'<div class="metric"><div>'+k+'<strong>'+v+'</strong></div><div>'+l+'<strong>'+u+'</strong></div></div>'
 function render(){
  $('catalog').hidden=true;$('lab').hidden=false;$('home').hidden=false
  $('tabs').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="location.hash=keys['+i+']">'+n+'</button>').join('')
  $('question').textContent=qs[tab];$('tag').textContent=['OVERVIEW','CENTER','FREQUENCY','SPREAD'][tab]
- let left=tab<2?'<h2>우산 판매량 <small style="display:inline">· 5일간, 단위 개</small></h2><div id="chart"></div>'+nums(x,'x')+'<div class="row"><b>5일 판매량</b><output class="push" id="amount"></output></div><input type="range" min="0" max="1000" aria-label="5일 판매량 조절" id="slider" value="'+x[4]+'"><div class="row"><button onclick="preset(20)">기본 20개</button><button class="soft" onclick="preset(200)">단체 주문 200개</button><button onclick="preset(500)">500개</button></div>':tab===2?'<h2>10일간의 날씨</h2><p class="muted">날짜별 날씨를 바꾸고 빈도와 비율을 비교하세요.</p><div class="nums">'+w.map((v,i)=>'<label>'+(i+1)+'일<select data-i="'+i+'">'+weather.map(s=>'<option '+(v===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'</div><button onclick="w=[0,1,0,2,0,1,0,1,2,1].map(i=>weather[i]);render()">공동 최빈값 예제</button>':'<h2>두 가게의 판매량 · 개</h2><b>A 가게</b>'+nums(a,'a')+'<b>B 가게</b>'+nums(b,'b')+'<button onclick="b=Array(5).fill(20);render()">B 가게 매일 20개</button>'
+ let left=tab<2?'<h2>우산 판매량 <small style="display:inline">· 5일간, 단위 개</small></h2><div id="chart"></div>'+nums(x,'x')+'<div class="row"><label for="slider"><b>마지막 날(5일째) 판매량 조절</b></label><output class="push" for="slider" id="amount"></output></div><input type="range" min="0" max="500" step="1" id="slider" value="'+x[4]+'"><div class="scale"><span>0개</span><span>250개</span><span>500개</span></div><small class="experiment">마지막 날의 판매량을 20개에서 200개로 바꿔 보세요. 평균과 중앙값은 각각 어떻게 달라지나요?</small>':tab===2?'<h2>10일간의 날씨</h2><p class="muted">날짜별 날씨를 바꾸고 빈도와 비율을 비교하세요.</p><div class="nums">'+w.map((v,i)=>'<label>'+(i+1)+'일<select data-i="'+i+'">'+weather.map(s=>'<option '+(v===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'</div><button onclick="w=[0,1,0,2,0,1,0,1,2,1].map(i=>weather[i]);render()">공동 최빈값 예제</button>':'<h2>두 가게의 판매량 · 개</h2><b>A 가게</b>'+nums(a,'a')+'<b>B 가게</b>'+nums(b,'b')+'<button onclick="b=Array(5).fill(20);render()">B 가게 매일 20개</button>'
  $('work').innerHTML='<div class="grid"><section>'+left+'<small id="warn" role="status"></small></section><section id="out" aria-live="polite"></section></div>'
  update()
 }
-function preset(n){x[4]=n;render()}
+
 function update(){
  let out='',info='',tip='',py='import pandas as pd\n',ask=['대표값과 흩어진 정도를 나타내는 통계량을 구분해 보세요.','마지막 날의 판매량을 바꾸면 평균과 중앙값 중 어느 쪽이 더 많이 움직일까요?','어느 날씨가 가장 자주 나타났나요? 두 날씨의 횟수가 같다면요?','두 가게 중 다음 날 판매량을 가늠하기 쉬운 곳은 어디인가요?'][tab]
  if(tab<2){
@@ -174,7 +174,7 @@ $('work').oninput=e=>{
  let t=e.target,i=+t.dataset.i
  if(t.id==='slider'){x[4]=+t.value;document.querySelector('[data-i="4"]').value=t.value}
  else if(t.tagName==='SELECT')w[i]=t.value
- else if(t.dataset.k){if(!t.value||!t.validity.valid||!Number.isInteger(+t.value)){$('warn').textContent='0~1000 사이의 정수를 입력하세요. 직전 값으로 계산 중입니다.';return}({x,a,b})[t.dataset.k][i]=+t.value}
+ else if(t.dataset.k){if(!t.value||!t.validity.valid||!Number.isInteger(+t.value)){$('warn').textContent='0~'+t.max+' 사이의 정수를 입력하세요. 직전 값으로 계산 중입니다.';return}({x,a,b})[t.dataset.k][i]=+t.value}
  $('warn').textContent='';update()
 }
 $('work').onfocusout=e=>{let t=e.target;if(t.dataset.k){t.value=({x,a,b})[t.dataset.k][+t.dataset.i];$('warn').textContent=''}}
