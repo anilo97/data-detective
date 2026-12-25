@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 워크북 · DATA DETECTIVE</title>
+<link rel="stylesheet" href="style.css">
+<div class="demo">시안입니다. 기록은 이 브라우저에만 저장됩니다. 실제로 쓰는 비밀번호는 넣지 마세요.</div>
+<main id="app"></main>
+<script src="config.js"></script><script src="store.js"></script>
+<script>
+const app=document.getElementById('app'),$=id=>document.getElementById(id)
+const FORE='<div class="fore"><b>내일 예보</b><span>토요일</span><span>비</span><span>최고 29℃</span><span>8mm</span><span class="push">우산과 부채를 합쳐 100개 준비</span></div>'
+const STAGES=['문제','계획','데이터','분석','결론']
+const LIST=[
+ ['1일차',[['WEB-01','첫 번째 결정','web01'],['WEB-02','두 번째 결정','web02'],['WEB-03','데이터 오류 탐정'],['WEB-04','분석 방법 고르기'],['WEB-05','수상한 상관관계'],['WEB-06','최종 결정']]],
+ ['2일차 · 3일차',[['READ','나의 탐구 도서와 독서 기록'],['2일차','「소나기」 공동 탐구'],['3일차','나의 데이터 탐구']]]]
+let me,rec
+const flow=i=>'<ol class="flow" aria-label="데이터 탐구 과정">'+STAGES.map((s,j)=>`<li${i===j?' aria-current="step"':''}>${s}</li>`).join('')+'</ol>'
+const head=()=>`<header><b class="logo">DATA DETECTIVE</b><small>${esc(me.sid)} ${esc(me.name)}</small>${me.role==='teacher'?'<a class="btn" href="teacher.html">선생님 화면</a>':''}<a class="btn push" href="#home">나의 활동</a><button id="out">로그아웃</button></header>`
+const draftKey=k=>'dd-draft-'+me.sid+'-'+k
+const draft=k=>JSON.parse(sessionStorage.getItem(draftKey(k))||'null')
+const setDraft=(k,v)=>v?sessionStorage.setItem(draftKey(k),JSON.stringify(v)):sessionStorage.removeItem(draftKey(k))
+function page(html){app.innerHTML=head()+html;$('out').onclick=async()=>{await Store.signOut();route()}}
+async function busy(btn,err,fn){if(btn.disabled)return;btn.disabled=true;$(err).textContent='';try{await fn()}catch(e){$(err).textContent=e.name==='Error'?e.message:'연결하지 못했습니다. 쓴 내용은 그대로 있습니다. 인터넷을 확인하고 다시 눌러 주세요.'}finally{btn.disabled=false}}
+
+function auth(up){
+ app.innerHTML=`<div class="auth"><header><b class="logo">DATA DETECTIVE</b></header><h1>나의 워크북</h1><nav><button aria-pressed="${!up}" id="tin">로그인</button><button aria-pressed="${up}" id="tup">회원가입</button></nav>
+ <section><form id="fm" novalidate>${up?'<p class="muted">처음 한 번만 가입하면 3일 동안 계속 쓸 수 있습니다.</p>':''}
+ <label class="f">학번<input id="sid" inputmode="numeric" maxlength="5" autocomplete="username" placeholder="예: 2115"></label>
+ ${up?'<label class="f">이름<input id="nm" maxlength="20" autocomplete="name"></label>':''}
+ <label class="f">비밀번호${up?' (6자 이상)':''}<input id="pw" type="password" autocomplete="${up?'new':'current'}-password"></label>
+ ${up?'<label class="f">비밀번호 한 번 더<input id="pw2" type="password" autocomplete="new-password"></label>':''}
+ <p class="err" id="err" role="alert"></p><button class="main" id="go" style="width:100%;margin-top:14px">${up?'가입하고 시작하기':'로그인'}</button></form></section>
+ <small>비밀번호를 잊었다면 선생님께 말해 주세요.</small></div>`
+ $('tin').onclick=()=>auth(false);$('tup').onclick=()=>auth(true)
+ $('fm').onsubmit=e=>{e.preventDefault();busy($('go'),'err',async()=>{
+  const sid=$('sid').value.trim(),pw=$('pw').value,bad=m=>{throw new Error(m)}
+  if(!/^\d{4,5}$/.test(sid))bad('학번을 숫자 4~5자리로 써 주세요.')
+  if(up){const n=$('nm').value.trim();if(n.length<2)bad('이름을 써 주세요.');if(pw.length<6)bad('비밀번호를 6자 이상으로 정해 주세요.');if(pw!==$('pw2').value)bad('두 비밀번호가 서로 다릅니다.');await Store.signUp(sid,n,pw)}
+  else{if(!pw)bad('비밀번호를 써 주세요.');await Store.signIn(sid,pw)}
+  if((await Store.me()).role==='teacher')return location.replace('teacher.html')
+  await route()})}
+}
+const finished=k=>k==='web02'?rec.web02?.data.umbrella!=null:!!rec[k]
+function home(){
+ page(`<h1>${esc(me.name)} 탐정의 활동</h1>`+LIST.map(([d,a])=>`<section><h2>${d}</h2>${a.map(([n,t,k])=>k?`<div class="item"><span>${n}</span><span>${t}</span><span class="push">${finished(k)?'완료 ':''}<a class="btn${finished(k)?'':' main'}" href="#${k}">${finished(k)?'다시 보기':'시작하기'}</a></span></div>`:`<div class="item off"><span>${n}</span><span>${t}</span><span class="push">준비 중</span></div>`).join('')}</section>`).join(''))
+}
+const picker=v=>`<div class="split"><div>우산<strong><span id="u">${v}</span>개</strong></div><div>부채<strong><span id="fa">${100-v}</span>개</strong></div></div>
+ <input type="range" id="rg" min="0" max="100" value="${v}" aria-label="우산 수량"><div class="fine"><button type="button" id="mi" aria-label="우산 1개 줄이기">−1</button><label>우산 <input type="number" id="nb" min="0" max="100" value="${v}"> 개</label><button type="button" id="pl" aria-label="우산 1개 늘리기">+1</button></div>`
+function bindPicker(on){
+ const set=(v,keep)=>{v=Math.max(0,Math.min(100,Math.round(+v||0)));$('u').textContent=v;$('fa').textContent=100-v;$('rg').value=v;if(!keep)$('nb').value=v;on(v)}
+ $('rg').oninput=e=>set(e.target.value);$('nb').oninput=e=>set(e.target.value,true);$('nb').onblur=()=>set($('rg').value)
+ $('mi').onclick=()=>set(+$('rg').value-1);$('pl').onclick=()=>set(+$('rg').value+1)
+}
+const needReason=s=>{if(s.trim().length<10)throw new Error('이유를 한 문장 이상 써 주세요.')}
+
+function web01(edit){
+ const r=rec.web01,locked=!!rec.web02
+ const top=`<span class="tag">WEB-01 · 01차시</span><h1>내일 우산과 부채를 몇 개씩 준비할까요?</h1>${flow(0)}${FORE}`
+ if(r&&!(edit&&!locked)){
+  page(top+`<div class="ok"><b>첫 번째 결정을 저장했습니다.</b> 이 기록은 WEB-02와 WEB-06에서 자동으로 불러옵니다.</div>
+  <section><h2>나의 첫 번째 결정</h2><div class="bars">${bar('첫 번째',r.data.umbrella)}</div><p class="quote">${esc(r.data.reason)}</p>${locked?'<small>판매 기록을 열어 본 뒤에는 첫 번째 결정을 고칠 수 없습니다. 처음 생각과 나중 생각을 비교하기 위해서입니다.</small>':'<button id="ed">고치기</button>'}</section><a class="btn main" href="#web02">WEB-02로 가기</a>`)
+  if(!locked)$('ed').onclick=()=>web01(true);return
+ }
+ const s=draft('web01')||(r?{...r.data}:{umbrella:50,reason:''})
+ page(top+`<section><h2>1. 막대를 움직여 우산 수량을 정하세요</h2><p class="muted">부채는 100개에서 우산을 뺀 수로 자동 계산됩니다. 정답은 없습니다.</p>${picker(s.umbrella)}</section>
+ <section><h2>2. 그렇게 정한 이유를 쓰세요</h2><label for="rs" class="muted">한두 문장이면 됩니다. 예보의 어떤 점을 보고 정했나요?</label><textarea id="rs" maxlength="300">${esc(s.reason)}</textarea></section>
+ <p class="err" id="err" role="alert"></p><button class="main" id="sv">3. 첫 번째 결정 저장하기</button>`)
+ bindPicker(v=>{s.umbrella=v;setDraft('web01',s)})
+ $('rs').oninput=e=>{s.reason=e.target.value;setDraft('web01',s)}
+ $('sv').onclick=()=>busy($('sv'),'err',async()=>{needReason(s.reason);rec.web01=await Store.save('web01',{umbrella:s.umbrella,reason:s.reason.trim()});setDraft('web01');web01();scrollTo(0,0)})
+}
+const CONDS=['날씨','최고기온','강수량','요일','판매량']
+function web02(edit){
+ const top=`<span class="tag">WEB-02 · 01차시</span><h1>판매 기록을 보고 다시 결정하세요</h1>${flow(2)}`
+ if(!rec.web01)return page(top+'<section><p>첫 번째 결정이 아직 없습니다. WEB-01을 먼저 해 주세요.</p><a class="btn main" href="#web01">WEB-01로 가기</a></section>')
+ const a=rec.web01.data,first=`<section><h2>나의 첫 번째 결정</h2><div class="bars">${bar('첫 번째',a.umbrella)}</div><p class="quote">${esc(a.reason)}</p></section>`
+ if(!rec.web02){
+  page(top+FORE+first+'<section><h2>과거 8일의 판매 기록을 열어 볼까요?</h2><p>기록을 열면 첫 번째 결정은 더 이상 고칠 수 없습니다.</p><p class="err" id="err" role="alert"></p><button class="main" id="op">판매 기록 열기</button></section>')
+  $('op').onclick=()=>busy($('op'),'err',async()=>{rec.web02=await Store.save('web02',{umbrella:null});web02()});return
+ }
+ const r=rec.web02.data
+ if(r.umbrella!=null&&!edit){
+  page(top+`<div class="ok"><b>두 번째 결정을 저장했습니다.</b> ${diff(a.umbrella,r.umbrella)}</div><section><h2>두 결정 비교하기</h2><div class="bars">${bar('첫 번째',a.umbrella)}${bar('두 번째',r.umbrella)}</div></section>
+  <section><h2>나의 이유</h2><small>첫 번째</small><p class="quote">${esc(a.reason)}</p><small>두 번째 · 참고한 날 ${esc(r.days.join(', '))} · 살펴본 정보 ${esc(r.conds.join(', '))}</small><p class="quote">${esc(r.reason)}</p><button id="ed">두 번째 결정 고치기</button></section><a class="btn main" href="#home">나의 활동으로 가기</a>`)
+  $('ed').onclick=()=>web02(true);return
+ }
+ const s=draft('web02')||(r.umbrella!=null?structuredClone(r):{umbrella:a.umbrella,days:[],conds:[],reason:''})
+ page(top+FORE+first+`<section><h2>1. 결정에 참고할 날을 고르세요</h2><p class="muted">내일 예보와 견주어 보고, 참고할 날의 고르기를 누르세요. 여러 날을 골라도 됩니다.</p>
+ <table><thead><tr><th>날짜</th><th>날씨</th><th>최고<br>기온</th><th>강수량</th><th>우산</th><th>부채</th><th>참고</th></tr></thead><tbody>${DAYS.map((d,i)=>`<tr data-i="${i}"><td>${d[0]} ${d[1]}</td><td>${d[2]}</td><td>${d[3]}℃</td><td>${d[4]===null?'미확인':d[4]+'mm'}</td><td class="u">${d[5]}개</td><td class="fa">${d[6]}개</td><td><button type="button" aria-label="${d[0]} 고르기"></button></td></tr>`).join('')}</tbody></table>
+ <small>수업용 모의 데이터입니다. 자세히 살펴보려면 <a href="../lab/LAB-01-01.html" target="_blank">DATA LAB에서 판매 기록 보기</a></small></section>
+ <section><h2>2. 어떤 정보가 결정에 영향을 주었나요?</h2><div class="chips" id="cs">${CONDS.map(c=>`<button type="button">${c}</button>`).join('')}</div></section>
+ <section><h2>3. 수량을 다시 정하세요</h2><p class="muted">첫 번째 결정 그대로 두어도 됩니다.</p>${picker(s.umbrella)}<p id="df" style="text-align:center;font-weight:650"></p></section>
+ <section><h2>4. 수량을 바꾸거나 그대로 둔 이유를 쓰세요</h2><label for="rs" class="muted">고른 날의 판매량을 숫자로 넣어 한두 문장으로 쓰세요. 예: ○월 ○일은 ○○이 내일과 비슷했고 우산이 ○개 팔려서 …</label><textarea id="rs" maxlength="400">${esc(s.reason)}</textarea></section>
+ <p class="err" id="err" role="alert"></p><button class="main" id="sv">두 번째 결정 저장하기</button>`)
+ const tog=(l,x)=>l.includes(x)?l.filter(y=>y!==x):[...l,x]
+ const paint=()=>{document.querySelectorAll('tr[data-i]').forEach(t=>{const on=s.days.includes(DAYS[t.dataset.i][0]),b=t.querySelector('button');t.classList.toggle('on',on);b.textContent=on?'골랐음':'고르기';b.setAttribute('aria-pressed',on)})
+  $('cs').childNodes.forEach(b=>b.setAttribute('aria-pressed',s.conds.includes(b.textContent)));$('df').textContent='첫 번째 결정과 비교: '+diff(a.umbrella,s.umbrella)}
+ const ch=()=>{setDraft('web02',s);paint()}
+ document.querySelectorAll('tr[data-i] button').forEach((b,i)=>b.onclick=()=>{s.days=tog(s.days,DAYS[i][0]);ch()})
+ $('cs').childNodes.forEach(b=>b.onclick=()=>{s.conds=tog(s.conds,b.textContent);ch()})
+ bindPicker(v=>{s.umbrella=v;ch()});$('rs').oninput=e=>{s.reason=e.target.value;setDraft('web02',s)};paint()
+ $('sv').onclick=()=>busy($('sv'),'err',async()=>{
+  if(!s.days.length)throw new Error('1번에서 참고한 날을 하루 이상 골라 주세요.')
+  if(!s.conds.length)throw new Error('2번에서 영향을 준 정보를 하나 이상 골라 주세요.')
+  needReason(s.reason)
+  const days=DAYS.map(d=>d[0]).filter(d=>s.days.includes(d)),conds=CONDS.filter(c=>s.conds.includes(c))
+  rec.web02=await Store.save('web02',{umbrella:s.umbrella,days,conds,reason:s.reason.trim()});setDraft('web02');web02();scrollTo(0,0)})
+}
+async function route(){
+ me=await Store.me();if(!me)return auth(false)
+ if(me.role==='teacher'&&!location.hash)return location.replace('teacher.html')
+ try{rec=await Store.records()}catch(e){if(!await Store.me())return auth(false);app.innerHTML='<section><p>기록을 불러오지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.</p><button class="main" id="again">다시 불러오기</button></section>';$('again').onclick=route;return}
+ ({web01,web02}[location.hash.slice(1)]||home)();scrollTo(0,0)
+}
+onhashchange=route;route()
+</script></html>

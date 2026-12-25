@@ -1,0 +1,58 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선생님 화면 · DATA DETECTIVE</title>
+<link rel="stylesheet" href="style.css">
+<div class="demo">시안입니다. ‘예시’ 학생의 기록은 모두 지어낸 것입니다. 실제로는 선생님 계정으로 로그인해야 열립니다.</div>
+<main class="wide"><header><b class="logo">DATA DETECTIVE</b><small>선생님 화면</small><button class="push" id="re">새로 고침</button><a class="btn" href="index.html#home">학생 화면</a><button id="out" hidden>로그아웃</button></header>
+<div id="board" hidden>
+<h1>학생별 활동 기록</h1><div class="chips" id="flt"></div>
+<div class="cols"><section><table id="list"><thead><tr><th>학번</th><th>이름</th><th>첫 번째<br>우산</th><th>두 번째<br>우산</th><th>진행</th></tr></thead><tbody></tbody></table></section><section id="one" aria-live="polite"></section></div></div></main>
+<script src="config.js"></script><script src="store.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const R=(data,history=[])=>({data,history:history.map(data=>({data}))})
+const FAKE=[
+ {sid:'9901',name:'예시 하나',records:{web01:R({umbrella:50,reason:'비가 오지만 29℃로 더워서 우산과 부채가 비슷하게 팔릴 것 같다.'}),
+  web02:R({umbrella:70,days:['7/7','7/13'],conds:['날씨','최고기온','요일','판매량'],reason:'7월 13일은 비, 28℃, 토요일로 내일과 가장 비슷했다. 그날 우산 54개, 부채 22개가 팔려 우산이 약 71%였으므로 70개로 늘렸다.'}),
+  later:{'생활 속 질문 (WEB-04)':'요일에 따라 급식 잔반 양이 다를까? 요일별 평균을 막대그래프로 비교한다.','탐구 설계 (09차시)':'「운수 좋은 날」 김 첨지의 하루 수입은 특정 운행에 얼마나 의존했을까? 작품에서 네 번의 운임을 직접 표로 만들었다.','AI 코드 검증 (10차시)':'구성비의 합이 100%인지 확인했고, 150 ÷ 290을 직접 계산해 51.7%가 맞는지 대조했다.','결론과 근거 (11차시)':'네 번의 운임 290전 중 한 번이 150전(51.7%)으로 나머지를 합한 140전보다 많았다. 수입이 한 번의 운행에 크게 의존했다.','한계 (11차시)':'하루 기록뿐이라 평소 수입은 알 수 없다. 운행 시간과 비용도 반영하지 못했다.','달라진 생각과 생활 활용 (12차시)':'작품에서도 데이터를 만들 수 있다는 것을 알았다. 급식 잔반을 일주일 동안 재어 확인해 보고 싶다.'}}},
+ {sid:'9902',name:'예시 둘',records:{web01:R({umbrella:80,reason:'비가 온다고 했으니 우산이 훨씬 많이 필요하다.'}),web02:R({umbrella:72,days:['7/7','7/13'],conds:['날씨','최고기온'],reason:'비 온 날에도 30℃였던 7월 7일에는 부채가 25개 팔렸다. 부채를 조금 늘렸다.'},[{umbrella:80,days:['7/18'],conds:['날씨'],reason:'7월 18일에 비가 와서 우산이 63개 팔렸으므로 그대로 두었다.'}])}},
+ {sid:'9903',name:'예시 셋',records:{web01:R({umbrella:65,reason:'비가 오면 우산을 사는 사람이 더 많을 것이다.'}),web02:R({umbrella:65,days:['7/2','7/7','7/13','7/18'],conds:['날씨','판매량'],reason:'비 온 4일 모두 우산이 부채보다 많이 팔려서 처음 생각을 유지했다.'})}},
+ {sid:'9904',name:'예시 넷',records:{web01:R({umbrella:40,reason:'토요일이라 나들이객이 더워서 부채를 살 것 같다.'}),web02:R({umbrella:null})}},
+ {sid:'9905',name:'예시 다섯',records:{web01:R({umbrella:60,reason:'비가 8mm 온다고 해서 우산을 조금 더 준비했다.'})}},
+ {sid:'9906',name:'예시 여섯',records:{}}]
+const F=['전체','결정을 바꾼 학생','유지한 학생','아직 마치지 않은 학생'];let all,sel,f=0
+const d1=s=>s.records.web01?.data,d2=s=>s.records.web02?.data.umbrella!=null?s.records.web02.data:null
+const changed=s=>d2(s)&&d1(s).umbrella!==d2(s).umbrella
+const pass=s=>[true,changed(s),d2(s)&&!changed(s),!d2(s)][f]
+const state=s=>d2(s)?'WEB-02 완료':s.records.web02?'WEB-02 중':d1(s)?'WEB-01 완료':'시작 전'
+function list(){
+ const a=all.filter(pass);if(!a.includes(sel))sel=a[0]
+ $('flt').innerHTML=F.map((n,i)=>`<button aria-pressed="${i===f}">${n}</button>`).join('');$('flt').childNodes.forEach((b,i)=>b.onclick=()=>{f=i;list()})
+ const tb=$('list').tBodies[0];tb.innerHTML=a.map(s=>`<tr class="${s===sel?'on':''}"><td>${esc(s.sid)}</td><td><button>${esc(s.name)}</button></td><td>${d1(s)?.umbrella??'–'}</td><td>${d2(s)?.umbrella??'–'}</td><td>${state(s)}</td></tr>`).join('')||'<tr><td colspan="5">해당하는 학생이 없습니다.</td></tr>'
+ ;[...tb.rows].forEach((r,i)=>a[i]&&(r.onclick=()=>{sel=a[i];list();if(innerWidth<821)$('one').scrollIntoView()}));one()
+}
+function parts(s){
+ const LATER=['생활 속 질문 (WEB-04)','탐구 설계 (09차시)','AI 코드 검증 (10차시)','결론과 근거 (11차시)','한계 (11차시)','달라진 생각과 생활 활용 (12차시)']
+ const a=d1(s),b=d2(s),p=[]
+ p.push(['처음 생각 (WEB-01)',a&&`우산 ${a.umbrella}개, 부채 ${100-a.umbrella}개`,a?.reason])
+ for(const h of s.records.web02?.history||[])if(h.data.umbrella!=null)p.push(['두 번째 결정, 고치기 전',`우산 ${h.data.umbrella}개 · 참고한 날 ${h.data.days.join(', ')}`,h.data.reason])
+ p.push(['데이터를 본 뒤의 생각 (WEB-02)',b&&`우산 ${b.umbrella}개, 부채 ${100-b.umbrella}개 · ${diff(a.umbrella,b.umbrella)} · 참고한 날 ${b.days.join(', ')} · 살펴본 정보 ${b.conds.join(', ')}`,b?.reason])
+ for(const k of LATER)p.push([k,'',s.records.later?.[k]])
+ return p
+}
+function one(){
+ if(!sel)return $('one').innerHTML=''
+ const s=sel,p=parts(s)
+ $('one').innerHTML=`<div class="row"><h2>${esc(s.sid)} ${esc(s.name)}</h2><button class="push" id="cp">기록 복사</button></div><small>학생이 쓴 문장을 그대로 모았습니다. 생활기록부 문장은 자동으로 만들지 않습니다.</small>`+p.map(([t,m,q])=>`<div class="st${q?'':' none'}"><h3>${t}</h3>${q?`${m?`<small>${esc(m)}</small>`:''}<p class="quote">${esc(q)}</p>`:'<small>아직 기록이 없습니다.</small>'}</div>`).join('')+(LIVE?`<div class="st"><h3>비밀번호를 잊은 학생</h3><small>새 비밀번호를 정해 학생에게 알려 주세요.</small><form class="row" id="rp"><input id="np" autocomplete="off" aria-label="새 비밀번호" placeholder="6자 이상"><button id="rb">바꾸기</button></form><p class="err" id="rm" role="status"></p></div>`:'')
+ if(LIVE)$('rp').onsubmit=async e=>{e.preventDefault();const v=$('np').value;if(v.length<6)return $('rm').textContent='6자 이상으로 써 주세요.';$('rb').disabled=true;try{await Store.resetPassword(s.sid,v);$('np').value='';$('rm').textContent=s.name+' 학생의 비밀번호를 바꿨습니다.'}catch(x){$('rm').textContent=x.name==='Error'?x.message:'연결하지 못했습니다. 다시 눌러 주세요.'}$('rb').disabled=false}
+ $('cp').onclick=async e=>{const t=[s.sid+' '+s.name,...p.filter(x=>x[2]).map(([t,m,q])=>`\n[${t}]${m?'\n'+m:''}\n"${q}"`)].join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='복사했습니다'}catch{e.target.textContent='복사하지 못했습니다'}}
+}
+async function open_(){
+ const me=await Store.me(),ok=!LIVE||me?.role==='teacher'
+ if(!ok)return location.replace('index.html')
+ $('board').hidden=false;$('out').hidden=!LIVE
+ const keep=sel?.sid
+ try{const r=await Store.everyone();all=(LIVE?r:[...r,...FAKE]).sort((a,b)=>a.sid.localeCompare(b.sid));sel=all.find(s=>s.sid===(keep||'9901'))||all[0];list()}
+ catch(e){if(LIVE&&!await Store.me())return open_();$('one').innerHTML='<p>기록을 불러오지 못했습니다. 새로 고침을 눌러 주세요.</p>'}
+}
+$('re').onclick=open_;$('out').onclick=async()=>{await Store.signOut();location.replace('index.html')}
+open_()
+</script></html>
