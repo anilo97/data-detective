@@ -42,3 +42,6 @@ ul.plain{list-style:none;padding:0;margin:8px 0 0}ul.plain li{padding:6px 0;bord
 @media(max-width:560px){.ledger td button{font-size:14px;padding:3px 0}}
 .chips button small{display:block;font-weight:400;font-size:13px}.chips button[aria-pressed=true] small{color:#daebf3}
 .pickm{display:block;width:100%;text-align:left;font-weight:500;margin-top:7px}.pickm b{color:var(--t);margin-right:5px}h2.big{font-size:20px;line-height:1.5}.wait{color:#526879;background:#f2f6f8}
+.plot{margin:8px auto;max-width:500px}.plot svg{display:block;width:100%}.plot figcaption{display:flex;gap:16px;justify-content:center;font-size:14px}.plot figcaption svg{display:inline;width:14px;vertical-align:-2px}
+.clue{background:#fff8e8;border-left:4px solid #cb8016;border-radius:0 8px 8px 0;padding:9px 13px;margin-top:9px}.mini{margin-top:7px;font-size:14px}.mini th{background:none;text-align:left}
+.pickm.end[aria-pressed=true]{border-color:var(--n);box-shadow:inset 0 0 0 1px var(--n)}.pickm.end:disabled[aria-pressed=true]{opacity:1;background:#e1f3ef}.chips button:disabled[aria-pressed=true]{opacity:1}
