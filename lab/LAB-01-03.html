@@ -1,0 +1,308 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터의 구조와 변수 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--n:#225988;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:12px 16px}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:8px}
+header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}
+header b{border-left:5px solid;padding-left:9px}
+.push{margin-left:auto}
+a{color:var(--t);text-decoration:none}
+button,a.btn{font:inherit;font-size:14px;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:600}
+button:hover,a.btn:hover{background:#e7f6f4}
+button:focus-visible,a:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.05em;line-height:1.4;margin:6px 0 10px}
+p{margin:0}
+small,.note,footer{color:#526879;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin:12px 0}
+nav button{background:transparent;border:0;padding:7px 4px;white-space:nowrap}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#18344a;color:white}
+#reveal{background:var(--t);color:white;border-color:var(--t)}
+section{border:1px solid var(--b);background:white;padding:12px 15px;border-radius:14px;box-shadow:0 4px 18px #18344a06}
+.note{margin-top:8px}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin-top:9px;padding:10px 14px}
+.hint b{margin-right:10px}.hint span{display:block;font-size:14px;margin-top:3px}
+footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+[hidden]{display:none!important}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.modes button{padding:8px 12px;text-align:left;font-size:15px;line-height:1.4}
+.modes button span{display:block;font-size:14px;font-weight:500;color:#526879}
+.modes button[aria-pressed=true]{background:#e3f6f1;border-color:var(--t);box-shadow:inset 0 0 0 1px var(--t);color:var(--t)}
+.modes button[aria-pressed=true] span{color:#10564f}
+.picks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.picks button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:white}
+
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{padding:0;text-align:center;border-bottom:1px solid #e5eaed;height:36px}
+th{background:#f2f6f8;font-size:14px;color:#526879;height:46px}
+tr:last-child td{border-bottom:0}
+table button{display:block;width:100%;height:100%;min-height:36px;border:0;border-radius:0;background:transparent;padding:2px 0;font-size:15px;font-weight:500}
+th button{min-height:46px;font-size:14px;font-weight:700;line-height:1.3}
+th button i{display:block;font-style:normal;font-weight:500}
+table button:hover{background:#eef6f5}
+table button:focus-visible{outline-offset:-3px}
+.on,.on button{background:#dcf2ec;color:#00594f;font-weight:700}
+.at button,.at button:hover{background:var(--t);color:white;font-weight:800}
+.edge button{box-shadow:inset 0 0 0 2px var(--t)}
+.cat,.cat button{background:#fff1e6;color:#a23c12}
+.num,.num button{background:#e3f6f1;color:#00695f}
+.date,.date button{background:#e8f0f8;color:var(--n)}
+.sel button{box-shadow:inset 3px 0 #18344a,inset -3px 0 #18344a}
+thead .sel button{box-shadow:inset 3px 0 #18344a,inset -3px 0 #18344a,inset 0 3px #18344a}
+tbody tr:last-child .sel button{box-shadow:inset 3px 0 #18344a,inset -3px 0 #18344a,inset 0 -3px #18344a}
+
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lab>div{background:#f2f6f8;border-radius:10px;padding:9px 13px}
+.lab b{display:block;font-size:14px;color:#425c6d}
+.judge{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.judge button[aria-pressed=true]{color:white;background:#18344a;border-color:#18344a}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card{border:1px solid var(--b);border-radius:11px;padding:10px 13px}
+.card h2{font-size:16px;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card h2 span{font-size:14px;font-weight:500;color:#526879}
+.card .judge{margin-top:7px}
+.card p{font-size:14px;margin-top:7px;min-height:22px;color:#526879}
+.card.num,.card.cat{border-color:currentColor}
+.card.num p,.card.cat p{color:inherit}
+@media(max-width:650px){
+main{padding:8px}nav{grid-template-columns:1fr 1fr}section{padding:8px 6px}
+.modes{gap:4px}.modes button{padding:7px 8px}
+table,table button{font-size:14px}th button{letter-spacing:-.05em}
+.lab,.cards{grid-template-columns:1fr}.lab{gap:6px}
+footer .push{margin-left:0}
+}
+</style>
+<main><header><b>DATA LAB</b><small>01 · 데이터 분석의 시작</small><a class="btn push" id="home" href="../index.html">목록</a><button id="fs">확대</button></header>
+<nav id="tabs" aria-label="학습 주제"></nav>
+<div class="row"><span class="tag" id="step"></span><button class="push" id="reset">초기화</button><button id="reveal"></button></div>
+<h1 id="q"></h1>
+<section id="work"></section>
+<div class="hint" id="answer" aria-live="polite"></div>
+<footer>DATA DETECTIVE · LAB-01-03 <span class="push">2024년 7월 · 수업용 모의 데이터 4일분</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const rows=[['7월 1일','맑음',25,0,'월',3,18],['7월 2일','비',24,5,'화',31,7],['7월 6일','맑음',32,0,'토',5,46],['7월 7일','비',30,7,'일',38,25]]
+// type: 노션 4-4의 구분(수치형 num, 범주형 cat, 날짜형 date)
+const cols=[
+ {name:'날짜',head:'날짜',unit:'',type:'date',cell:()=>'이 기록은 며칠의 기록일까?',col:'어느 날의 기록이 있을까?',why:'날짜는 특정 시점을 나타냅니다. 순서대로 놓으면 판매량이 어떻게 변하는지 볼 수 있어요.',clue:'이 값은 양일까요, 종류일까요, 아니면 시점일까요?'},
+ {name:'날씨',head:'날씨',unit:'',type:'cat',cell:d=>d+'의 날씨는 어땠을까?',col:'날씨는 날마다 어떻게 달랐을까?',why:'날씨는 하루를 맑은 날과 비 온 날로 나눕니다. 종류별로 며칠인지 셀 수 있어요.',clue:'맑음과 비를 더하거나 평균 낼 수 있을까요?'},
+ {name:'최고기온',head:'최고기온',unit:'℃',type:'num',cell:d=>d+'의 최고기온은 몇 도였을까?',col:'최고기온은 날마다 얼마나 달랐을까?',why:'32℃는 24℃보다 8℃ 높습니다. 값의 차이에 의미가 있어요.',clue:'32와 24의 차이인 8에는 어떤 의미가 있나요?'},
+ {name:'강수량',head:'강수량',unit:'mm',type:'num',cell:d=>d+'에는 비가 얼마나 내렸을까?',col:'강수량은 날마다 얼마나 달랐을까?',why:'강수량은 내린 비의 양입니다. 0mm도 비가 내리지 않았다는 뜻을 가진 값이에요.',clue:'0, 5, 7은 무엇의 양을 잰 값인가요?'},
+ {name:'요일',head:'요일',unit:'',type:'cat',cell:d=>d+'은 무슨 요일이었을까?',col:'어떤 요일의 기록이 있을까?',why:'요일은 하루를 일곱 종류로 나눕니다. 평일과 주말을 비교할 때 쓸 수 있어요.',clue:'월, 화, 토, 일의 평균은 무슨 요일일까요?'},
+ {name:'우산판매량',head:'우산',unit:'개',type:'num',cell:d=>d+'에 우산은 몇 개 팔렸을까?',col:'우산 판매량은 날마다 얼마나 달랐을까?',why:'우산판매량은 팔린 개수입니다. 합계와 평균을 구해 비교할 수 있어요.',clue:'38개는 3개보다 얼마나 많은가요?'},
+ {name:'부채판매량',head:'부채',unit:'개',type:'num',cell:d=>d+'에 부채는 몇 개 팔렸을까?',col:'부채 판매량은 날마다 얼마나 달랐을까?',why:'부채판매량은 팔린 개수입니다. 합계와 평균을 구해 비교할 수 있어요.',clue:'46개는 7개보다 얼마나 많은가요?'}
+]
+const typeName={num:'수치형',cat:'범주형',date:'날짜형'}
+const asks=[
+ {q:'기온이 높을수록 부채가 많이 팔릴까?',need:[2,6]},
+ {q:'비가 많이 올수록 우산이 많이 팔릴까?',need:[3,5]},
+ {q:'요일마다 두 상품의 판매량이 다를까?',need:[4,5,6]},
+ {q:'날짜에 따라 두 상품의 판매량은 어떻게 변할까?',need:[0,5,6]},
+ {q:'우산과 부채 중 어느 쪽의 수익이 더 클까?',need:[5,6],lack:'상품 한 개의 가격과 만드는 데 든 비용'},
+ {q:'어떤 연령대가 우산을 가장 많이 살까?',need:[5],lack:'우산을 산 손님의 연령대'}
+]
+const cards=[
+ {name:'시험 점수',val:'80, 90, 100',type:'num',why:'평균 90점은 점수가 대체로 어느 정도인지 알려 줍니다.',clue:'100점과 80점의 차이에 의미가 있나요?'},
+ {name:'학번',val:'2101, 2103',type:'cat',why:'평균 2102는 두 학생의 특성을 설명하지 못합니다. 학생을 구분하는 번호예요.',clue:'두 학번의 평균 2102는 두 학생에 대해 무엇을 알려 주나요?'},
+ {name:'버스 노선 번호',val:'401, 503, 706',type:'cat',why:'706번이 401번보다 크거나 많은 버스는 아닙니다. 노선을 구분하는 번호예요.',clue:'706번 버스는 401번보다 무엇이 더 많은가요?'},
+ {name:'7월 1일부터 지난 날수',val:'0, 1, 5, 6',type:'num',why:'7월 6일은 5일, 7월 2일은 1일이 지났습니다. 두 값의 차이 4일에 의미가 있어요.',clue:'5와 1의 차이는 무엇을 뜻하나요?'},
+ {name:'우편번호',val:'41566, 41931',type:'cat',why:'번호가 크다고 더 넓거나 먼 지역은 아닙니다. 지역을 구분하는 번호예요.',clue:'두 우편번호의 차이 365는 무엇을 뜻하나요?'},
+ {name:'판매한 달',val:'6, 7, 8',type:'cat',why:'달별로 나누어 비교할 때는 범주형으로 씁니다. 쓰는 목적에 따라 구분이 달라질 수 있어요.',clue:'달마다 판매량을 나누어 비교하려고 합니다. 숫자는 어떤 역할을 하나요?'}
+]
+const ids=['structure','question','type','number'],names=['행 · 열 · 셀','질문과 변수','변수의 종류','숫자의 의미']
+const qs=['같은 46을 행, 열, 셀로 보면 무엇이 달라질까?','이 질문에 답하려면 어떤 변수가 필요할까?','모든 변수의 평균을 구할 수 있을까?','숫자로 적혀 있으면 모두 수치형일까?']
+const steps=['01 · 4-1, 4-2','01 · 4-3','01 · 4-4','01 · 4-4']
+let k=0,s
+const fresh=()=>({mode:'cell',r:2,c:6,ask:0,picked:[],lack:false,v:6,types:{},cards:{},open:false,last:null})
+const btn=(act,html,on)=>'<button data-act="'+act+'"'+(on===undefined?'':' aria-pressed="'+!!on+'"')+'>'+html+'</button>'
+const eun=w=>{const c=w.charCodeAt(w.length-1);return w+((c-0xAC00)%28?'은':'는')}
+const val=(r,c)=>rows[r][c]+cols[c].unit+(c===4?'요일':'')
+const list=a=>a.map(i=>cols[i].name).join(', ')
+
+function table(cls,label){
+ return '<table aria-label="7월 판매 기록 4일분"><thead><tr>'+cols.map((c,j)=>'<th class="'+cls(-1,j)+'"><button data-act="h'+j+'" aria-label="'+c.name+' 열 선택">'+c.head+'<i>'+(label?label(j):c.unit?'('+c.unit+')':'')+'</i></button></th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+r.map((x,j)=>'<td class="'+cls(i,j)+'"><button data-act="d'+i+'-'+j+'" aria-label="'+r[0]+' '+cols[j].name+' '+val(i,j)+'">'+(j?x:x.replace('월 ','/').replace('일',''))+'</button></td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function typeCells(sel){
+ const known=j=>s.open||s.types[j]===cols[j].type
+ return table((i,j)=>(known(j)?cols[j].type:'')+(j===sel?' sel':''),j=>known(j)?typeName[cols[j].type]:'?')
+}
+const mean=j=>{const t=rows.reduce((a,r)=>a+r[j],0);return '('+rows.map(r=>r[j]).join(' + ')+') ÷ 4 = '+t/4+cols[j].unit}
+function count(j){
+ const m=new Map();rows.forEach(r=>m.set(r[j],(m.get(r[j])||0)+1))
+ return [...m].map(([x,n])=>x+cols[j].unit+' '+n+'일').join(' · ')
+}
+
+const views=[
+()=>{
+ const {r,c,mode}=s,day=rows[r][0],col=cols[c]
+ const cards=[['row','행','Row',day],['col','열','Column',col.name],['cell','셀','Cell',val(r,c)]]
+ $('work').innerHTML='<div class="modes">'+cards.map(([m,ko,en,x])=>btn('m'+m,ko+' '+en+'<span>'+x+'</span>',m===mode)).join('')+'</div>'+table((i,j)=>{
+  if(i===r&&j===c)return mode==='cell'?'at':'on edge'
+  return mode==='row'&&i===r||mode==='col'&&j===c?'on':''
+ })+'<div class="note">제목 행을 빼면 4행 × 7열입니다. 표에서 다른 값을 눌러 보세요.</div>'
+ if(mode==='row')return ['행',day+' 하루의 기록: '+rows[r].slice(1).map((x,j)=>cols[j+1].name+' '+val(r,j+1)).join(', '),'답할 수 있는 질문: '+day+'은 어떤 날이었을까?']
+ if(mode==='col')return ['열','4일 동안 기록한 '+col.name+': '+rows.map((x,i)=>val(i,c)).join(', '),'답할 수 있는 질문: '+col.col]
+ return ['셀',day+' 행과 '+col.name+' 열이 만나는 칸의 값: '+val(r,c),'답할 수 있는 질문: '+col.cell(day)]
+},
+()=>{
+ const a=asks[s.ask]
+ $('work').innerHTML='<div class="picks">'+asks.map((x,i)=>btn('q'+i,'질문 '+(i+1),i===s.ask)).join('')+'</div>'+table((i,j)=>(s.open?a.need:s.picked).includes(j)?'on':'')+'<div class="judge">'+btn('lack','표에 없는 변수도 필요해요',s.open?!!a.lack:s.lack)+'</div>'
+ $('q').textContent=a.q
+ if(s.open)return ['확인','필요한 변수: '+list(a.need),a.lack?'표에는 '+a.lack+' 기록이 없습니다. 이 표만으로는 답할 수 없어요.':'이 변수들의 값을 날짜별로 함께 살펴보면 됩니다.']
+ if(!s.picked.length&&!s.lack)return ['살펴보기','질문에 답할 때 필요한 열을 모두 눌러 보세요.','표에 없는 변수가 필요하다면 표 아래 버튼도 누르세요.']
+ const less=a.need.filter(j=>!s.picked.includes(j)),more=s.picked.filter(j=>!a.need.includes(j)),lackOk=!!a.lack===s.lack
+ if(!less.length&&!more.length&&lackOk)return ['맞아요',(a.lack?'표에 있는 변수로는 ':'')+list(a.need)+(a.need.length>1?'이 모두 필요합니다.':'이 필요합니다.'),a.lack?'하지만 '+a.lack+' 기록이 없어 이 표만으로는 답할 수 없어요.':'한 열만 보아서는 이 질문에 답할 수 없어요.']
+ return ['고른 변수',[list(s.picked),s.lack?'표에 없는 변수':''].filter(Boolean).join(', '),less.length?'아직 필요한 열이 더 있어요. 질문을 다시 읽어 보세요.':more.length?eun(list(more))+' 이 질문에 꼭 필요한가요?':a.lack?'표의 변수만으로 답할 수 있을까요?':'필요한 변수가 모두 표에 있는지 확인해 보세요.']
+},
+()=>{
+ const v=s.v,c=cols[v],mine=s.types[v],done=cols.filter((x,j)=>s.types[j]===x.type).length
+ $('work').innerHTML=typeCells(v)+'<div class="lab"><div><b>평균을 구하면</b>'+(c.type==='num'?mean(v):c.type==='cat'?rows.map(r=>r[v]).join(', ')+'의 평균은 구할 수 없습니다.':'날짜끼리 더한 값으로는 판매 기록을 설명할 수 없습니다.')+'</div><div><b>같은 값끼리 세면</b>'+(v?count(v):'날짜 4개가 한 번씩 나옵니다.')+'</div></div><div class="judge"><b>'+eun(c.name)+'</b>'+['num','cat','date'].map(t=>btn('t'+t,typeName[t],(s.open?c.type:mine)===t)).join('')+'<small class="push">'+done+' / 7 구분함</small></div>'
+ if(s.open||mine===c.type)return [typeName[c.type],c.why,done===7?'일곱 변수를 모두 구분했습니다. 평균을 구할 변수와 종류별로 셀 변수를 색으로 비교해 보세요.':'다른 열을 눌러 계속 살펴보세요.']
+ if(mine)return ['다시 생각해 보기',c.clue,'위의 두 계산 결과 중 어느 쪽이 더 쓸모 있는지 비교해 보세요.']
+ return ['살펴보기','두 계산 결과를 비교하고 '+c.name+'의 종류를 골라 보세요.','열을 누르면 다른 변수를 살펴볼 수 있어요.']
+},
+()=>{
+ const ok=i=>s.open||s.cards[i]===cards[i].type,done=cards.filter((x,i)=>s.cards[i]===x.type).length
+ $('work').innerHTML='<div class="cards">'+cards.map((c,i)=>'<div class="card '+(ok(i)?c.type:'')+'"><h2>'+c.name+'<span>'+c.val+'</span></h2><div class="judge">'+['num','cat'].map(t=>btn('c'+i+t,typeName[t],(s.open?c.type:s.cards[i])===t)).join('')+'</div><p>'+(ok(i)?c.why:s.cards[i]?c.clue:'')+'</p></div>').join('')+'</div>'
+ if(s.open||done===cards.length)return ['정리','숫자인지보다 그 숫자가 무엇을 뜻하는지가 중요합니다.','값의 차이나 평균에 의미가 있으면 수치형, 종류나 대상을 구분하면 범주형입니다.']
+ return ['살펴보기','두 값의 차이나 평균에 의미가 있는지 생각하며 골라 보세요.',done+' / '+cards.length+' 구분함']
+}]
+
+function render(){
+ $('step').textContent=steps[k];$('q').textContent=qs[k]
+ $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+ $('reveal').hidden=k===0;$('reveal').textContent=s.open?'결과 가리기':'결과 보기'
+ const [title,txt,note]=views[k]()
+ if(k===0)$('q').textContent='같은 '+(s.c===4?rows[s.r][4]+'요일을':'값을')+' 행, 열, 셀로 보면 무엇이 달라질까?'
+ if(k===0&&s.r===2&&s.c===6)$('q').textContent=qs[0]
+ $('answer').innerHTML='<b>'+title+'</b>'+txt+'<span>'+note+'</span>'
+}
+function column(j){
+ if(k===0){s.c=j;s.mode='col'}
+ else if(k===1){s.open=false;s.picked=s.picked.includes(j)?s.picked.filter(x=>x!==j):[...s.picked,j].sort()}
+ else if(k===2)s.v=j
+}
+$('work').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const act=b.dataset.act,kind=act[0],rest=act.slice(1)
+ if(act==='lack'){s.open=false;s.lack=!s.lack}
+ else if(kind==='h')column(+rest)
+ else if(kind==='d'){const [i,j]=rest.split('-').map(Number);if(k===0){s.r=i;s.c=j}else column(j)}
+ else if(kind==='m')s.mode=rest
+ else if(kind==='q'){s.ask=+rest;s.picked=[];s.lack=s.open=false}
+ else if(kind==='t'){s.open=false;s.types[s.v]=rest}
+ else if(kind==='c'){s.open=false;s.cards[rest[0]]=rest.slice(1)}
+ render()
+ $('work').querySelector('[data-act="'+act+'"]').focus({preventScroll:true})
+}
+$('reveal').onclick=()=>{s.open=!s.open;render()}
+$('reset').onclick=()=>{s=fresh();render()}
+$('tabs').innerHTML=names.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join('')
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=ids[+b.dataset.i]}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'축소':'확대'
+function route(){k=Math.max(0,ids.indexOf(location.hash.slice(1)));if(s)s.open=false;else s=fresh();render();window.scrollTo(0,0)}
+window.onhashchange=route;route()
+</script></html>
