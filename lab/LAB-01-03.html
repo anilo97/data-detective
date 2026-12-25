@@ -145,9 +145,9 @@ table button:focus-visible{outline-offset:-3px}
 .on,.on button{background:#dcf2ec;color:#00594f;font-weight:700}
 .at button,.at button:hover{background:var(--t);color:white;font-weight:800}
 .edge button{box-shadow:inset 0 0 0 2px var(--t)}
-.cat,.cat button{background:#fff1e6;color:#a23c12}
+.cat,.cat button{background:#e8f0f8;color:var(--n)}
 .num,.num button{background:#e3f6f1;color:#00695f}
-.date,.date button{background:#e8f0f8;color:var(--n)}
+.date,.date button{background:#f1edf8;color:#5b4284}
 .sel button{box-shadow:inset 3px 0 #18344a,inset -3px 0 #18344a}
 thead .sel button{box-shadow:inset 3px 0 #18344a,inset -3px 0 #18344a,inset 0 3px #18344a}
 tbody tr:last-child .sel button{box-shadow:inset 3px 0 #18344a,inset -3px 0 #18344a,inset 0 -3px #18344a}
@@ -157,14 +157,17 @@ tbody tr:last-child .sel button{box-shadow:inset 3px 0 #18344a,inset -3px 0 #183
 .lab b{display:block;font-size:14px;color:#425c6d}
 .judge{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
 .judge button[aria-pressed=true]{color:white;background:#18344a;border-color:#18344a}
+.judge button.good{background:var(--t);border-color:var(--t)}
+.judge button.bad{background:white;color:var(--o);border:1px dashed var(--o)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .card{border:1px solid var(--b);border-radius:11px;padding:10px 13px}
 .card h2{font-size:16px;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .card h2 span{font-size:14px;font-weight:500;color:#526879}
 .card .judge{margin-top:7px}
 .card p{font-size:14px;margin-top:7px;min-height:22px;color:#526879}
-.card.num,.card.cat{border-color:currentColor}
-.card.num p,.card.cat p{color:inherit}
+.card.good{border-color:var(--t);background:#f0faf7}
+.card.good p{color:#10564f}
+.card.bad p{color:var(--o)}
 @media(max-width:650px){
 main{padding:8px}nav{grid-template-columns:1fr 1fr}section{padding:8px 6px}
 .modes{gap:4px}.modes button{padding:7px 8px}
@@ -217,6 +220,7 @@ const steps=['01 · 4-1, 4-2','01 · 4-3','01 · 4-4','01 · 4-4']
 let k=0,s
 const fresh=()=>({mode:'cell',r:2,c:6,ask:0,picked:[],lack:false,v:6,types:{},cards:{},open:false,last:null})
 const btn=(act,html,on)=>'<button data-act="'+act+'"'+(on===undefined?'':' aria-pressed="'+!!on+'"')+'>'+html+'</button>'
+const choice=(act,label,chosen,right)=>'<button data-act="'+act+'" aria-pressed="'+chosen+'"'+(chosen?' class="'+(right?'good':'bad')+'"':'')+'>'+(chosen&&right?'✓ ':'')+label+'</button>'
 const eun=w=>{const c=w.charCodeAt(w.length-1);return w+((c-0xAC00)%28?'은':'는')}
 const val=(r,c)=>rows[r][c]+cols[c].unit+(c===4?'요일':'')
 const list=a=>a.map(i=>cols[i].name).join(', ')
@@ -258,14 +262,14 @@ const views=[
 },
 ()=>{
  const v=s.v,c=cols[v],mine=s.types[v],done=cols.filter((x,j)=>s.types[j]===x.type).length
- $('work').innerHTML=typeCells(v)+'<div class="lab"><div><b>평균을 구하면</b>'+(c.type==='num'?mean(v):c.type==='cat'?rows.map(r=>r[v]).join(', ')+'의 평균은 구할 수 없습니다.':'날짜끼리 더한 값으로는 판매 기록을 설명할 수 없습니다.')+'</div><div><b>같은 값끼리 세면</b>'+(v?count(v):'날짜 4개가 한 번씩 나옵니다.')+'</div></div><div class="judge"><b>'+eun(c.name)+'</b>'+['num','cat','date'].map(t=>btn('t'+t,typeName[t],(s.open?c.type:mine)===t)).join('')+'<small class="push">'+done+' / 7 구분함</small></div>'
- if(s.open||mine===c.type)return [typeName[c.type],c.why,done===7?'일곱 변수를 모두 구분했습니다. 평균을 구할 변수와 종류별로 셀 변수를 색으로 비교해 보세요.':'다른 열을 눌러 계속 살펴보세요.']
+ $('work').innerHTML=typeCells(v)+'<div class="lab"><div><b>평균을 구하면</b>'+(c.type==='num'?mean(v):c.type==='cat'?rows.map(r=>r[v]).join(', ')+'의 평균은 구할 수 없습니다.':'날짜끼리 더한 값으로는 판매 기록을 설명할 수 없습니다.')+'</div><div><b>같은 값끼리 세면</b>'+(v?count(v):'날짜 4개가 한 번씩 나옵니다.')+'</div></div><div class="judge"><b>'+eun(c.name)+'</b>'+['num','cat','date'].map(t=>choice('t'+t,typeName[t],(s.open?c.type:mine)===t,t===c.type)).join('')+'<small class="push">'+done+' / 7 구분함</small></div>'
+ if(s.open||mine===c.type)return [mine===c.type?'맞아요':'확인',eun(c.name)+' '+typeName[c.type]+'입니다. '+c.why,done===7?'일곱 변수를 모두 구분했습니다. 평균을 구할 변수와 종류별로 셀 변수를 색으로 비교해 보세요.':'다른 열을 눌러 계속 살펴보세요.']
  if(mine)return ['다시 생각해 보기',c.clue,'위의 두 계산 결과 중 어느 쪽이 더 쓸모 있는지 비교해 보세요.']
  return ['살펴보기','두 계산 결과를 비교하고 '+c.name+'의 종류를 골라 보세요.','열을 누르면 다른 변수를 살펴볼 수 있어요.']
 },
 ()=>{
  const ok=i=>s.open||s.cards[i]===cards[i].type,done=cards.filter((x,i)=>s.cards[i]===x.type).length
- $('work').innerHTML='<div class="cards">'+cards.map((c,i)=>'<div class="card '+(ok(i)?c.type:'')+'"><h2>'+c.name+'<span>'+c.val+'</span></h2><div class="judge">'+['num','cat'].map(t=>btn('c'+i+t,typeName[t],(s.open?c.type:s.cards[i])===t)).join('')+'</div><p>'+(ok(i)?c.why:s.cards[i]?c.clue:'')+'</p></div>').join('')+'</div>'
+ $('work').innerHTML='<div class="cards">'+cards.map((c,i)=>'<div class="card '+(ok(i)?'good':s.cards[i]?'bad':'')+'"><h2>'+c.name+'<span>'+c.val+'</span></h2><div class="judge">'+['num','cat'].map(t=>choice('c'+i+t,typeName[t],(s.open?c.type:s.cards[i])===t,t===c.type)).join('')+'</div><p>'+(ok(i)?c.why:s.cards[i]?'다시 생각해 보기: '+c.clue:'')+'</p></div>').join('')+'</div>'
  if(s.open||done===cards.length)return ['정리','숫자인지보다 그 숫자가 무엇을 뜻하는지가 중요합니다.','값의 차이나 평균에 의미가 있으면 수치형, 종류나 대상을 구분하면 범주형입니다.']
  return ['살펴보기','두 값의 차이나 평균에 의미가 있는지 생각하며 골라 보세요.',done+' / '+cards.length+' 구분함']
 }]
