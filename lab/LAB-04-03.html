@@ -1,0 +1,447 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그래프에 속지 않기 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:12px 16px}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:8px}
+header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}
+header b{border-left:5px solid;padding-left:9px}
+.push{margin-left:auto}
+a{color:var(--t);text-decoration:none}
+button,a.btn{font:inherit;font-size:14px;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:600}
+button:hover,a.btn:hover{background:#e7f6f4}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.05em;line-height:1.4;margin:6px 0 10px}
+small,.note,footer{color:#526879;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin:12px 0}
+nav button{background:transparent;border:0;padding:7px 4px;white-space:nowrap}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#18344a;color:white}
+#reveal{background:var(--t);color:white;border-color:var(--t)}
+section{border:1px solid var(--b);background:white;padding:12px 15px;border-radius:14px;box-shadow:0 4px 18px #18344a06}
+.note{margin-top:8px}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin-top:9px;padding:10px 14px}
+.hint b{margin-right:10px}.hint span{display:block;font-size:14px;margin-top:3px}
+details{background:white;border-radius:9px;margin-top:8px;border:1px solid var(--b);padding:7px 12px}
+summary{font-weight:700;cursor:pointer;font-size:14px}
+pre{padding:12px 14px;margin:8px 0;overflow:auto;background:#132f42;color:white;border-radius:8px;font-size:14px;line-height:1.5}
+footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+[hidden]{display:none!important}
+.picks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.picks b{font-size:14px;color:#425c6d;min-width:62px}
+.picks button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:white}
+.todo{background:#fff1e6;border-radius:9px;padding:7px 13px;margin-bottom:8px;font-weight:650}.todo b{color:var(--o);margin-right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#e3f6f1;color:#00594f;border-radius:8px;padding:3px 10px;font-weight:700;text-align:center;line-height:1.3}
+.chips small{display:block;font-weight:500;color:#426b68}
+.dayinfo{display:flex;flex-wrap:wrap;gap:4px 14px;background:#f2f6f8;border-radius:9px;padding:7px 13px;margin:9px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:9px}
+th,td{padding:4px 3px;text-align:center;border-bottom:1px solid #e5eaed}
+th{background:#f2f6f8;font-size:14px;color:#526879}
+.choose td:nth-child(n+3){padding:3px}.choose button{width:100%;padding:3px 2px}
+.choose button[aria-pressed=true]{background:#18344a;color:white}
+.best{color:var(--t)!important;font-weight:800}
+.blank{border:1px dashed #b9cbd3;border-radius:11px;padding:60px 14px;text-align:center;color:#526879;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:4px}
+.chart{margin:0;min-width:0}
+figcaption{font-weight:700}figcaption small{font-weight:500;margin-left:9px}
+.plot{position:relative;height:230px;margin:34px 0 0 46px;border-bottom:1px solid #8fa3af}
+.plot>i,.plot>u{position:absolute;left:0;right:0;border-top:1px solid #e5eaed;font-style:normal;text-decoration:none}
+.plot>i:first-child{border-color:transparent}
+.plot>i span{position:absolute;right:100%;margin-right:7px;top:-11px;font-size:14px;color:#526879}
+.plot>i.off{border-color:transparent}
+.plot>u{border-top:2.5px dashed #18344a;pointer-events:none;z-index:2}
+.plot>u span{position:absolute;left:56%;bottom:1px;font-size:14px;font-weight:700;color:#18344a;background:#ffffffd9;padding:0 4px;border-radius:4px}
+.bars,.names{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.bars{position:absolute;inset:0}
+.bars>button{position:relative;height:100%;border:0;border-radius:6px 6px 0 0;background:transparent;padding:0}
+.bars>button:hover{background:#00776d12}
+.bar{position:absolute;bottom:0;left:50%;width:40px;margin-left:-20px;border-radius:4px 4px 0 0;background:var(--t)}
+.bars>button[aria-pressed=true]{background:#e3f6f1}
+.bars>button[aria-pressed=true] .bar{background:#18344a}
+.bar em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-weight:750;font-size:16px;white-space:nowrap;color:#18344a}
+.names{margin:6px 0 0 46px;text-align:center}.names small,.names strong{display:block;line-height:1.4}.names strong{font-size:15px;color:#425c6d}
+.swarm{position:relative;cursor:pointer}
+.dot{position:absolute;width:12px;height:12px;margin:0 0 -6px -6px;padding:0;border:1px solid white;border-radius:50%;background:var(--t)}
+.dot.hi{background:#d9682f}
+.dot:hover{background:#18344a}
+.dot[aria-pressed=true]{background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.rec{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}
+.rec.empty{display:grid;place-items:center;text-align:center;color:#526879;font-size:15px;min-height:96px}
+.rec h2{font-size:16px;margin:0}.rec h2 small{font-weight:500;margin-left:6px}
+.rec .sum{font-size:14px;color:#526879;margin:4px 0 8px}.rec .sum strong{display:block;font-size:22px;line-height:1.35;color:var(--t)}
+.rec .chips{max-height:150px;overflow:auto;padding:2px}
+.rec .chips span{min-width:44px;padding:2px 7px}
+.facts{overflow-x:auto;margin:10px 0 16px}.facts table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}.facts th,.facts td{position:static;background:none;color:#18344a;border:0;border-bottom:1px solid var(--b);padding:7px 8px;text-align:right;white-space:nowrap;font-weight:500}.facts thead th{color:#526879;font-weight:650}.facts th:first-child{text-align:left;font-weight:650}
+.sub{font-size:16px;margin:14px 0 0}.eg{margin:8px 0 0;padding:0;border:0;background:none;color:#18344a;font-size:15px;line-height:1.7}.eg summary{cursor:pointer;font-weight:700;padding:4px 0}
+.even{grid-template-columns:1fr 1fr}
+.c-u{--c:#00776d}.c-f{--c:#d9682f}
+.key{display:inline-flex;vertical-align:bottom;align-items:center;margin-left:14px;font-size:14px;font-weight:650}.key:before{content:"";width:18px;height:3px;border-radius:2px;background:var(--c);margin-right:6px}
+.trend{margin-right:14px}.months{margin:44px 34px 0 60px;height:220px}
+.trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trend polyline{fill:none;stroke:var(--c);stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.trend s{position:absolute;top:0;bottom:0;border-left:1px solid #8fa3af}
+.pt,.mk{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;padding:0;border:1px solid white;border-radius:50%;background:var(--c)}
+.long .pt{width:6px;height:6px;margin:0 0 -3px -3px;border:0}
+.pt:hover{background:var(--c)}
+.pt[aria-pressed=true]{width:14px;height:14px;margin:0 0 -7px -7px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.trend{cursor:pointer}.months{cursor:default}
+.tip{position:absolute;bottom:calc(100% + 4px);background:#18344a;color:white;border-radius:7px;padding:3px 9px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:4}
+.ticks{position:relative;height:26px;margin:5px 14px 0 46px}.ticks span{position:absolute;transform:translateX(-50%);font-size:14px;color:#526879;white-space:nowrap}
+.months+.ticks{margin:16px 34px 0 60px}.months+.ticks span{font-weight:700;color:#18344a}
+.mk em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:15px;font-weight:750;color:#18344a;white-space:nowrap}.mk .up{bottom:11px}.mk .down{top:9px}
+.grow{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}.grow h2{font-size:16px;margin:0 0 6px}
+.hb{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px}.track{display:flex;align-items:center;flex:1;min-width:0;padding-right:58px}
+.was,.plus{height:24px;flex:none}.was{background:var(--c);opacity:.38}.plus{background:var(--c);border-radius:0 4px 4px 0}
+.track em{font-style:normal;font-weight:750;font-size:16px;margin-left:7px;white-space:nowrap}
+.grow p{margin:6px 0 0;color:#526879;font-size:15px}.grow p strong{color:#18344a;font-size:18px;margin-left:3px}
+nav{grid-template-columns:1fr 1fr}
+.c-r{--c:#2f6fa8}.c-d{--c:#b87a12}
+.hist,.boxes{margin:34px 14px 0 46px;height:270px}.boxes{margin-top:14px;height:330px}
+.bin{position:absolute;top:0;bottom:0;margin:0;padding:0;border:0;background:none;border-radius:0;min-height:0}
+.bin:hover{background:#eaf1f3}.bin>span{position:absolute;left:1px;right:1px;bottom:0;background:var(--c)}
+.bin[aria-pressed=true]{background:#fdeadb;box-shadow:inset 0 0 0 2px #ef9a53}
+.bin em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:white;border-radius:4px;padding:0 3px;line-height:1.25;z-index:3;font-style:normal;font-size:14px;font-weight:700;color:#18344a;margin-bottom:2px}
+.hist>u{position:absolute;top:-8px;bottom:0;left:0;right:auto;width:0;border:0;border-left:2px dashed #b74618;text-decoration:none;pointer-events:none;z-index:2}
+.plot.hist>u span{position:absolute;left:0;right:auto;top:-24px;bottom:auto;transform:none;white-space:nowrap;font-size:14px;font-weight:700;color:#8f3410;background:none;padding:0}
+.xname{text-align:center;color:#526879;font-size:14px;margin:0 0 4px 46px}
+.grp{position:absolute;top:0;bottom:0}
+.dot{width:7px;height:7px;margin-bottom:-3px;border:0;background:#9fb0bb}.dot:hover{background:#526879}
+.dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.bx{position:absolute;top:0;bottom:0;left:calc(50% + 8px);width:34%;max-width:90px}
+.bx b{position:absolute;display:block;left:0;right:0;padding:0;margin:0}
+.bx .wh{left:50%;right:auto;width:0;border-left:2px solid #526879}.bx .cap{left:28%;right:28%;height:2px;margin-bottom:-1px;background:#526879}
+.bx .body{background:color-mix(in srgb,var(--c) 28%,white);border:2px solid var(--c);border-radius:3px}
+.bx .med{height:4px;margin-bottom:-2px;background:#18344a}
+.out{left:50%;width:12px;height:12px;margin:0 0 -6px -6px;background:#d9682f;border:1px solid white}.boxes.c-f .out{background:#18344a}
+.col{position:absolute;inset:0;margin:0;padding:0;border:0;background:none;border-radius:8px;z-index:4;min-height:0}.col:hover{background:#00776d14}.col[aria-pressed=true]{background:none;box-shadow:inset 0 0 0 2px #ef9a53}
+.names{display:flex;margin:7px 14px 0 46px}.names span{flex:1;text-align:center;color:#526879;font-size:14px}.names b{color:#18344a;margin-right:5px;font-size:15px}
+.dayinfo .eg{flex-basis:100%;margin-top:2px}
+nav{grid-template-columns:repeat(3,1fr)}
+.pie{display:flex;justify-content:center;padding:6px 0}.pie svg{width:min(270px,80vw);display:block}
+.pie path{fill:var(--c);stroke:white;stroke-width:2}.pie .tap{cursor:pointer}.pie .tap:hover{filter:brightness(1.12)}
+.pie text{fill:white;font-size:15px;font-weight:750;text-anchor:middle;pointer-events:none}.pie .thin text{font-size:12px}
+.stack{display:grid;gap:10px;margin-top:10px}.stack .hb b{width:76px;flex:none}.stack .track{padding-right:88px}.stack .plus{border-radius:0 4px 4px 0;min-width:2px}
+.facts mark{background:#fdeadb;color:#8f3410;padding:1px 4px;border-radius:4px}
+.hot{border:2px solid #ef9a53;background:#fffaf5}
+.dayrow{display:grid;grid-template-columns:62px minmax(0,1fr) 150px;gap:10px;align-items:center;margin:12px 0;font-size:15px}.dayrow>span{color:#526879}
+.full{display:flex;height:34px;gap:2px}.full i{background:var(--c);border-radius:3px}
+.unit{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}.unit i{aspect-ratio:1;background:var(--c);border-radius:2px}
+.piles{height:270px;margin:14px 14px 0 52px}.piles+.names{margin-left:52px}
+.pile{position:absolute;top:0;bottom:0;width:min(120px,26%);transform:translateX(-50%)}
+.pile span{position:absolute;left:0;right:0;bottom:0;background:var(--c);color:white;font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;border-top:2px solid white;white-space:nowrap}
+.boxes .bx .avg{bottom:0;background:color-mix(in srgb,var(--c) 45%,white);border-radius:4px 4px 0 0}
+.avg em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:16px;font-weight:750;color:#18344a;white-space:nowrap;margin-bottom:3px}
+.boxes.c-f .dot{background:#8b9da9;width:9px;height:9px;margin-bottom:-4px}.boxes.c-f .dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;background:#18344a}
+.four{display:grid;grid-template-columns:54px 1fr 1fr;gap:9px;align-items:center;margin:12px 0}.four>b{text-align:center;font-size:15px}
+.four button{padding:13px 6px;display:grid;gap:2px;justify-items:center;border-radius:10px;border-width:2px}.four button:hover{background:#f2f6f8}.four button[aria-pressed=true]{background:#eaf1f3;color:#18344a;border-color:#18344a}
+.four .ring,.four .ring[aria-pressed=true]{border-color:#ef9a53;background:#fffaf5}.four button:disabled{opacity:.35;cursor:default}.four strong{font-size:22px}.four small{font-size:14px;color:#526879;font-weight:600}
+.hots tbody tr:nth-child(-n+2)>*{background:#fdeadb}
+.sc{height:310px;margin:4px 14px 0 46px;border-left:1px solid #8fa3af}
+.sc>s{position:absolute;top:0;bottom:0;border-left:1px solid #edf1f3}
+.sc .pt{width:11px;height:11px;margin:0 0 -5.5px -5.5px;opacity:.8}.sc .pt.big{width:15px;height:15px;margin:0 0 -7.5px -7.5px;opacity:1}
+.sc .pt[aria-pressed=true]{width:15px;height:15px;margin:0 0 -7.5px -7.5px;opacity:1}
+.sc .pt.off{background:#c6d0d6;opacity:.45;cursor:default}
+.spot{position:absolute;width:30px;height:30px;margin:0 0 -15px -15px;padding:0;border:2px dashed #b74618;border-radius:50%;background:#fff;color:#8f3410;font-size:15px;font-weight:800;z-index:2}.spot:hover{background:#fdeadb}.spot[aria-pressed=true]{background:#e5eaed;border-color:#8fa3af;color:#526879}
+.gx,.gy{position:absolute;left:0;bottom:0;pointer-events:none}.gx{border-left:2px dashed #ef9a53;margin-left:-1px}.gy{border-top:2px dashed #ef9a53;margin-bottom:-1px}
+.ylab,.xlab{font-size:14px;color:#425c6d;font-weight:650}.ylab{margin:6px 0 10px}.xlab{text-align:center;margin-left:46px}
+.xt{position:relative;height:23px;margin:4px 14px 0 46px;font-size:14px;color:#526879}.xt span{position:absolute;transform:translateX(-50%)}
+.dayinfo hr{flex-basis:100%;border:0;border-top:1px solid #dbe4e8;margin:2px 0}.days{margin-top:4px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mini{display:grid;gap:3px;padding:9px 9px 10px;text-align:center;border-radius:12px;border:2px solid #cbd9df;background:#fff;font-weight:600}
+.mini b{font-size:15px}.mini svg{width:100%;height:auto;display:block}.mini path{fill:none;stroke:#8fa3af}.mini circle{fill:var(--c);opacity:.6}.mini text{font-size:12px;fill:#526879}.mini strong{font-size:17px}
+.ruler{margin:12px 8px 4px}.rl{position:relative;height:44px;border-bottom:3px solid #18344a;margin:0 14px}.rl:before,.rl:after{content:"";position:absolute;bottom:-9px;height:15px;border-left:3px solid #18344a}.rl:before{left:0}.rl:after{right:0}
+.rl b{position:absolute;bottom:14px;transform:translateX(-50%);font-size:15px;color:#8f3410;white-space:nowrap}.rl b:after{content:"";position:absolute;left:50%;bottom:-20px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#d9682f}
+.rn{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:9px;font-weight:700;font-size:15px}.rn span:nth-child(2){text-align:center}.rn span:nth-child(3){text-align:right}.rn:not(.say) span:first-child{padding-left:6px}.rn:not(.say) span:last-child{padding-right:10px}.rn.say{margin-top:0;font-weight:500;font-size:14px;color:#526879}
+.sc .pt.star{background:#d9682f;width:17px;height:17px;margin:0 0 -8.5px -8.5px;opacity:1;z-index:2}.sc .pt.ghost{background:none;border:2px dashed #d9682f;width:17px;height:17px;margin:0 0 -8.5px -8.5px;opacity:1}
+.minis.duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin-left:auto;margin-right:auto}
+.lab{position:absolute;transform:translateY(50%);margin-left:14px;font-size:14px;font-weight:700;color:#8f3410;background:#ffffffe6;padding:0 5px;border-radius:4px;white-space:nowrap;z-index:2}
+.hill{position:absolute;inset:0;width:100%;height:100%}.hill polyline{fill:none;stroke:#ef9a53;stroke-width:2.5px;vector-effect:non-scaling-stroke}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.score div{border:1px solid #dbe4e8;border-radius:10px;padding:8px;text-align:center}.score .hot{border:2px solid #ef9a53;background:#fffaf5}.score small{display:block}.score strong{font-size:25px}
+.vb{height:270px;margin:30px 14px 0 46px;border-left:1px solid #8fa3af}
+.plot.vb>i:first-child{border-color:transparent}.plot>i span.cut{background:#d9682f;color:white;font-weight:750;border-radius:5px;padding:0 5px;margin-right:4px}
+.vcol{position:absolute;bottom:0;width:84px;margin-left:-42px;background:var(--c);border-radius:4px 4px 0 0}.vcol em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-weight:750;font-size:17px;white-space:nowrap}
+.vn{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:6px 14px 0 46px;text-align:center}.vn b,.vn small{display:block;line-height:1.4}
+.vb .who{width:13px;height:13px;margin:0 0 -6.5px -6.5px;z-index:2}.val{position:absolute;transform:translateX(-50%);margin-bottom:8px;font-style:normal;font-size:14px;font-weight:700;z-index:3;background:#ffffffd9;border-radius:4px;padding:0 2px;line-height:1.2}
+.vb>u.m span{left:auto;right:4px}.band{position:absolute;left:0;right:0;background:#fdeadb}.vx{margin-left:46px;margin-right:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}.pair h2{font-size:17px;margin:0;text-align:center}.pair .vb{margin-right:4px}.pair .vn{margin-right:4px;font-size:14px;color:#526879}
+.kk i{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 8px}.kk .r{background:#2f6fa8}.kk .d{background:#b87a12}
+@media(max-width:650px){
+main{padding:8px}section{padding:8px 6px}nav button{letter-spacing:-.06em}
+header{flex-wrap:nowrap}header b,header .btn,header button{white-space:nowrap;flex:none}header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.picks button{padding:5px 8px}.picks b{min-width:50px}
+.two{grid-template-columns:minmax(0,1fr)}.plot>u span{left:auto;right:0;bottom:auto;top:-128px}footer .push{margin-left:0}
+.facts table{font-size:14px}.facts th,.facts td{padding:7px 4px}
+.even{grid-template-columns:minmax(0,1fr)!important;gap:8px}.key{margin-left:9px}figcaption small{display:block;margin-left:0}.ticks{margin-left:46px}
+.pt{width:8px;height:8px;margin:0 0 -4px -4px}.long .pt{width:4px;height:4px;margin:0 0 -2px -2px}
+.boxes,.hist{margin-left:34px;margin-right:4px}.hist+.ticks,.names,.xname{margin-left:34px;margin-right:4px}.bin em{font-size:14px;letter-spacing:-.06em;padding:0}
+.stack+.facts th,.stack+.facts td{white-space:normal}
+.dayrow{grid-template-columns:minmax(0,1fr);gap:4px}.stack .hb b{width:66px}
+.piles{margin-left:40px;margin-right:4px}.piles+.names{margin-left:40px}.pile span{font-size:14px;letter-spacing:-.04em}.four{grid-template-columns:38px 1fr 1fr;gap:6px}
+.sc{height:270px}.sc,.xt{margin-left:30px;margin-right:8px}.sc .pt{width:9px;height:9px;margin:0 0 -4.5px -4.5px}
+.minis,.minis.duo{grid-template-columns:minmax(0,1fr)}.mini svg{max-width:290px;margin:auto}
+.vb{height:240px}.vb,.vn,.vx{margin-left:42px;margin-right:4px}.vcol{width:64px;margin-left:-32px}.vb .who{width:10px;height:10px;margin:0 0 -5px -5px}
+.pair{gap:6px}.pair .vb,.pair .vn{margin-left:32px;margin-right:0}
+.facts th,.facts td{padding:7px 4px;font-size:14px;white-space:normal}.plot.vb>u span{top:auto;bottom:1px;left:auto;right:4px}
+}
+</style>
+<main><header><b>DATA LAB</b><small>04 · 데이터의 관계와 의미 발견</small><a class="btn push" id="home" href="../index.html">목록</a><button id="fs">확대</button></header>
+<nav id="tabs" aria-label="학습 주제"></nav>
+<div class="row"><span class="tag" id="step"></span><button class="push" id="reset">초기화</button><button id="reveal"></button></div>
+<h1 id="q"></h1>
+<section id="work"></section>
+<div class="hint" id="answer" aria-live="polite"></div>
+<details id="py"><summary>Python 코드 보기</summary><pre id="code"></pre><div class="row"><button id="copy">전체 코드 복사</button><small>Colab에서는 한글 글꼴 설정 셀을 먼저 실행하세요.</small></div></details>
+<footer>DATA DETECTIVE · LAB-04-03 <span class="push" id="source"></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const weather=['맑음','흐림','비']
+// [월, 일, 날씨 번호, 최고기온, 강수량(null은 미확인), 요일, 우산, 부채]
+const all=[[6,1,0,26,0,"토",0,0],[6,2,1,26,0,"일",6,26],[6,3,1,24,0,"월",5,16],[6,4,2,28,15,"화",69,12],[6,5,2,16,2,"수",23,0],[6,6,1,27,0,"목",1,17],[6,7,0,29,0,"금",0,24],[6,8,1,25,0,"토",7,16],[6,9,2,23,1,"일",19,4],[6,10,2,24,10,"월",51,1],[6,11,0,26,0,"화",6,11],[6,12,0,25,0,"수",0,14],[6,13,2,22,13,"목",58,0],[6,14,0,28,0,"금",0,21],[6,15,1,26,0,"토",13,31],[6,16,2,25,16,"일",82,17],[6,17,2,25,5,"월",25,4],[6,18,0,26,0,"화",12,15],[6,19,0,28,0,"수",7,17],[6,20,0,22,0,"목",7,9],[6,21,0,25,0,"금",9,13],[6,22,0,33,0,"토",9,42],[6,23,2,27,6,"일",40,12],[6,24,0,30,0,"월",8,21],[6,25,2,31,9,"화",43,24],[6,26,0,32,0,"수",6,41],[6,27,2,24,11,"목",52,0],[6,28,1,34,0,"금",3,37],[6,29,2,25,6,"토",25,15],[6,30,0,28,0,"일",9,36],[7,1,0,25,0,"월",3,18],[7,2,2,24,5,"화",31,7],[7,3,0,34,0,"수",10,48],[7,4,0,28,0,"목",1,23],[7,5,2,26,14,"금",63,8],[7,6,0,32,0,"토",5,46],[7,7,2,30,7,"일",38,25],[7,8,2,27,4,"월",25,13],[7,9,0,34,0,"화",0,42],[7,10,1,29,null,"수",7,27],[7,11,2,35,16,"목",63,36],[7,12,0,26,0,"금",12,9],[7,13,2,28,10,"토",54,22],[7,14,0,30,0,"일",4,39],[7,15,0,27,0,"월",3,18],[7,16,0,33,0,"화",7,44],[7,17,2,30,10,"수",47,26],[7,18,2,22,15,"목",63,3],[7,19,2,26,6,"금",34,5],[7,20,0,25,0,"토",6,21],[7,21,0,32,0,"일",3,43],[7,22,2,29,16,"월",53,10],[7,23,0,33,0,"화",4,42],[7,24,0,32,0,"수",4,39],[7,25,2,28,14,"목",57,14],[7,26,0,32,0,"금",4,38],[7,27,2,29,14,"토",59,23],[7,28,2,29,5,"일",38,21],[7,29,0,28,0,"월",3,19],[7,30,0,27,0,"화",6,32],[7,31,0,37,0,"수",1,44],[8,1,0,36,0,"목",6,46],[8,2,0,31,0,"금",0,33],[8,3,1,32,0,"토",12,44],[8,4,2,26,10,"일",46,14],[8,5,2,36,9,"월",42,32],[8,6,0,30,0,"화",4,34],[8,7,0,28,0,"수",1,32],[8,8,2,29,7,"목",41,13],[8,9,2,28,7,"금",40,14],[8,10,1,31,0,"토",7,34],[8,11,1,32,0,"일",4,46],[8,12,0,27,0,"월",7,22],[8,13,0,26,0,"화",0,26],[8,14,1,32,0,"수",7,33],[8,15,2,28,15,"목",64,6],[8,16,1,30,0,"금",5,35],[8,17,2,29,3,"토",33,30],[8,18,0,29,0,"일",13,34],[8,19,2,31,3,"월",29,27],[8,20,2,27,5,"화",34,9],[8,21,2,30,6,"수",39,23],[8,22,1,33,0,"목",0,38],[8,23,0,28,0,"금",0,23],[8,24,2,23,17,"토",73,14],[8,25,0,29,0,"일",3,28],[8,26,1,31,0,"월",3,42],[8,27,2,27,17,"화",71,10],[8,28,0,29,0,"수",4,27],[8,29,2,27,16,"목",66,6],[8,30,0,35,0,"금",0,41],[8,31,2,29,13,"토",60,29],[9,1,0,30,0,"일",7,33],[9,2,0,29,0,"월",2,23],[9,3,0,31,0,"화",2,33],[9,4,0,30,0,"수",5,32],[9,5,2,22,12,"목",52,0],[9,6,2,28,2,"금",32,9],[9,7,0,28,0,"토",7,30],[9,8,0,27,0,"일",13,32],[9,9,0,27,0,"월",6,20],[9,10,0,28,0,"화",2,22],[9,11,1,29,0,"수",11,32],[9,12,0,29,0,"목",6,31],[9,13,2,27,7,"금",37,10],[9,14,2,26,8,"토",43,18],[9,15,2,27,17,"일",71,15],[9,16,1,22,0,"월",7,11],[9,17,0,29,0,"화",1,22],[9,18,0,25,0,"수",4,17],[9,19,0,20,0,"목",4,0],[9,20,1,27,0,"금",7,17],[9,21,0,26,0,"토",8,34],[9,22,2,25,9,"일",49,7],[9,23,0,28,0,"월",5,21],[9,24,2,23,8,"화",42,7],[9,25,0,21,0,"수",8,0],[9,26,0,25,0,"목",6,19],[9,27,2,18,6,"금",35,0],[9,28,0,29,0,"토",9,30]].map(([m,d,w,t,r,y,u,f])=>({m,d,w:weather[w],t,r,y,u,f,k:'토일'.includes(y)?'주말':'평일'}))
+const week=[1,2,6,7,10,13,14,18].map(d=>all.find(x=>x.m===7&&x.d===d))
+const day=x=>x.m+'/'+x.d
+const round=x=>Number(x.toFixed(1)).toLocaleString('ko-KR')
+const add=a=>a.reduce((p,q)=>p+q,0)
+
+const aug=all.filter(x=>x.m===8),wknd=x=>x.y==='토'||x.y==='일'
+const days=[all.filter(x=>!wknd(x)),all.filter(wknd)],umb=days.map(a=>add(a.map(x=>x.u)))
+const num=v=>v.toLocaleString('ko-KR')
+// each axis: start, end, grid step
+const shops=['A 가게','B 가게'],sold=[95,100],axes=[[0,120,20],[50,120,10],[80,110,5],[90,110,5]]
+const looks=['거의 같다','2배쯤 된다','5배쯤 된다'],reals=['A 가게의 2배가 팔렸다','5개, 약 5% 더 팔렸다'],whys=['B 가게에서 실제로 2배가 팔려서','세로축이 90에서 시작해서','A 가게의 판매량을 잘못 적어서'],starts=['0','가장 작은 값에 가까운 수']
+const areas=['A 지역','B 지역'],cars=[100000,20000],hits=[500,200],per=hits.map((v,i)=>v/cars[i]*10000)
+const bases=['전체 사고 건수','차량 1만 대당 사고 건수'],means=['전체 사고 건수는 B 지역이 더 많다','차량 수에 비해 사고가 많은 곳은 B 지역이다','A 지역 사람들이 운전을 더 잘한다'],when=['평일 하루','주말 하루']
+const klass=[[68,69,70,71,72],[40,50,70,90,100]],near=['대부분의 날','절반쯤의 날','하루도 없다'],trust=['A 상품의 100%','B 상품의 95%']
+const avg=a=>add(a)/a.length
+
+const ids=['axis','rate','mean'],names=['세로축 바꾸기','개수와 비율','평균에 가려진 차이'],steps=['04 · 8-1','04 · 8-2','04 · 8-3, 8-4']
+let k=0,s
+const fresh=()=>({a:0,abad:-1,ax:3, b:0,bbad:-1,one:0,shop:0, c:0,cbad:-1,view:0,more:0})
+const btn=(act,html,on)=>'<button data-act="'+act+'" aria-pressed="'+!!on+'">'+html+'</button>'
+const line=(name,html)=>'<div class="picks"><b>'+name+'</b>'+html+'</div>'
+const picks=(kind,list,bad)=>line('고르기',list.map((t,i)=>btn(kind+i,t,bad===i)).join(''))
+const todo=(a,b)=>'<div class="todo"><b>'+a+'</b>'+b+'</div>'
+const facts=(head,rows)=>'<div class="facts"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const grid=(y0,y1,g)=>Array.from({length:Math.round((y1-y0)/g)+1},(_,i)=>'<i style="bottom:'+i*g/(y1-y0)*100+'%"><span'+(i||!y0?'':' class="cut"')+'>'+num(y0+i*g)+'</span></i>').join('')
+// bars: [name, value, label, sub label]
+const bars=(ylab,list,y0,y1,g)=>'<div class="ylab">'+ylab+'</div><div class="plot vb">'+grid(y0,y1,g)+list.map((b,i)=>'<span class="vcol" style="left:'+(i+.5)/list.length*100+'%;height:'+(b[1]-y0)/(y1-y0)*100+'%"><em>'+b[2]+'</em></span>').join('')+'</div><div class="vn">'+list.map(b=>'<span><b>'+b[0]+'</b>'+(b[3]?'<small>'+b[3]+'</small>':'')+'</span>').join('')+'</div>'
+const fig=(c,cap,html)=>'<figure class="chart c-'+c+'"><figcaption>'+cap+'</figcaption>'+html+'</figure>'
+
+const views=[
+()=>{
+ const n=s.a,[y0,y1,g]=axes[s.ax],[p,q]=sold,times=t=>Number(((q-t)/(p-t)).toFixed(2))
+ const guide=[
+  ['1단계','A 가게와 B 가게의 하루 평균 판매량을 나타낸 막대그래프입니다. B 가게 막대의 길이는 A 가게 막대의 몇 배쯤 되나요?'],
+  ['2단계','이제 막대 위에 판매량을 표시했습니다. B 가게는 실제로 A 가게보다 하루에 얼마나 더 팔렸나요?'],
+  ['3단계','실제로는 약 5% 차이인데 막대 길이는 2배였습니다. 왜 그럴까요? 세로축의 맨 아래 숫자를 확인하고 고르세요.'],
+  ['4단계','세로축을 0부터 시작하게 바꾸면 어떻게 보일까요? ‘0부터’를 누르세요.'],
+  ['5단계','막대의 길이로 두 가게의 판매량을 비교하려면 세로축은 몇부터 시작해야 할까요?'],
+  ['완료','‘세로축’ 버튼으로 시작 숫자를 바꿔 가며 두 막대가 어떻게 달라 보이는지 비교해 보세요.']][n].slice()
+ if(s.abad>=0)guide[0]='다시 고르기'
+ $('q').textContent='같은 판매량인데 왜 다르게 보일까?'
+ $('work').innerHTML=todo(...guide)+(n===0?picks('l',looks,s.abad):n===1?picks('r',reals,s.abad):n===2?picks('w',whys,s.abad):n===3?line('세로축',btn('x0','0부터')+btn('x3','90부터',true)):n===4?picks('z',starts,s.abad):line('세로축',axes.map((t,i)=>btn('x'+i,t[0]+'부터',s.ax===i)).join('')))+fig('u','두 가게의 하루 평균 판매량 (예시)',bars('하루 평균 판매량(개)',sold.map((v,i)=>[shops[i],v,n?v+'개':'?']),y0,y1,g))+(n>2?facts(['세로축 시작','A 가게 막대','B 가게 막대','길이 비교'],(n===5?[0,1,2,3]:n===3?[3]:[3,0]).map(i=>{const t=axes[i][0],x=times(t)+'배';return [t+'부터',p+' - '+t+' = '+(p-t),q+' - '+t+' = '+(q-t),i===s.ax?'<mark>'+x+'</mark>':x]})):'')
+ $('code').textContent='import matplotlib.pyplot as plt\n\n# 예시 숫자\nstores = ["A 가게", "B 가게"]\nsales = [95, 100]\n\nstart = '+y0+'  # 세로축의 시작 숫자\nprint("막대 길이:", round((sales[1] - start) / (sales[0] - start), 2), "배")\nprint("실제 판매량:", round(sales[1] / sales[0], 2), "배")\n\nplt.figure(figsize=(6, 5))\nplt.bar(stores, sales, color="#00776d")\nplt.ylim(start, '+y1+')\nplt.title("세로축을 '+y0+'부터 시작한 그래프")\nplt.ylabel("하루 평균 판매량(개)")\nplt.show()'
+ if(s.abad>=0)return ['다시 생각해 보기',...(n===0?['지금은 판매량을 생각하지 말고 눈에 보이는 막대의 길이만 비교하세요.','A 가게 막대를 몇 개 쌓아야 B 가게 막대만큼 길어질까요?']:n===1?['2배라면 B 가게에서는 95 × 2 = 190개가 팔렸어야 합니다.','막대 위의 숫자 100과 95의 차이를 구해 보세요.']:n===2?[s.abad?'판매량은 A 가게 95개, B 가게 100개로 바르게 적혀 있습니다.':'B 가게는 100개, A 가게는 95개입니다. 2배가 아니라 약 1.05배입니다.','세로축의 맨 아래 숫자가 0인지 보세요.']:['95에 가까운 90부터 시작했더니 막대 길이가 2배로 보였습니다.','아래 표에서 막대 길이가 실제 판매량과 비슷한 쪽을 찾으세요.'])]
+ return [
+  ['살펴보기','막대 위의 물음표는 아직 판매량을 가렸다는 표시입니다.','지금은 눈에 보이는 막대의 길이만 비교하세요.'],
+  ['맞아요','B 가게 막대의 길이는 A 가게 막대의 2배쯤 됩니다. B 가게에서 2배나 팔린 것처럼 보입니다.','정말 그런지 판매량을 확인해 봅시다.'],
+  ['맞아요','100 - 95 = 5개입니다. 5 ÷ 95 × 100 = 약 5%이므로, B 가게는 A 가게보다 약 5% 더 팔렸습니다.','그런데 막대 길이는 2배였습니다. 무엇 때문일까요?'],
+  ['맞아요','세로축이 90부터 시작해서 막대의 아랫부분 90개가 보이지 않습니다.','보이는 길이는 A 가게가 95 - 90 = 5, B 가게가 100 - 90 = 10입니다. 10 ÷ 5 = 2배로 보입니다.'],
+  ['살펴보기','0부터 시작하니 두 막대의 길이가 비슷합니다. 판매량은 95개와 100개로 그대로입니다.','아래 표에서 두 그래프의 막대 길이를 비교해 보세요.'],
+  s.last?['맞아요','0부터 시작해야 막대의 길이가 실제 판매량과 맞습니다.','꺾은선그래프나 산점도는 0이 아닌 수에서 시작하기도 합니다. 그럴 때도 축의 숫자를 먼저 읽으세요.']:['비교해 보기','세로축을 '+y0+'부터 시작하면 B 가게 막대의 길이가 A 가게 막대의 '+times(y0)+'배로 보입니다.','실제로는 100 ÷ 95 = 약 1.05배입니다.'+(y0?' 막대그래프를 볼 때는 세로축의 맨 아래 숫자부터 확인하세요.':' 0부터 시작하면 막대 길이와 실제가 같습니다.')]][n]
+},
+()=>{
+ const n=s.b,free=n===5,shop=n===4||free&&s.shop,one=n===4?0:s.one
+ const guide=[
+  ['1단계','두 지역에서 일어난 교통사고 건수입니다. 사고가 더 많이 일어난 지역은 어디인가요?'],
+  ['2단계','A 지역은 차량이 100,000대, B 지역은 20,000대로 차량 수가 다릅니다. 차량 수에 비해 사고가 많은 지역을 찾으려면 무엇을 비교해야 할까요?'],
+  ['3단계','차량 1만 대당 사고 건수를 구해 봅시다. ‘차량 1만 대당’을 누르세요.'],
+  ['4단계','두 지역의 차량 수를 똑같이 1만 대로 맞추면 사고는 A 지역 50건, B 지역 100건입니다. 이렇게 차량 수를 기준으로 비교했을 때 알 수 있는 것은 무엇일까요?'],
+  ['5단계','이번에는 우리 가게입니다. 우산은 평일 85일 동안 1,623개, 주말 35일 동안 875개 팔렸습니다. 하루에 우산을 더 많이 준비해야 하는 때는 언제일까요?'],
+  ['완료','‘자료’ 버튼으로 교통사고와 우산 중 하나를 고르고, ‘기준’ 버튼을 바꿔 보세요. 기준에 따라 어느 쪽이 더 큰지 달라집니다.']][n].slice()
+ if(s.bbad>=0)guide[0]='다시 고르기'
+ const v=shop?(one?umb.map((u,i)=>u/days[i].length):umb):one?per:hits,unit=shop?'개':'건'
+ const label=shop?['전체 판매량','하루 평균']:['전체 건수','차량 1만 대당']
+ const y=shop?(one?[0,30,5]:[0,2000,500]):one?[0,120,20]:[0,600,100]
+ $('q').textContent=shop?'평일과 주말, 언제 우산을 더 많이 준비할까?':'많이 일어난 곳이 더 잦은 곳일까?'
+ $('work').innerHTML=todo(...guide)+(n===0?picks('a',areas,s.bbad):n===1?picks('p',bases,s.bbad):n===2?line('기준',btn('o0','전체 건수',true)+btn('o1','차량 1만 대당')):n===3?picks('m',means,s.bbad):n===4?picks('d',when,s.bbad):line('자료',btn('g0','두 지역 교통사고 (예시)',!s.shop)+btn('g1','우리 가게 우산',s.shop))+line('기준',label.map((t,i)=>btn('o'+i,t,one===i)).join('')))+fig('u',shop?(one?'하루 평균 우산 판매량':'전체 우산 판매량'):(one?'차량 1만 대당 사고 건수 (예시)':'전체 사고 건수 (예시)'),bars(shop?'우산(개)':'사고(건)',v.map((x,i)=>[shop?['평일','주말'][i]:areas[i],x,(shop&&one?x.toFixed(1):num(x))+unit,shop?days[i].length+'일':n?'차량 '+num(cars[i])+'대':'']),...y))+(shop?facts(['','전체 판매량','날수',...(free?['하루 평균']:[])],[0,1].map(i=>[['평일','주말'][i],num(umb[i])+'개',days[i].length+'일',...(free?[num(umb[i])+' ÷ '+days[i].length+' = <b>'+(umb[i]/days[i].length).toFixed(1)+'개</b>']:[])])):n?facts(['','전체 사고','차량 수',...(n>2?['차량 1만 대당']:[])],[0,1].map(i=>[areas[i],hits[i]+'건',num(cars[i])+'대',...(n>2?[hits[i]+' ÷ '+cars[i]/10000+' = <b>'+per[i]+'건</b>']:[])])):'')
+ $('code').textContent=shop?'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\ndf["구분"] = df["요일"].isin(["토", "일"]).map({True: "주말", False: "평일"})\n\nresult = df.groupby("구분")["우산판매량"].agg(["sum", "count", "mean"])\nresult.columns = ["전체 판매량", "날수", "하루 평균"]\nresult = result.loc[["평일", "주말"]]\nprint(result.round(1))\n\nresult["'+(one?'하루 평균':'전체 판매량')+'"].plot(kind="bar", color="#00776d", rot=0, figsize=(6, 5))\nplt.title("'+(one?'하루 평균 우산 판매량':'전체 우산 판매량')+'")\nplt.xlabel("")\nplt.ylabel("우산(개)")\nplt.show()':'import pandas as pd\nimport matplotlib.pyplot as plt\n\n# 예시 숫자\ndf = pd.DataFrame({\n    "지역": ["A 지역", "B 지역"],\n    "차량 수": [100000, 20000],\n    "전체 건수": [500, 200]\n})\n\n# 차량 1만 대당 사고 건수\ndf["1만 대당"] = df["전체 건수"] / df["차량 수"] * 10000\nprint(df)\n\nplt.figure(figsize=(6, 5))\nplt.bar(df["지역"], df["'+(one?'1만 대당':'전체 건수')+'"], color="#00776d")\nplt.title("'+(one?'차량 1만 대당 사고 건수':'전체 사고 건수')+'")\nplt.ylabel("사고(건)")\nplt.show()'
+ if(s.bbad>=0)return ['다시 생각해 보기',...(n===0?['B 지역의 사고는 200건으로 A 지역의 500건보다 적습니다.','막대 위의 숫자를 비교해 보세요.']:n===1?['A 지역은 차량이 B 지역의 5배입니다. 차량이 많으면 사고 건수도 많아지기 쉽습니다.','두 지역의 차량이 똑같이 1만 대라면 사고가 몇 건인지 비교해 보세요.']:n===3?(s.bbad===0?['일어난 사고는 A 지역 500건, B 지역 200건으로 A 지역이 더 많습니다.','지금 그래프의 50건과 100건은 전체 건수가 아니라 차량 수를 1만 대로 맞췄을 때의 건수입니다.']:['이 숫자만으로는 운전 솜씨를 알 수 없습니다.','도로의 모양, 교통량, 차가 달린 거리도 사고에 영향을 줍니다.']):['평일은 85일이라서 전체 판매량이 더 많습니다. 주말은 35일뿐입니다.','전체 판매량을 날수로 나눠 하루에 몇 개씩 팔렸는지 비교해 보세요.'])]
+ return [
+  ['살펴보기','실제 지역이 아닌 예시 숫자입니다.','막대 위의 숫자를 비교해 보세요.'],
+  ['맞아요','A 지역 500건, B 지역 200건으로 A 지역이 300건 더 많습니다.','그런데 두 지역은 차량 수가 다릅니다. 이대로 비교해도 괜찮을까요?'],
+  ['맞아요','차량 수가 다르므로 똑같이 1만 대일 때 사고가 몇 건인지로 바꿔 비교합니다.','A 지역은 1만 대가 10묶음, B 지역은 2묶음입니다.'],
+  ['살펴보기','500 ÷ 10 = 50건, 200 ÷ 2 = 100건입니다. 이번에는 B 지역의 막대가 더 깁니다.','사고 건수는 그대로인데 기준이 바뀌자 순서가 뒤집혔습니다.'],
+  ['맞아요','사고 건수는 A 지역이 많지만, 차량 수에 비하면 B 지역이 2배 많습니다. 두 말 모두 맞고, 기준이 다릅니다.','이제 우리 가게에서도 알맞은 기준을 골라 봅시다.'],
+  s.last?['맞아요','평일은 하루 평균 19.1개, 주말은 하루 평균 25.0개입니다. 전체 판매량은 평일이 많지만 하루에는 주말에 더 많이 팔렸습니다.','다만 비 온 날이 평일은 85일 중 30일, 주말은 35일 중 15일로 주말에 조금 더 잦았습니다. 요일 때문이라고 바로 말할 수는 없습니다.']:shop?['비교해 보기',one?'하루 평균으로 비교하면 주말이 25.0개로 더 많습니다.':'전체 판매량으로 비교하면 평일이 1,623개로 더 많습니다.',one?'하루에 몇 개를 준비할지 정할 때는 이 기준이 알맞습니다.':'넉 달 동안 판 개수를 알고 싶을 때는 이 기준이 알맞습니다.']:['비교해 보기',one?'차량 1만 대당으로 비교하면 B 지역이 100건으로 더 많습니다.':'전체 건수로 비교하면 A 지역이 500건으로 더 많습니다.',one?'차량 수에 비해 사고가 잦은 곳을 찾을 때는 이 기준이 알맞습니다.':'구급차를 몇 대 준비할지처럼 전체 건수가 필요할 때는 이 기준이 알맞습니다.']][n]
+},
+()=>{
+ const n=s.c,free=n===5,v=free?s.view:n<2?0:n===2?1:2,open=n>2,total=5+s.more,total2=1000+s.more
+ const guide=[
+  ['1단계','두 학급의 수학 점수 평균은 70점으로 같습니다. 그렇다면 학생들의 점수도 비슷할까요? ‘학생별 점수 보기’를 누르세요.'],
+  ['2단계','왼쪽은 A 학급, 오른쪽은 B 학급이고 점 하나가 학생 한 명입니다. 학생들의 점수 차이가 더 큰 학급은 어디인가요?'],
+  ['3단계','우리 가게는 8월에 우산을 하루 평균 23개 팔았습니다. 그렇다면 23개쯤(18~28개) 팔린 날은 얼마나 될까요? 색칠한 띠 안에 들어 있는 점을 세어 보세요.'],
+  ['4단계','이번에는 몇 명에게 물었는지 살펴봅시다. 두 상품에 만족했는지 조사한 결과입니다. 상품마다 한 명씩 더 물었더니 ‘불만족’이라고 답했습니다. ‘한 명 더 묻기’를 누르세요.'],
+  ['5단계','한 명이 더 답하자 A 상품은 100%에서 83.3%로, B 상품은 95%에서 94.9%로 바뀌었습니다. 처음 조사한 만족도 중 어느 쪽을 더 믿을 수 있을까요?'],
+  ['완료','평균이나 비율을 볼 때는 하나하나의 기록이 어떻게 흩어져 있는지, 기록이 몇 개인지 함께 확인하세요. ‘자료’ 버튼을 누르면 앞에서 본 세 그래프를 다시 볼 수 있습니다.']][n].slice()
+ if(s.cbad>=0)guide[0]='다시 고르기'
+ const F=(w,h)=>'left:'+w+'%;bottom:'+h+'%',mean8=avg(aug.map(x=>x.u))
+ const chart=v===0?(n===0?fig('u','두 학급의 수학 점수 평균 (예시)',bars('점수(점)',klass.map((a,i)=>['AB'[i]+' 학급',avg(a),avg(a)+'점','학생 5명']),0,100,20)):fig('u','학생별 수학 점수 (예시)<small>점선: 평균 70점</small>','<div class="pair">'+klass.map((a,i)=>'<div><h2>'+'AB'[i]+' 학급</h2><div class="ylab">점수(점)</div><div class="plot vb">'+grid(0,100,20)+'<u style="bottom:70%"></u>'+a.map((x,j)=>'<span class="pt who" style="'+F(j*20+10,x)+'"></span><em class="val" style="'+F(j*20+10,x)+'">'+x+'</em>').join('')+'</div><div class="vn nums">'+a.map((_,j)=>'<span>'+(j+1)+'</span>').join('')+'</div><div class="xlab">학생 번호</div></div>').join('')+'</div>')):
+ v===1?fig('u','8월의 하루 우산 판매량'+(open?'<small class="kk"><i class="r"></i>비 온 날 <i class="d"></i>비 안 온 날</small>':''),'<div class="ylab">우산 판매량(개)</div><div class="plot vb">'+grid(0,80,10)+'<b class="band" style="bottom:'+18/80*100+'%;height:'+10/80*100+'%"></b><u class="m" style="bottom:'+mean8/80*100+'%"><span>평균 '+mean8.toFixed(0)+'개</span></u>'+aug.map(x=>'<span class="pt who'+(open?x.r>0?' c-r':' c-d':'')+'" style="'+F((x.d-.5)/31*100,x.u/80*100)+'"></span>').join('')+'</div><div class="xt vx">'+[1,5,10,15,20,25,31].map(d=>'<span style="left:'+(d-.5)/31*100+'%">'+d+'일</span>').join('')+'</div>'):
+ fig('u','만족했다고 답한 비율 (예시)',bars('만족도(%)',[['A 상품',5/total*100,s.more?'83.3%':'100%',total+'명 중 5명 만족'],['B 상품',950/total2*100,s.more?'94.9%':'95%',num(total2)+'명 중 950명 만족']],0,100,20))
+ $('q').textContent=v===2?'만족도 100%면 무조건 더 좋은 상품일까?':v===1?'평균 23개면 날마다 23개쯤 팔렸을까?':'평균이 같으면 점수도 비슷할까?'
+ const wet=aug.filter(x=>x.r>0),dry=aug.filter(x=>x.r===0)
+ $('work').innerHTML=todo(...guide)+(n===0?line('다음',btn('o0','학생별 점수 보기')):n===1?picks('q',['A 학급','B 학급'],s.cbad):n===2?picks('h',near,s.cbad):n===3?line('조사',btn('e1','한 명 더 묻기')):n===4?picks('t',trust,s.cbad):line('자료',['두 학급 점수','8월 우산','상품 만족도'].map((t,i)=>btn('g'+i,t,s.view===i)).join(''))+(v===2?line('조사',btn('f0','처음 조사',!s.more)+btn('f1','한 명 더 물은 뒤',s.more)):''))+chart+(v===1&&open?facts(['8월','날수','하루 평균 우산'],[['비 안 온 날',dry.length+'일',avg(dry.map(x=>x.u)).toFixed(1)+'개'],['비 온 날',wet.length+'일',avg(wet.map(x=>x.u)).toFixed(1)+'개'],['8월 전체','31일',mean8.toFixed(1)+'개']]):v===2&&n>3?facts(['','처음 조사','한 명 더 물은 뒤','줄어든 크기'],[['A 상품','5 ÷ 5 = 100%','5 ÷ 6 = 83.3%','<mark>16.7%p</mark>'],['B 상품','950 ÷ 1,000 = 95%','950 ÷ 1,001 = 94.9%','<mark>0.1%p</mark>']]):v===0&&n?facts(['','평균','가장 낮은 점수','가장 높은 점수','차이'],klass.map((a,i)=>['AB'[i]+' 학급',avg(a)+'점',a[0]+'점',a[4]+'점',n===1?'?':a[4]-a[0]+'점'])):'')
+ $('code').textContent=v===0?'import pandas as pd\nimport matplotlib.pyplot as plt\n\n# 예시 점수\ndf = pd.DataFrame({\n    "A 학급": [68, 69, 70, 71, 72],\n    "B 학급": [40, 50, 70, 90, 100]\n})\n\nprint("평균\\n", df.mean())\nprint("가장 높은 점수 - 가장 낮은 점수\\n", df.max() - df.min())\nprint("표준편차\\n", df.std().round(1))\n\n# 학급마다 그래프를 따로 그리고, 세로축의 범위는 같게 맞추기\nfig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)\nfor ax, name in zip(axes, df.columns):\n    ax.scatter(range(1, 6), df[name], s=80)\n    ax.axhline(df[name].mean(), color="gray", linestyle="--", label="평균 70점")\n    ax.set_title(name)\n    ax.set_xlabel("학생 번호")\n    ax.set_ylabel("점수(점)")\n    ax.set_ylim(0, 105)\n    ax.legend()\n\nplt.tight_layout()\nplt.show()':v===1?'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\naug = df[df["날짜"].str.startswith("8월 ")].copy()\naug["비"] = (aug["강수량"] > 0).map({True: "비 온 날", False: "비 안 온 날"})\n\nmean = aug["우산판매량"].mean()\nprint("8월 하루 평균:", round(mean, 1))\nprint("18~28개 팔린 날:", aug["우산판매량"].between(18, 28).sum(), "일")\nprint(aug.groupby("비")["우산판매량"].agg(["count", "mean"]).round(1))\n\nplt.figure(figsize=(9, 5))\nfor name, group in aug.groupby("비"):\n    day = group["날짜"].str.extract(r"(\\d+)일")[0].astype(int)\n    plt.scatter(day, group["우산판매량"], label=name)\nplt.axhline(mean, color="gray", linestyle="--", label="평균")\nplt.xlabel("8월의 날짜")\nplt.ylabel("우산 판매량(개)")\nplt.legend()\nplt.show()':'import pandas as pd\nimport matplotlib.pyplot as plt\n\n# 예시 조사 결과\ndf = pd.DataFrame({\n    "상품": ["A 상품", "B 상품"],\n    "만족": [5, 950],\n    "응답": [5, 1000]\n})\n\ndf["처음 만족도"] = df["만족"] / df["응답"] * 100\n\n# 불만족이라고 답한 사람이 한 명씩 늘어난 경우\ndf["한 명 더 물은 뒤"] = df["만족"] / (df["응답"] + 1) * 100\nprint(df.round(1))\n\ndf.plot(x="상품", y=["처음 만족도", "한 명 더 물은 뒤"], kind="bar", rot=0, figsize=(7, 5))\nplt.ylim(0, 120)\nplt.ylabel("만족도(%)")\nplt.show()'
+ if(s.cbad>=0)return ['다시 생각해 보기',...(n===1?['A 학급의 점수는 68점부터 72점까지 평균 가까이에 모여 있습니다.','가장 높은 점과 가장 낮은 점이 더 멀리 떨어진 학급을 찾으세요.']:n===2?['색칠한 띠는 18개부터 28개까지입니다. 띠 안에 점이 있는지 다시 보세요.','점들은 띠의 위쪽과 아래쪽에 따로 모여 있습니다.']:['A 상품은 5명에게만 물었습니다. 한 명의 답으로 만족도가 100%에서 83.3%로 크게 떨어졌습니다.','아래 표에서 줄어든 크기가 더 작은 상품을 찾으세요.'])]
+ return [
+  ['살펴보기','막대의 높이가 똑같습니다. 평균만 보면 두 학급은 차이가 없습니다.','평균은 여러 숫자를 하나로 나타낸 값이라, 한 명 한 명의 점수는 보이지 않습니다.'],
+  ['살펴보기','평균은 둘 다 70점인데 점들이 놓인 모습은 다릅니다.','점선에서 점들이 얼마나 떨어져 있는지 보세요.'],
+  ['맞아요','A 학급은 72 - 68 = 4점, B 학급은 100 - 40 = 60점 차이입니다. 평균은 같아도 B 학급의 점수가 훨씬 넓게 흩어져 있습니다.','우리 가게의 평균에도 이런 일이 숨어 있을까요?'],
+  ['맞아요','23개쯤 팔린 날은 하루도 없습니다. 비 안 온 18일은 하루 평균 4.2개, 비 온 13일은 하루 평균 49.1개 팔렸습니다.','날마다 23개씩 준비하면 비 안 온 날에는 남고, 비 온 날에는 모자랍니다. 내일은 비 예보가 있으니 비 온 날의 기록을 봐야 합니다.'],
+  ['살펴보기','똑같이 한 명이 더 답했는데 A 상품의 만족도만 크게 떨어졌습니다.','아래 표에서 줄어든 크기를 비교해 보세요. %p는 두 퍼센트의 차이를 나타내는 단위입니다.'],
+  s.last?['맞아요','B 상품은 1,000명에게 물었기 때문에 한 명의 답에 거의 흔들리지 않습니다. A 상품의 100%는 5명만의 답이라 아직 믿기 이릅니다.','많이 묻는 것만으로는 부족합니다. 전교생의 독서 시간을 도서관에 자주 오는 학생에게만 물으면 실제보다 길게 나올 수 있습니다. 누구에게 물었는지도 확인하세요.']:['비교해 보기',...(v===0?['평균은 둘 다 70점이지만 점수 차이는 A 학급 4점, B 학급 60점입니다.','평균과 함께 가장 낮은 값과 가장 높은 값을 확인하세요.']:v===1?['평균은 23개인데 18~28개 팔린 날은 하루도 없습니다.','비 온 날과 비 안 온 날을 따로 보면 하루 판매량을 더 잘 알 수 있습니다.']:[s.more?'한 명이 더 답하자 A 상품은 83.3%로 떨어졌고, B 상품은 94.9%로 거의 그대로입니다.':'A 상품은 5명 모두, B 상품은 1,000명 중 950명이 만족했습니다.','비율을 볼 때는 몇 명 중 몇 명인지 함께 확인하세요.'])]][n]
+}]
+
+function render(){
+ $('step').textContent=steps[k]
+ $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+ $('reveal').hidden=true
+ const [title,txt,note]=views[k]()
+ $('answer').innerHTML='<b>'+title+'</b>'+txt+'<span>'+note+'</span>'
+ const shop=k===0?false:k===1?s.b===4||s.b===5&&s.shop:s.c===2||s.c===5&&s.view===1
+ $('source').textContent=shop?'2024년 6~9월 · 수업용 모의 데이터':'수업용 예시 숫자'
+ $('copy').textContent='전체 코드 복사'
+}
+const step=(name,bad,ok,n)=>{if(ok){s[name]++;s[bad]=-1}else s[bad]=n}
+$('work').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ const act=b.dataset.act,kind=act[0],n=parseInt(act.slice(1))
+ s.last=false
+ if(k===0){
+  if(kind==='x'){s.ax=n;if(s.a===3&&n===0)s.a=4}
+  else{step('a','abad',n===({l:1,r:1,w:1,z:0})[kind],n);s.last=s.a===5}
+ }else if(k===1){
+  if(kind==='g')s.shop=n
+  else if(kind==='o'){s.one=n;if(s.b===2&&n)s.b=3}
+  else{step('b','bbad',n===({a:0,p:1,m:1,d:1})[kind],n);if(s.b===5){s.last=true;s.shop=1;s.one=1}}
+ }else{
+  if(kind==='g')s.view=n
+  else if(kind==='o')s.c=1
+  else if(kind==='e'){s.more=1;s.c=4}
+  else if(kind==='f')s.more=n
+  else{step('c','cbad',n===({q:1,h:2,t:1})[kind],n);if(s.c===5){s.last=true;s.view=2}}
+ }
+ render()
+ $('work').querySelector('[data-act="'+act+'"]')?.focus({preventScroll:true})
+}
+$('reset').onclick=()=>{s=fresh();render()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='복사 완료'}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='선택 완료 · Ctrl/Cmd+C'}}
+$('tabs').innerHTML=names.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join('')
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=ids[+b.dataset.i]}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'축소':'확대'
+function route(){k=Math.max(0,ids.indexOf(location.hash.slice(1)));if(!s)s=fresh();$('py').open=false;render();window.scrollTo(0,0)}
+window.onhashchange=route;route()
+</script></html>
