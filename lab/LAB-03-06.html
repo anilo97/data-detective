@@ -1,0 +1,418 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조건별 분석 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:12px 16px}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:8px}
+header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}
+header b{border-left:5px solid;padding-left:9px}
+.push{margin-left:auto}
+a{color:var(--t);text-decoration:none}
+button,a.btn{font:inherit;font-size:14px;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:600}
+button:hover,a.btn:hover{background:#e7f6f4}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.05em;line-height:1.4;margin:6px 0 10px}
+small,.note,footer{color:#526879;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin:12px 0}
+nav button{background:transparent;border:0;padding:7px 4px;white-space:nowrap}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#18344a;color:white}
+#reveal{background:var(--t);color:white;border-color:var(--t)}
+section{border:1px solid var(--b);background:white;padding:12px 15px;border-radius:14px;box-shadow:0 4px 18px #18344a06}
+.note{margin-top:8px}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin-top:9px;padding:10px 14px}
+.hint b{margin-right:10px}.hint span{display:block;font-size:14px;margin-top:3px}
+details{background:white;border-radius:9px;margin-top:8px;border:1px solid var(--b);padding:7px 12px}
+summary{font-weight:700;cursor:pointer;font-size:14px}
+pre{padding:12px 14px;margin:8px 0;overflow:auto;background:#132f42;color:white;border-radius:8px;font-size:14px;line-height:1.5}
+footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+[hidden]{display:none!important}
+.picks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.picks b{font-size:14px;color:#425c6d;min-width:62px}
+.picks button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:white}
+.todo{background:#fff1e6;border-radius:9px;padding:7px 13px;margin-bottom:8px;font-weight:650}.todo b{color:var(--o);margin-right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#e3f6f1;color:#00594f;border-radius:8px;padding:3px 10px;font-weight:700;text-align:center;line-height:1.3}
+.chips small{display:block;font-weight:500;color:#426b68}
+.dayinfo{display:flex;flex-wrap:wrap;gap:4px 14px;background:#f2f6f8;border-radius:9px;padding:7px 13px;margin:9px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:9px}
+th,td{padding:4px 3px;text-align:center;border-bottom:1px solid #e5eaed}
+th{background:#f2f6f8;font-size:14px;color:#526879}
+.choose td:nth-child(n+3){padding:3px}.choose button{width:100%;padding:3px 2px}
+.choose button[aria-pressed=true]{background:#18344a;color:white}
+.best{color:var(--t)!important;font-weight:800}
+.blank{border:1px dashed #b9cbd3;border-radius:11px;padding:60px 14px;text-align:center;color:#526879;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:4px}
+.chart{margin:0;min-width:0}
+figcaption{font-weight:700}figcaption small{font-weight:500;margin-left:9px}
+.plot{position:relative;height:230px;margin:34px 0 0 46px;border-bottom:1px solid #8fa3af}
+.plot>i,.plot>u{position:absolute;left:0;right:0;border-top:1px solid #e5eaed;font-style:normal;text-decoration:none}
+.plot>i:first-child{border-color:transparent}
+.plot>i span{position:absolute;right:100%;margin-right:7px;top:-11px;font-size:14px;color:#526879}
+.plot>i.off{border-color:transparent}
+.plot>u{border-top:2.5px dashed #18344a;pointer-events:none;z-index:2}
+.plot>u span{position:absolute;left:56%;bottom:1px;font-size:14px;font-weight:700;color:#18344a;background:#ffffffd9;padding:0 4px;border-radius:4px}
+.bars,.names{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.bars{position:absolute;inset:0}
+.bars>button{position:relative;height:100%;border:0;border-radius:6px 6px 0 0;background:transparent;padding:0}
+.bars>button:hover{background:#00776d12}
+.bar{position:absolute;bottom:0;left:50%;width:40px;margin-left:-20px;border-radius:4px 4px 0 0;background:var(--t)}
+.bars>button[aria-pressed=true]{background:#e3f6f1}
+.bars>button[aria-pressed=true] .bar{background:#18344a}
+.bar em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-weight:750;font-size:16px;white-space:nowrap;color:#18344a}
+.names{margin:6px 0 0 46px;text-align:center}.names small,.names strong{display:block;line-height:1.4}.names strong{font-size:15px;color:#425c6d}
+.swarm{position:relative;cursor:pointer}
+.dot{position:absolute;width:12px;height:12px;margin:0 0 -6px -6px;padding:0;border:1px solid white;border-radius:50%;background:var(--t)}
+.dot.hi{background:#d9682f}
+.dot:hover{background:#18344a}
+.dot[aria-pressed=true]{background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.rec{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}
+.rec.empty{display:grid;place-items:center;text-align:center;color:#526879;font-size:15px;min-height:96px}
+.rec h2{font-size:16px;margin:0}.rec h2 small{font-weight:500;margin-left:6px}
+.rec .sum{font-size:14px;color:#526879;margin:4px 0 8px}.rec .sum strong{display:block;font-size:22px;line-height:1.35;color:var(--t)}
+.rec .chips{max-height:150px;overflow:auto;padding:2px}
+.rec .chips span{min-width:44px;padding:2px 7px}
+.facts{overflow-x:auto;margin:10px 0 16px}.facts table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}.facts th,.facts td{position:static;background:none;color:#18344a;border:0;border-bottom:1px solid var(--b);padding:7px 8px;text-align:right;white-space:nowrap;font-weight:500}.facts thead th{color:#526879;font-weight:650}.facts th:first-child{text-align:left;font-weight:650}
+.sub{font-size:16px;margin:14px 0 0}.eg{margin:8px 0 0;padding:0;border:0;background:none;color:#18344a;font-size:15px;line-height:1.7}.eg summary{cursor:pointer;font-weight:700;padding:4px 0}
+.even{grid-template-columns:1fr 1fr}
+.c-u{--c:#00776d}.c-f{--c:#d9682f}
+.key{display:inline-flex;vertical-align:bottom;align-items:center;margin-left:14px;font-size:14px;font-weight:650}.key:before{content:"";width:18px;height:3px;border-radius:2px;background:var(--c);margin-right:6px}
+.trend{margin-right:14px}.months{margin:44px 34px 0 60px;height:220px}
+.trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trend polyline{fill:none;stroke:var(--c);stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.trend s{position:absolute;top:0;bottom:0;border-left:1px solid #8fa3af}
+.pt,.mk{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;padding:0;border:1px solid white;border-radius:50%;background:var(--c)}
+.long .pt{width:6px;height:6px;margin:0 0 -3px -3px;border:0}
+.pt:hover{background:var(--c)}
+.pt[aria-pressed=true]{width:14px;height:14px;margin:0 0 -7px -7px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.trend{cursor:pointer}.months{cursor:default}
+.tip{position:absolute;bottom:calc(100% + 4px);background:#18344a;color:white;border-radius:7px;padding:3px 9px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:4}
+.ticks{position:relative;height:26px;margin:5px 14px 0 46px}.ticks span{position:absolute;transform:translateX(-50%);font-size:14px;color:#526879;white-space:nowrap}
+.months+.ticks{margin:16px 34px 0 60px}.months+.ticks span{font-weight:700;color:#18344a}
+.mk em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:15px;font-weight:750;color:#18344a;white-space:nowrap}.mk .up{bottom:11px}.mk .down{top:9px}
+.grow{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}.grow h2{font-size:16px;margin:0 0 6px}
+.hb{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px}.track{display:flex;align-items:center;flex:1;min-width:0;padding-right:58px}
+.was,.plus{height:24px;flex:none}.was{background:var(--c);opacity:.38}.plus{background:var(--c);border-radius:0 4px 4px 0}
+.track em{font-style:normal;font-weight:750;font-size:16px;margin-left:7px;white-space:nowrap}
+.grow p{margin:6px 0 0;color:#526879;font-size:15px}.grow p strong{color:#18344a;font-size:18px;margin-left:3px}
+nav{grid-template-columns:1fr 1fr}
+.c-r{--c:#2f6fa8}.c-d{--c:#b87a12}
+.hist,.boxes{margin:34px 14px 0 46px;height:270px}.boxes{margin-top:14px;height:330px}
+.bin{position:absolute;top:0;bottom:0;margin:0;padding:0;border:0;background:none;border-radius:0;min-height:0}
+.bin:hover{background:#eaf1f3}.bin>span{position:absolute;left:1px;right:1px;bottom:0;background:var(--c)}
+.bin[aria-pressed=true]{background:#fdeadb;box-shadow:inset 0 0 0 2px #ef9a53}
+.bin em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:white;border-radius:4px;padding:0 3px;line-height:1.25;z-index:3;font-style:normal;font-size:14px;font-weight:700;color:#18344a;margin-bottom:2px}
+.hist>u{position:absolute;top:-8px;bottom:0;left:0;right:auto;width:0;border:0;border-left:2px dashed #b74618;text-decoration:none;pointer-events:none;z-index:2}
+.plot.hist>u span{position:absolute;left:0;right:auto;top:-24px;bottom:auto;transform:none;white-space:nowrap;font-size:14px;font-weight:700;color:#8f3410;background:none;padding:0}
+.xname{text-align:center;color:#526879;font-size:14px;margin:0 0 4px 46px}
+.grp{position:absolute;top:0;bottom:0}
+.dot{width:7px;height:7px;margin-bottom:-3px;border:0;background:#9fb0bb}.dot:hover{background:#526879}
+.dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.bx{position:absolute;top:0;bottom:0;left:calc(50% + 8px);width:34%;max-width:90px}
+.bx b{position:absolute;display:block;left:0;right:0;padding:0;margin:0}
+.bx .wh{left:50%;right:auto;width:0;border-left:2px solid #526879}.bx .cap{left:28%;right:28%;height:2px;margin-bottom:-1px;background:#526879}
+.bx .body{background:color-mix(in srgb,var(--c) 28%,white);border:2px solid var(--c);border-radius:3px}
+.bx .med{height:4px;margin-bottom:-2px;background:#18344a}
+.out{left:50%;width:12px;height:12px;margin:0 0 -6px -6px;background:#d9682f;border:1px solid white}.boxes.c-f .out{background:#18344a}
+.col{position:absolute;inset:0;margin:0;padding:0;border:0;background:none;border-radius:8px;z-index:4;min-height:0}.col:hover{background:#00776d14}.col[aria-pressed=true]{background:none;box-shadow:inset 0 0 0 2px #ef9a53}
+.names{display:flex;margin:7px 14px 0 46px}.names span{flex:1;text-align:center;color:#526879;font-size:14px}.names b{color:#18344a;margin-right:5px;font-size:15px}
+.dayinfo .eg{flex-basis:100%;margin-top:2px}
+nav{grid-template-columns:repeat(3,1fr)}
+.pie{display:flex;justify-content:center;padding:6px 0}.pie svg{width:min(270px,80vw);display:block}
+.pie path{fill:var(--c);stroke:white;stroke-width:2}.pie .tap{cursor:pointer}.pie .tap:hover{filter:brightness(1.12)}
+.pie text{fill:white;font-size:15px;font-weight:750;text-anchor:middle;pointer-events:none}.pie .thin text{font-size:12px}
+.stack{display:grid;gap:10px;margin-top:10px}.stack .hb b{width:76px;flex:none}.stack .track{padding-right:88px}.stack .plus{border-radius:0 4px 4px 0;min-width:2px}
+.facts mark{background:#fdeadb;color:#8f3410;padding:1px 4px;border-radius:4px}
+.hot{border:2px solid #ef9a53;background:#fffaf5}
+.dayrow{display:grid;grid-template-columns:62px minmax(0,1fr) 150px;gap:10px;align-items:center;margin:12px 0;font-size:15px}.dayrow>span{color:#526879}
+.full{display:flex;height:34px;gap:2px}.full i{background:var(--c);border-radius:3px}
+.unit{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}.unit i{aspect-ratio:1;background:var(--c);border-radius:2px}
+.piles{height:270px;margin:14px 14px 0 52px}.piles+.names{margin-left:52px}
+.pile{position:absolute;top:0;bottom:0;width:min(120px,26%);transform:translateX(-50%)}
+.pile span{position:absolute;left:0;right:0;bottom:0;background:var(--c);color:white;font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;border-top:2px solid white;white-space:nowrap}
+.boxes .bx .avg{bottom:0;background:color-mix(in srgb,var(--c) 45%,white);border-radius:4px 4px 0 0}
+.avg em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:16px;font-weight:750;color:#18344a;white-space:nowrap;margin-bottom:3px}
+.boxes.c-f .dot{background:#8b9da9;width:9px;height:9px;margin-bottom:-4px}.boxes.c-f .dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;background:#18344a}
+.four{display:grid;grid-template-columns:54px 1fr 1fr;gap:9px;align-items:center;margin:12px 0}.four>b{text-align:center;font-size:15px}
+.four button{padding:13px 6px;display:grid;gap:2px;justify-items:center;border-radius:10px;border-width:2px}.four button:hover{background:#f2f6f8}.four button[aria-pressed=true]{background:#eaf1f3;color:#18344a;border-color:#18344a}
+.four .ring,.four .ring[aria-pressed=true]{border-color:#ef9a53;background:#fffaf5}.four strong{font-size:22px}.four small{font-size:14px;color:#526879;font-weight:600}
+.hots tbody tr:nth-child(-n+2)>*{background:#fdeadb}
+@media(max-width:650px){
+main{padding:8px}section{padding:8px 6px}nav button{letter-spacing:-.06em}
+header{flex-wrap:nowrap}header b,header .btn,header button{white-space:nowrap;flex:none}header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.picks button{padding:5px 8px}.picks b{min-width:50px}
+.two{grid-template-columns:minmax(0,1fr)}.plot>u span{left:auto;right:0;bottom:auto;top:-128px}footer .push{margin-left:0}
+.facts table{font-size:14px}.facts th,.facts td{padding:7px 4px}
+.even{grid-template-columns:minmax(0,1fr)!important;gap:8px}.key{margin-left:9px}figcaption small{display:block;margin-left:0}.ticks{margin-left:46px}
+.pt{width:8px;height:8px;margin:0 0 -4px -4px}.long .pt{width:4px;height:4px;margin:0 0 -2px -2px}
+.boxes,.hist{margin-left:34px;margin-right:4px}.hist+.ticks,.names,.xname{margin-left:34px;margin-right:4px}.bin em{font-size:14px;letter-spacing:-.06em;padding:0}
+.stack+.facts th,.stack+.facts td{white-space:normal}
+.dayrow{grid-template-columns:minmax(0,1fr);gap:4px}.stack .hb b{width:66px}
+.piles{margin-left:40px;margin-right:4px}.piles+.names{margin-left:40px}.pile span{font-size:14px;letter-spacing:-.04em}.four{grid-template-columns:38px 1fr 1fr;gap:6px}
+}
+</style>
+<main><header><b>DATA LAB</b><small>03 · 데이터 분석 방법과 시각화</small><a class="btn push" id="home" href="../index.html">목록</a><button id="fs">확대</button></header>
+<nav id="tabs" aria-label="학습 주제"></nav>
+<div class="row"><span class="tag" id="step"></span><button class="push" id="reset">초기화</button><button id="reveal"></button></div>
+<h1 id="q"></h1>
+<section id="work"></section>
+<div class="hint" id="answer" aria-live="polite"></div>
+<details id="py"><summary>Python 코드 보기</summary><pre id="code"></pre><div class="row"><button id="copy">전체 코드 복사</button><small>Colab에서는 한글 글꼴 설정 셀을 먼저 실행하세요.</small></div></details>
+<footer>DATA DETECTIVE · LAB-03-06 <span class="push" id="source"></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const weather=['맑음','흐림','비']
+// [월, 일, 날씨 번호, 최고기온, 강수량(null은 미확인), 요일, 우산, 부채]
+const all=[[6,1,0,26,0,"토",0,0],[6,2,1,26,0,"일",6,26],[6,3,1,24,0,"월",5,16],[6,4,2,28,15,"화",69,12],[6,5,2,16,2,"수",23,0],[6,6,1,27,0,"목",1,17],[6,7,0,29,0,"금",0,24],[6,8,1,25,0,"토",7,16],[6,9,2,23,1,"일",19,4],[6,10,2,24,10,"월",51,1],[6,11,0,26,0,"화",6,11],[6,12,0,25,0,"수",0,14],[6,13,2,22,13,"목",58,0],[6,14,0,28,0,"금",0,21],[6,15,1,26,0,"토",13,31],[6,16,2,25,16,"일",82,17],[6,17,2,25,5,"월",25,4],[6,18,0,26,0,"화",12,15],[6,19,0,28,0,"수",7,17],[6,20,0,22,0,"목",7,9],[6,21,0,25,0,"금",9,13],[6,22,0,33,0,"토",9,42],[6,23,2,27,6,"일",40,12],[6,24,0,30,0,"월",8,21],[6,25,2,31,9,"화",43,24],[6,26,0,32,0,"수",6,41],[6,27,2,24,11,"목",52,0],[6,28,1,34,0,"금",3,37],[6,29,2,25,6,"토",25,15],[6,30,0,28,0,"일",9,36],[7,1,0,25,0,"월",3,18],[7,2,2,24,5,"화",31,7],[7,3,0,34,0,"수",10,48],[7,4,0,28,0,"목",1,23],[7,5,2,26,14,"금",63,8],[7,6,0,32,0,"토",5,46],[7,7,2,30,7,"일",38,25],[7,8,2,27,4,"월",25,13],[7,9,0,34,0,"화",0,42],[7,10,1,29,null,"수",7,27],[7,11,2,35,16,"목",63,36],[7,12,0,26,0,"금",12,9],[7,13,2,28,10,"토",54,22],[7,14,0,30,0,"일",4,39],[7,15,0,27,0,"월",3,18],[7,16,0,33,0,"화",7,44],[7,17,2,30,10,"수",47,26],[7,18,2,22,15,"목",63,3],[7,19,2,26,6,"금",34,5],[7,20,0,25,0,"토",6,21],[7,21,0,32,0,"일",3,43],[7,22,2,29,16,"월",53,10],[7,23,0,33,0,"화",4,42],[7,24,0,32,0,"수",4,39],[7,25,2,28,14,"목",57,14],[7,26,0,32,0,"금",4,38],[7,27,2,29,14,"토",59,23],[7,28,2,29,5,"일",38,21],[7,29,0,28,0,"월",3,19],[7,30,0,27,0,"화",6,32],[7,31,0,37,0,"수",1,44],[8,1,0,36,0,"목",6,46],[8,2,0,31,0,"금",0,33],[8,3,1,32,0,"토",12,44],[8,4,2,26,10,"일",46,14],[8,5,2,36,9,"월",42,32],[8,6,0,30,0,"화",4,34],[8,7,0,28,0,"수",1,32],[8,8,2,29,7,"목",41,13],[8,9,2,28,7,"금",40,14],[8,10,1,31,0,"토",7,34],[8,11,1,32,0,"일",4,46],[8,12,0,27,0,"월",7,22],[8,13,0,26,0,"화",0,26],[8,14,1,32,0,"수",7,33],[8,15,2,28,15,"목",64,6],[8,16,1,30,0,"금",5,35],[8,17,2,29,3,"토",33,30],[8,18,0,29,0,"일",13,34],[8,19,2,31,3,"월",29,27],[8,20,2,27,5,"화",34,9],[8,21,2,30,6,"수",39,23],[8,22,1,33,0,"목",0,38],[8,23,0,28,0,"금",0,23],[8,24,2,23,17,"토",73,14],[8,25,0,29,0,"일",3,28],[8,26,1,31,0,"월",3,42],[8,27,2,27,17,"화",71,10],[8,28,0,29,0,"수",4,27],[8,29,2,27,16,"목",66,6],[8,30,0,35,0,"금",0,41],[8,31,2,29,13,"토",60,29],[9,1,0,30,0,"일",7,33],[9,2,0,29,0,"월",2,23],[9,3,0,31,0,"화",2,33],[9,4,0,30,0,"수",5,32],[9,5,2,22,12,"목",52,0],[9,6,2,28,2,"금",32,9],[9,7,0,28,0,"토",7,30],[9,8,0,27,0,"일",13,32],[9,9,0,27,0,"월",6,20],[9,10,0,28,0,"화",2,22],[9,11,1,29,0,"수",11,32],[9,12,0,29,0,"목",6,31],[9,13,2,27,7,"금",37,10],[9,14,2,26,8,"토",43,18],[9,15,2,27,17,"일",71,15],[9,16,1,22,0,"월",7,11],[9,17,0,29,0,"화",1,22],[9,18,0,25,0,"수",4,17],[9,19,0,20,0,"목",4,0],[9,20,1,27,0,"금",7,17],[9,21,0,26,0,"토",8,34],[9,22,2,25,9,"일",49,7],[9,23,0,28,0,"월",5,21],[9,24,2,23,8,"화",42,7],[9,25,0,21,0,"수",8,0],[9,26,0,25,0,"목",6,19],[9,27,2,18,6,"금",35,0],[9,28,0,29,0,"토",9,30]].map(([m,d,w,t,r,y,u,f])=>({m,d,w:weather[w],t,r,y,u,f,k:'토일'.includes(y)?'주말':'평일'}))
+const week=[1,2,6,7,10,13,14,18].map(d=>all.find(x=>x.m===7&&x.d===d))
+const day=x=>x.m+'/'+x.d
+const round=x=>Number(x.toFixed(1)).toLocaleString('ko-KR')
+const add=a=>a.reduce((p,q)=>p+q,0)
+
+const spans=[['7월 8일분',week],['6~9월 120일분',all]],skies=['맑음','흐림','비'],limits=[26,28,30]
+const lost=['우산과 부채 중 어느 쪽이 많은지','날씨마다 몇 개 팔렸는지'],both=['우산','부채']
+const days3=['둘 다 주말','둘 다 평일','하루는 평일, 하루는 주말'],reasons=['기온이 높아서','주말이라서','이 4일만으로는 알 수 없다'],fair=['평일끼리 놓고 기온이 다른 날을 비교한다','더운 주말과 덜 더운 평일을 비교한다'],yn=['네','아니요']
+const wet=x=>x.w==='비',off=x=>'토일'.includes(x.y),avg=(a,f)=>add(a.map(f))/a.length
+const wet4=week.filter(wet),wetAll=all.filter(wet)
+const cell=(o,hot)=>wetAll.filter(x=>off(x)===!!o&&(x.t>=28)===!!hot)
+
+const ids=['ratio','temp','why'],names=['날씨별 비율','기온별로 비교하기','기온일까 주말일까'],steps=['03 · 9-1 ~ 9-3','03 · 9-4','03 · 9-5']
+let k=0,s
+const fresh=()=>({big:0,pct:false,a:0,abad:-1, wide:0,cut:28,split:false,day:-1,b:0,bbad:-1, c:0,cbad:-1,box:-1})
+const btn=(act,html,on)=>'<button data-act="'+act+'" aria-pressed="'+!!on+'">'+html+'</button>'
+const line=(name,html)=>'<div class="picks"><b>'+name+'</b>'+html+'</div>'
+const picks=(kind,list,bad)=>line('고르기',list.map((t,i)=>btn(kind+i,t,bad===i)).join(''))
+const todo=(a,b)=>'<div class="todo"><b>'+a+'</b>'+b+'</div>'
+const nice=m=>{for(let p=1;;p*=10)for(const q of [1,2,5])if(m/(p*q)<=5)return p*q}
+const grid=(top,gap,u='')=>Array.from({length:Math.round(top/gap)+1},(_,i)=>'<i style="bottom:'+i*gap/top*100+'%"><span>'+(i*gap).toLocaleString('ko-KR')+u+'</span></i>').join('')
+const one=v=>v.toFixed(1)
+const num=v=>v.toLocaleString('ko-KR')
+const rain=x=>x.r===null?'강수량 미확인':'강수량 '+x.r+'mm'
+const legend='<span class="key c-u">우산</span><span class="key c-f">부채</span>'
+const facts=(head,rows)=>'<div class="facts"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const pick8='days = ['+week.map(d=>'"7월 '+d.d+'일"').join(', ')+']\ndf = df[df["날짜"].isin(days)]\n'
+
+const views=[
+()=>{
+ const g=skies.map(n=>{const d=spans[s.big][1].filter(x=>x.w===n),u=add(d.map(x=>x.u)),f=add(d.map(x=>x.f));return {n,days:d.length,u,f,t:u+f}}),free=s.a===5
+ const most=Math.max(...g.map(x=>x.t)),gap=s.pct?20:nice(most),top=s.pct?100:gap*Math.ceil(most*1.05/gap)
+ const guide=[
+  ['1단계','날씨마다 팔린 개수가 달라 우산과 부채의 비율을 비교하기 어렵습니다. ‘비율로 보기’를 누르세요.'],
+  ['2단계','팔린 상품 중 부채가 차지하는 비율이 가장 큰 날씨를 누르세요.'],
+  ['3단계','비율로 보면 막대 높이가 모두 100%로 같습니다. 이 그래프만 보고는 알 수 없는 것은 무엇일까요?'],
+  ['4단계','기록을 늘려도 결과가 비슷한지 봅시다. ‘6~9월 120일분’을 누르세요.'],
+  ['5단계','120일 기록에서도 비 온 날에 더 큰 비율을 차지하는 상품은 무엇인가요?'],
+  ['완료','전체를 한꺼번에 볼 때는 보이지 않던 차이가 날씨별로 따로 보자 나타났습니다. 이제 버튼을 자유롭게 눌러 비교해 보세요.']][s.a].slice()
+ if(s.abad>=0)guide[0]='다시 고르기'
+ $('q').textContent='날씨가 달라지면 우산과 부채의 비율도 달라질까?'
+ $('work').innerHTML=todo(...guide)+(s.a===0||free?line('보는 방법',btn('v0','팔린 개수로 보기',!s.pct)+btn('v1','비율로 보기',s.pct)):'')+(s.a===3||free?line('기록 범위',spans.map((t,i)=>btn('r'+i,t[0],s.big===i)).join('')):'')+(s.a===1?picks('w',skies,s.abad):s.a===2?picks('l',lost,s.abad):s.a===4?picks('i',both,s.abad):'')+'<figure class="chart"><figcaption>날씨별 '+(s.pct?'판매 비율':'팔린 개수')+legend+'<small>세로축: '+(s.pct?'비율(%)':'팔린 개수(개)')+'</small></figcaption><div class="plot piles">'+grid(top,gap)+g.map((x,i)=>{const h=v=>(s.pct?v/x.t*100:v/top*100),lab=v=>h(v)<9?'':s.pct?one(v/x.t*100)+'%':num(v)+'개';return '<div class="pile" style="left:'+(i+.5)/3*100+'%"><span class="c-u" style="height:'+h(x.u)+'%">'+lab(x.u)+'</span><span class="c-f" style="height:'+h(x.f)+'%;bottom:'+h(x.u)+'%">'+lab(x.f)+'</span></div>'}).join('')+'</div><div class="names">'+g.map(x=>'<span><b>'+x.n+'</b>'+x.days+'일</span>').join('')+'</div></figure>'+facts(['',...skies],[['우산',...g.map(x=>num(x.u)+'개')],['부채',...g.map(x=>num(x.f)+'개')],['합계',...g.map(x=>num(x.t)+'개')]])
+ $('code').textContent='import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\n'+(s.big?'':'\n# 노션에서 사용한 7월의 8일만 선택\n'+pick8)+'\n# 날씨별로 팔린 개수 더하기\nsales = df.groupby("날씨")[["우산판매량", "부채판매량"]].sum()\nprint(sales)\n'+(s.pct?'\n# 날씨별 합계로 나누어 비율 구하기\nratio = sales.div(sales.sum(axis=1), axis=0) * 100\nprint(ratio.round(1))\n':'')+'\nax = '+(s.pct?'ratio':'sales')+'.plot(kind="bar", stacked=True, figsize=(8, 5))\nax.set_title("날씨별 '+(s.pct?'판매 비율':'팔린 개수')+'")\nax.set_xlabel("날씨")\nax.set_ylabel("'+(s.pct?'비율(%)':'팔린 개수(개)')+'")\nplt.xticks(rotation=0)\nplt.legend(["우산", "부채"])\nplt.show()'
+ if(s.abad>=0)return ['다시 생각해 보기',...(s.a===1?[(s.abad===1?'흐린':'비 온')+' 날 부채의 비율은 '+one(g[s.abad].f/g[s.abad].t*100)+'%입니다.','주황색 부분이 가장 긴 막대를 찾아보세요.']:s.a===2?['초록색과 주황색 부분의 길이를 비교하면 어느 쪽이 많은지는 알 수 있습니다.','맑은 날과 흐린 날의 막대 높이가 같아졌습니다. 표의 합계도 같은가요?']:['비 온 날 부채의 비율은 '+one(g[2].f/g[2].t*100)+'%입니다.','비 온 날 막대에서 더 긴 부분의 색을 보세요.'])]
+ if(free&&!(s.big&&s.pct))return ['비교해 보기',s.pct?'날씨마다 합계를 100%로 맞춰 비율을 비교하고 있습니다.':'막대가 높을수록 그 날씨에 팔린 상품이 많습니다.',s.pct?'몇 개 팔렸는지는 아래 표에서 함께 확인하세요.':'날씨마다 날수가 달라서 높이만으로 어느 날씨에 더 잘 팔리는지 판단할 수는 없습니다.']
+ return [
+  ['살펴보기','8일 동안 팔린 개수를 날씨별로 모아 쌓은 그래프입니다.','비 온 날의 막대가 가장 높습니다. 비율도 한눈에 비교할 수 있나요?'],
+  ['살펴보기','날씨마다 합계를 100%로 맞췄습니다. 이런 그래프를 100% 누적 막대그래프라고 합니다.','이제 색깔별 길이만 비교하면 됩니다.'],
+  ['맞아요','맑은 날에는 팔린 상품의 89.6%가 부채였습니다. 비 온 날에는 23.5%뿐입니다.','아래 표의 합계와 막대 높이를 비교해 보세요.'],
+  ['맞아요','흐린 날은 34개, 비 온 날은 243개 팔렸지만 막대 높이는 같습니다. 그래서 개수도 함께 봐야 합니다.','흐린 날은 8일 중 하루뿐입니다. 기록을 늘려도 비슷할까요?'],
+  ['살펴보기','120일로 늘려도 날씨별 모습은 8일과 비슷합니다.','비 온 날은 4일에서 45일로 늘었습니다.'],
+  ['맞아요','비 온 날 우산의 비율은 8일 기록에서 76.5%, 120일 기록에서 78.0%로 비슷합니다.','그렇다면 비 오는 날에는 언제나 부채를 조금만 준비하면 될까요? 다음 탭에서 기온까지 살펴봅시다.']][s.a]
+},
+()=>{
+ const data=s.wide?wetAll:wet4,free=s.b===5,f=x=>x.f,x=all[s.day],top=40
+ const g=s.split?[[s.cut+'℃ 미만',data.filter(d=>d.t<s.cut)],[s.cut+'℃ 이상',data.filter(d=>d.t>=s.cut)]]:[['비 온 날 전체',data]],w=100/g.length
+ const guide=[
+  ['1단계','7월 8일분에서 비 온 날은 4일입니다. 덜 더운 날과 더운 날을 따로 보려고 합니다. ‘28℃ 미만인 날과 28℃ 이상인 날로 구분하기’를 누르세요.'],
+  ['2단계','부채가 하루 평균 더 많이 팔린 쪽을 누르세요.'],
+  ['3단계','내일은 비가 오고 최고기온은 29℃입니다. 내일 팔릴 부채를 예상할 때 어떤 값을 보는 것이 알맞을까요?'],
+  ['4단계','23.5개는 며칠의 기록으로 계산한 평균일까요?'],
+  ['5단계','이틀은 너무 적습니다. ‘6~9월 120일분’을 눌러 기록을 늘려 보세요.'],
+  ['완료','비가 와도 더운 날에는 부채가 더 많이 팔렸습니다. 이제 기준 기온을 바꿔도 비슷한지 자유롭게 확인해 보세요.']][s.b].slice()
+ if(s.bbad>=0)guide[0]='다시 고르기'
+ const use=['비 온 날 4일 평균 14.3개','28℃ 미만인 날 평균 5개','28℃ 이상인 날 평균 23.5개']
+ $('q').textContent='비가 와도 더운 날에는 부채가 더 많이 팔릴까?'
+ $('work').innerHTML=todo(...guide)+(s.b===0?line('날 구분하기',btn('o0','28℃ 미만인 날과 28℃ 이상인 날로 구분하기')):s.b===1?picks('g',['28℃ 미만','28℃ 이상'],s.bbad):s.b===2?picks('u',use,s.bbad):s.b===3?picks('n',['2일','4일','8일'],s.bbad):'')+(s.b===4||free?line('기록 범위',spans.map((t,i)=>btn('p'+i,t[0],s.wide===i)).join('')):'')+(free?line('기준 기온',limits.map(t=>btn('t'+t,t+'℃',s.cut===t)).join('')):'')+'<figure class="chart"><figcaption>비 온 날의 부채 판매량<small>세로축: 판매량(개) · 점 하나가 하루, 막대는 하루 평균</small></figcaption><div class="plot boxes c-f">'+grid(top,10)+g.map(([n,d],j)=>'<div class="grp" style="left:'+j*w+'%;width:'+w+'%">'+d.map((v,i)=>'<button class="pt dot" data-act="d'+all.indexOf(v)+'" aria-label="'+v.m+'월 '+v.d+'일 부채 '+v.f+'개" aria-pressed="'+(x===v)+'" style="left:calc(50% + '+(i*17%41-46)+'px);bottom:'+v.f/top*100+'%"></button>').join('')+'<div class="bx"><b class="avg" style="height:'+avg(d,f)/top*100+'%"><em>'+one(avg(d,f))+'개</em></b></div></div>').join('')+'</div><div class="names">'+g.map(([n,d])=>'<span><b>'+n+'</b>'+d.length+'일</span>').join('')+'</div></figure>'+(s.wide?'':facts(['비 온 날','최고기온','요일','부채'],wet4.map(d=>[d.m+'월 '+d.d+'일',d.t+'℃',d.y+'요일',d.f+'개'])))+'<div class="dayinfo" aria-live="polite">'+(x?'<b>'+x.m+'월 '+x.d+'일</b><span>'+x.w+'</span><span>'+rain(x)+'</span><span>최고 '+x.t+'℃</span><span>'+x.y+'요일</span><span><b>부채 '+x.f+'개</b></span>':'점을 누르면 그날의 기록이 여기에 나옵니다.')+'</div>'
+ $('code').textContent='import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\n'+(s.wide?'':pick8)+'\n# 비 온 날만 선택\nrain = df[df["날씨"] == "비"].copy()\n'+(s.split?'\n# 최고기온 '+s.cut+'℃를 기준으로 두 그룹으로 구분하기\nrain["기온구간"] = (rain["최고기온"] >= '+s.cut+').map({True: "'+s.cut+'℃ 이상", False: "'+s.cut+'℃ 미만"})\nresult = rain.groupby("기온구간")["부채판매량"].agg(["count", "mean"])\nresult = result.loc[["'+s.cut+'℃ 미만", "'+s.cut+'℃ 이상"]]\nprint(result.round(1))\n\nplt.figure(figsize=(7, 5))\nbars = plt.bar(result.index, result["mean"])\nplt.bar_label(bars, fmt="%.1f")\nplt.title("비 온 날의 기온별 하루 평균 부채 판매량")\nplt.ylabel("하루 평균 판매량(개)")\nplt.show()':'print("날수:", len(rain))\nprint("하루 평균 부채:", rain["부채판매량"].mean())')
+ if(s.bbad>=0)return ['다시 생각해 보기',...(s.b===1?['28℃ 미만인 두 날은 부채가 7개와 3개 팔려 하루 평균 5개입니다.','막대 위 숫자를 비교해 보세요.']:s.b===2?s.bbad?['28℃ 미만인 날은 24℃와 22℃였습니다. 내일은 29℃입니다.','내일의 기온은 어느 쪽에 들어가나요?']:['비 온 날 4일에는 22℃와 24℃인 날도 들어 있습니다.','내일과 기온이 비슷한 날만 모은 값은 무엇인가요?']:[s.bbad===1?'4일은 비 온 날 모두를 센 것입니다.':'8일은 맑은 날과 흐린 날까지 모두 센 것입니다.','‘28℃ 이상’ 막대 옆에 있는 점의 개수를 세어 보세요.'])]
+ if(free&&!(s.wide&&s.cut===28))return ['비교해 보기',g.map(([n,d])=>n+' '+d.length+'일 평균 '+one(avg(d,f))+'개').join(', ')+'입니다.',s.wide?'기준 기온을 바꿔도 더 더운 쪽에서 부채가 많이 팔렸는지 확인해 보세요.':'한쪽의 날수가 아주 적으면 하루 기록에 평균이 크게 흔들립니다.']
+ return [
+  ['살펴보기','비 온 날의 부채는 하루 평균 14.3개입니다. 그런데 3개 팔린 날도, 25개 팔린 날도 있습니다.','표에서 많이 팔린 날과 적게 팔린 날의 기온을 비교해 보세요.'],
+  ['살펴보기','비 온 날 4일을 28℃ 미만인 날 2일과 28℃ 이상인 날 2일로 구분했습니다.','막대 위 숫자가 하루 평균입니다.'],
+  ['맞아요','28℃ 이상인 날은 하루 평균 23.5개로 28℃ 미만인 날보다 18.5개 많습니다.','비가 온다고 해서 부채가 늘 적게 팔리는 것은 아닙니다.'],
+  ['맞아요','내일은 29℃이므로 28℃ 이상인 날의 기록이 더 비슷합니다.','그런데 이 평균을 믿어도 될까요?'],
+  ['맞아요','비가 오면서 28℃ 이상인 날은 7월 7일과 7월 13일, 이틀뿐입니다.','조건을 좁히면 내일과 더 비슷해지지만 기록은 줄어듭니다.'],
+  ['맞아요','120일에서는 28℃ 미만 26일이 평균 7.7개, 28℃ 이상 19일이 평균 20.8개입니다. 기록이 늘어도 더운 쪽이 많이 팔렸습니다.','28℃는 비교하려고 정한 기준입니다. 26℃나 30℃로 바꿔도 비슷한지 눌러 보세요.']][s.b]
+},
+()=>{
+ const free=s.c===6,big=s.c>3,m=[0,1].map(o=>[0,1].map(h=>cell(o,h))),mark=(o,h)=>s.c===4&&!o||s.c===5&&!h||free&&o&&h
+ const guide=[
+  ['1단계','28℃ 이상이었던 두 날(주황색 줄)의 요일을 보세요. 어떤 날인가요?'],
+  ['2단계','28℃ 미만인 두 날은 모두 평일입니다. 그렇다면 더운 두 날에 부채가 더 팔린 까닭은 무엇일까요?'],
+  ['3단계','기온에 따른 차이만 알고 싶습니다. 어떤 날끼리 비교해야 할까요?'],
+  ['4단계','4일 중에는 그런 날이 없습니다. ‘120일분에서 찾기’를 누르세요.'],
+  ['5단계','평일 두 칸(주황색 테두리)만 비교하세요. 28℃ 이상인 날에 부채가 더 많이 팔렸나요?'],
+  ['6단계','이번에는 28℃ 미만 두 칸(주황색 테두리)만 비교하세요. 주말에 부채가 더 많이 팔렸나요?'],
+  ['완료','비 온 날의 부채 판매량은 기온과도, 주말과도 관련이 있었습니다. 칸을 누르면 어떤 날이 들어 있는지 볼 수 있습니다.']][s.c].slice()
+ if(s.cbad>=0)guide[0]='다시 고르기'
+ $('q').textContent='부채가 더 팔린 것은 기온 때문일까, 주말 때문일까?'
+ const list=s.box<0?null:cell(s.box>>1,s.box&1)
+ $('work').innerHTML=todo(...guide)+(s.c===0?picks('d',days3,s.cbad):s.c===1?picks('q',reasons,s.cbad):s.c===2?picks('f',fair,s.cbad):s.c===3?line('기록 늘리기',btn('o0','120일분에서 찾기')):free?'':picks('y',yn,s.cbad))+(big?'<figure class="chart"><figcaption>비 온 날 45일의 하루 평균 부채 판매량</figcaption><div class="four"><span></span><b>28℃ 미만</b><b>28℃ 이상</b>'+m.map((r,o)=>'<b>'+(o?'주말':'평일')+'</b>'+r.map((d,h)=>'<button data-act="b'+(o*2+h)+'" class="'+(mark(o,h)?'ring':'')+'" aria-pressed="'+(s.box===o*2+h)+'"><strong>'+one(avg(d,x=>x.f))+'개</strong><small>'+d.length+'일</small></button>').join('')).join('')+'</div></figure><div class="dayinfo" aria-live="polite">'+(list?'<b>'+(s.box>>1?'주말':'평일')+' · 28℃ '+(s.box&1?'이상':'미만')+'</b><span>'+list.map(d=>day(d)+'('+d.y+' '+d.t+'℃ '+d.f+'개)').join(', ')+'</span>':'칸을 누르면 어떤 날이 들어 있는지 여기에 나옵니다.')+'</div>':'<div class="hots">'+facts(['비 온 날','최고기온','요일','부채'],[...wet4].sort((a,b)=>b.t-a.t).map(d=>[d.m+'월 '+d.d+'일',d.t+'℃',d.y+'요일('+(off(d)?'주말':'평일')+')',d.f+'개']))+'</div>')
+ $('code').textContent='import pandas as pd\n\ndf = pd.read_csv("sales_clean.csv")\n'+(big?'':pick8)+'rain = df[df["날씨"] == "비"].copy()\n\nrain["기온구간"] = (rain["최고기온"] >= 28).map({True: "28℃ 이상", False: "28℃ 미만"})\nrain["평일·주말"] = rain["요일"].isin(["토", "일"]).map({True: "주말", False: "평일"})\n\n# 기온과 주말을 함께 구분해 날수와 평균 구하기\nresult = rain.groupby(["평일·주말", "기온구간"])["부채판매량"].agg(["count", "mean"])\nprint(result.round(1))'
+ if(s.cbad>=0)return ['다시 생각해 보기',...(s.c===0?['7월 7일은 일요일, 7월 13일은 토요일입니다.','토요일과 일요일은 평일일까요, 주말일까요?']:s.c===1?[s.cbad?'두 날은 주말이기도 했지만 기온도 28℃ 이상이었습니다.':'두 날은 덥기도 했지만 모두 주말이었습니다.','더운 평일이나 덜 더운 주말이 이 표에 있나요?']:s.c===2?['그렇게 비교하면 기온과 요일이 둘 다 달라서 무엇 때문인지 알 수 없습니다.','기온만 다르고 요일 종류는 같은 날을 찾아보세요.']:s.c===4?['평일 중 28℃ 미만은 4.9개, 28℃ 이상은 18.9개입니다.','두 숫자 중 어느 쪽이 큰가요?']:['28℃ 미만 중 평일은 4.9개, 주말은 12.9개입니다.','두 숫자 중 어느 쪽이 큰가요?'])]
+ return [
+  ['살펴보기','앞 탭에서 본 비 온 날 4일을 기온이 높은 순서로 놓았습니다.','기온 말고도 다른 점이 있는지 찾아보세요.'],
+  ['맞아요','더운 두 날은 모두 주말이었습니다.','기온과 요일이 함께 달라졌습니다.'],
+  ['맞아요','더운 날이 모두 주말이고 덜 더운 날이 모두 평일이라서 둘 중 무엇 때문인지 가릴 수 없습니다.','둘 다 관련이 있을 수도 있습니다.'],
+  ['맞아요','평일끼리 비교하면 요일 종류가 같으므로 기온에 따른 차이를 볼 수 있습니다.','4일 중 평일인 날은 모두 28℃ 미만이라 비교할 더운 평일이 없습니다.'],
+  ['살펴보기','비 온 날 45일을 기온과 요일에 따라 네 칸에 넣었습니다. 더운 평일도 13일 있습니다.','칸 안의 큰 숫자가 하루 평균, 작은 숫자가 날수입니다.'],
+  ['맞아요','평일끼리 비교해도 28℃ 이상인 날은 18.9개로 28℃ 미만인 날(4.9개)보다 많이 팔렸습니다. 주말이 아니어도 더우면 더 팔렸습니다.','그럼 주말은 상관없을까요?'],
+  ['맞아요','28℃ 미만끼리 비교해도 주말은 12.9개로 평일(4.9개)보다 많이 팔렸습니다.','내일은 비 오는 토요일이고 29℃입니다. 가장 비슷한 칸은 ‘주말 · 28℃ 이상’의 25.0개이지만 6일뿐인 기록이라 꼭 맞는다고 할 수는 없습니다. 손님 수나 할인처럼 기록하지 않은 까닭이 있을 수도 있습니다.']][s.c]
+}]
+
+function render(){
+ $('step').textContent=steps[k]
+ $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+ $('reveal').hidden=true
+ const [title,txt,note]=views[k]()
+ $('answer').innerHTML='<b>'+title+'</b>'+txt+'<span>'+note+'</span>'
+ $('source').textContent='2024년 6~9월 · 수업용 모의 데이터'
+ $('copy').textContent='전체 코드 복사'
+}
+// the point closest to the pointer, so small points are easy to hit
+function near(e,reach){
+ let best=reach,hit=null
+ $('work').querySelectorAll('.pt').forEach(p=>{const r=p.getBoundingClientRect(),z=Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY);if(z<best){best=z;hit=p}})
+ return hit
+}
+const step=(name,bad,ok,n)=>{if(ok){s[name]++;s[bad]=-1}else s[bad]=n}
+$('work').onclick=e=>{
+ let b=e.target.closest('button')
+ if(k===1&&e.target.closest('.plot')&&e.clientX)b=near(e,26)
+ if(!b)return
+ const act=b.dataset.act,kind=act[0],n=parseInt(act.slice(1))
+ if(k===0){
+  if(kind==='v'){s.pct=!!n;if(s.a===0&&n)s.a=1}
+  else if(kind==='r'){s.big=n;if(s.a===3&&n)s.a=4}
+  else step('a','abad',n===(kind==='l'?1:0),n)
+ }else if(k===1){
+  if(kind==='d')s.day=n
+  else if(kind==='o'){s.split=true;s.b=1}
+  else if(kind==='p'){s.wide=n;s.day=-1;if(s.b===4&&n)s.b=5}
+  else if(kind==='t')s.cut=n
+  else step('b','bbad',n===({g:1,u:2,n:0})[kind],n)
+ }else{
+  if(kind==='b')s.box=n
+  else if(kind==='o')s.c=4
+  else step('c','cbad',n===({d:0,q:2,f:0,y:0})[kind],n)
+ }
+ render()
+ $('work').querySelector('[data-act="'+act+'"]')?.focus({preventScroll:true})
+}
+$('reset').onclick=()=>{s=fresh();render()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='복사 완료'}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='선택 완료 · Ctrl/Cmd+C'}}
+$('tabs').innerHTML=names.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join('')
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=ids[+b.dataset.i]}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'축소':'확대'
+function route(){k=Math.max(0,ids.indexOf(location.hash.slice(1)));if(!s)s=fresh();$('py').open=false;render();window.scrollTo(0,0)}
+window.onhashchange=route;route()
+</script></html>
