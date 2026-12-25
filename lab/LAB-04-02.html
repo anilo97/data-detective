@@ -1,0 +1,445 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상관계수 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:12px 16px}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:8px}
+header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}
+header b{border-left:5px solid;padding-left:9px}
+.push{margin-left:auto}
+a{color:var(--t);text-decoration:none}
+button,a.btn{font:inherit;font-size:14px;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:600}
+button:hover,a.btn:hover{background:#e7f6f4}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.05em;line-height:1.4;margin:6px 0 10px}
+small,.note,footer{color:#526879;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin:12px 0}
+nav button{background:transparent;border:0;padding:7px 4px;white-space:nowrap}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#18344a;color:white}
+#reveal{background:var(--t);color:white;border-color:var(--t)}
+section{border:1px solid var(--b);background:white;padding:12px 15px;border-radius:14px;box-shadow:0 4px 18px #18344a06}
+.note{margin-top:8px}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin-top:9px;padding:10px 14px}
+.hint b{margin-right:10px}.hint span{display:block;font-size:14px;margin-top:3px}
+details{background:white;border-radius:9px;margin-top:8px;border:1px solid var(--b);padding:7px 12px}
+summary{font-weight:700;cursor:pointer;font-size:14px}
+pre{padding:12px 14px;margin:8px 0;overflow:auto;background:#132f42;color:white;border-radius:8px;font-size:14px;line-height:1.5}
+footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+[hidden]{display:none!important}
+.picks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.picks b{font-size:14px;color:#425c6d;min-width:62px}
+.picks button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:white}
+.todo{background:#fff1e6;border-radius:9px;padding:7px 13px;margin-bottom:8px;font-weight:650}.todo b{color:var(--o);margin-right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#e3f6f1;color:#00594f;border-radius:8px;padding:3px 10px;font-weight:700;text-align:center;line-height:1.3}
+.chips small{display:block;font-weight:500;color:#426b68}
+.dayinfo{display:flex;flex-wrap:wrap;gap:4px 14px;background:#f2f6f8;border-radius:9px;padding:7px 13px;margin:9px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:9px}
+th,td{padding:4px 3px;text-align:center;border-bottom:1px solid #e5eaed}
+th{background:#f2f6f8;font-size:14px;color:#526879}
+.choose td:nth-child(n+3){padding:3px}.choose button{width:100%;padding:3px 2px}
+.choose button[aria-pressed=true]{background:#18344a;color:white}
+.best{color:var(--t)!important;font-weight:800}
+.blank{border:1px dashed #b9cbd3;border-radius:11px;padding:60px 14px;text-align:center;color:#526879;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:4px}
+.chart{margin:0;min-width:0}
+figcaption{font-weight:700}figcaption small{font-weight:500;margin-left:9px}
+.plot{position:relative;height:230px;margin:34px 0 0 46px;border-bottom:1px solid #8fa3af}
+.plot>i,.plot>u{position:absolute;left:0;right:0;border-top:1px solid #e5eaed;font-style:normal;text-decoration:none}
+.plot>i:first-child{border-color:transparent}
+.plot>i span{position:absolute;right:100%;margin-right:7px;top:-11px;font-size:14px;color:#526879}
+.plot>i.off{border-color:transparent}
+.plot>u{border-top:2.5px dashed #18344a;pointer-events:none;z-index:2}
+.plot>u span{position:absolute;left:56%;bottom:1px;font-size:14px;font-weight:700;color:#18344a;background:#ffffffd9;padding:0 4px;border-radius:4px}
+.bars,.names{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.bars{position:absolute;inset:0}
+.bars>button{position:relative;height:100%;border:0;border-radius:6px 6px 0 0;background:transparent;padding:0}
+.bars>button:hover{background:#00776d12}
+.bar{position:absolute;bottom:0;left:50%;width:40px;margin-left:-20px;border-radius:4px 4px 0 0;background:var(--t)}
+.bars>button[aria-pressed=true]{background:#e3f6f1}
+.bars>button[aria-pressed=true] .bar{background:#18344a}
+.bar em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-weight:750;font-size:16px;white-space:nowrap;color:#18344a}
+.names{margin:6px 0 0 46px;text-align:center}.names small,.names strong{display:block;line-height:1.4}.names strong{font-size:15px;color:#425c6d}
+.swarm{position:relative;cursor:pointer}
+.dot{position:absolute;width:12px;height:12px;margin:0 0 -6px -6px;padding:0;border:1px solid white;border-radius:50%;background:var(--t)}
+.dot.hi{background:#d9682f}
+.dot:hover{background:#18344a}
+.dot[aria-pressed=true]{background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.rec{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}
+.rec.empty{display:grid;place-items:center;text-align:center;color:#526879;font-size:15px;min-height:96px}
+.rec h2{font-size:16px;margin:0}.rec h2 small{font-weight:500;margin-left:6px}
+.rec .sum{font-size:14px;color:#526879;margin:4px 0 8px}.rec .sum strong{display:block;font-size:22px;line-height:1.35;color:var(--t)}
+.rec .chips{max-height:150px;overflow:auto;padding:2px}
+.rec .chips span{min-width:44px;padding:2px 7px}
+.facts{overflow-x:auto;margin:10px 0 16px}.facts table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}.facts th,.facts td{position:static;background:none;color:#18344a;border:0;border-bottom:1px solid var(--b);padding:7px 8px;text-align:right;white-space:nowrap;font-weight:500}.facts thead th{color:#526879;font-weight:650}.facts th:first-child{text-align:left;font-weight:650}
+.sub{font-size:16px;margin:14px 0 0}.eg{margin:8px 0 0;padding:0;border:0;background:none;color:#18344a;font-size:15px;line-height:1.7}.eg summary{cursor:pointer;font-weight:700;padding:4px 0}
+.even{grid-template-columns:1fr 1fr}
+.c-u{--c:#00776d}.c-f{--c:#d9682f}
+.key{display:inline-flex;vertical-align:bottom;align-items:center;margin-left:14px;font-size:14px;font-weight:650}.key:before{content:"";width:18px;height:3px;border-radius:2px;background:var(--c);margin-right:6px}
+.trend{margin-right:14px}.months{margin:44px 34px 0 60px;height:220px}
+.trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trend polyline{fill:none;stroke:var(--c);stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.trend s{position:absolute;top:0;bottom:0;border-left:1px solid #8fa3af}
+.pt,.mk{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;padding:0;border:1px solid white;border-radius:50%;background:var(--c)}
+.long .pt{width:6px;height:6px;margin:0 0 -3px -3px;border:0}
+.pt:hover{background:var(--c)}
+.pt[aria-pressed=true]{width:14px;height:14px;margin:0 0 -7px -7px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.trend{cursor:pointer}.months{cursor:default}
+.tip{position:absolute;bottom:calc(100% + 4px);background:#18344a;color:white;border-radius:7px;padding:3px 9px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:4}
+.ticks{position:relative;height:26px;margin:5px 14px 0 46px}.ticks span{position:absolute;transform:translateX(-50%);font-size:14px;color:#526879;white-space:nowrap}
+.months+.ticks{margin:16px 34px 0 60px}.months+.ticks span{font-weight:700;color:#18344a}
+.mk em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:15px;font-weight:750;color:#18344a;white-space:nowrap}.mk .up{bottom:11px}.mk .down{top:9px}
+.grow{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}.grow h2{font-size:16px;margin:0 0 6px}
+.hb{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px}.track{display:flex;align-items:center;flex:1;min-width:0;padding-right:58px}
+.was,.plus{height:24px;flex:none}.was{background:var(--c);opacity:.38}.plus{background:var(--c);border-radius:0 4px 4px 0}
+.track em{font-style:normal;font-weight:750;font-size:16px;margin-left:7px;white-space:nowrap}
+.grow p{margin:6px 0 0;color:#526879;font-size:15px}.grow p strong{color:#18344a;font-size:18px;margin-left:3px}
+nav{grid-template-columns:1fr 1fr}
+.c-r{--c:#2f6fa8}.c-d{--c:#b87a12}
+.hist,.boxes{margin:34px 14px 0 46px;height:270px}.boxes{margin-top:14px;height:330px}
+.bin{position:absolute;top:0;bottom:0;margin:0;padding:0;border:0;background:none;border-radius:0;min-height:0}
+.bin:hover{background:#eaf1f3}.bin>span{position:absolute;left:1px;right:1px;bottom:0;background:var(--c)}
+.bin[aria-pressed=true]{background:#fdeadb;box-shadow:inset 0 0 0 2px #ef9a53}
+.bin em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:white;border-radius:4px;padding:0 3px;line-height:1.25;z-index:3;font-style:normal;font-size:14px;font-weight:700;color:#18344a;margin-bottom:2px}
+.hist>u{position:absolute;top:-8px;bottom:0;left:0;right:auto;width:0;border:0;border-left:2px dashed #b74618;text-decoration:none;pointer-events:none;z-index:2}
+.plot.hist>u span{position:absolute;left:0;right:auto;top:-24px;bottom:auto;transform:none;white-space:nowrap;font-size:14px;font-weight:700;color:#8f3410;background:none;padding:0}
+.xname{text-align:center;color:#526879;font-size:14px;margin:0 0 4px 46px}
+.grp{position:absolute;top:0;bottom:0}
+.dot{width:7px;height:7px;margin-bottom:-3px;border:0;background:#9fb0bb}.dot:hover{background:#526879}
+.dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.bx{position:absolute;top:0;bottom:0;left:calc(50% + 8px);width:34%;max-width:90px}
+.bx b{position:absolute;display:block;left:0;right:0;padding:0;margin:0}
+.bx .wh{left:50%;right:auto;width:0;border-left:2px solid #526879}.bx .cap{left:28%;right:28%;height:2px;margin-bottom:-1px;background:#526879}
+.bx .body{background:color-mix(in srgb,var(--c) 28%,white);border:2px solid var(--c);border-radius:3px}
+.bx .med{height:4px;margin-bottom:-2px;background:#18344a}
+.out{left:50%;width:12px;height:12px;margin:0 0 -6px -6px;background:#d9682f;border:1px solid white}.boxes.c-f .out{background:#18344a}
+.col{position:absolute;inset:0;margin:0;padding:0;border:0;background:none;border-radius:8px;z-index:4;min-height:0}.col:hover{background:#00776d14}.col[aria-pressed=true]{background:none;box-shadow:inset 0 0 0 2px #ef9a53}
+.names{display:flex;margin:7px 14px 0 46px}.names span{flex:1;text-align:center;color:#526879;font-size:14px}.names b{color:#18344a;margin-right:5px;font-size:15px}
+.dayinfo .eg{flex-basis:100%;margin-top:2px}
+nav{grid-template-columns:repeat(3,1fr)}
+.pie{display:flex;justify-content:center;padding:6px 0}.pie svg{width:min(270px,80vw);display:block}
+.pie path{fill:var(--c);stroke:white;stroke-width:2}.pie .tap{cursor:pointer}.pie .tap:hover{filter:brightness(1.12)}
+.pie text{fill:white;font-size:15px;font-weight:750;text-anchor:middle;pointer-events:none}.pie .thin text{font-size:12px}
+.stack{display:grid;gap:10px;margin-top:10px}.stack .hb b{width:76px;flex:none}.stack .track{padding-right:88px}.stack .plus{border-radius:0 4px 4px 0;min-width:2px}
+.facts mark{background:#fdeadb;color:#8f3410;padding:1px 4px;border-radius:4px}
+.hot{border:2px solid #ef9a53;background:#fffaf5}
+.dayrow{display:grid;grid-template-columns:62px minmax(0,1fr) 150px;gap:10px;align-items:center;margin:12px 0;font-size:15px}.dayrow>span{color:#526879}
+.full{display:flex;height:34px;gap:2px}.full i{background:var(--c);border-radius:3px}
+.unit{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}.unit i{aspect-ratio:1;background:var(--c);border-radius:2px}
+.piles{height:270px;margin:14px 14px 0 52px}.piles+.names{margin-left:52px}
+.pile{position:absolute;top:0;bottom:0;width:min(120px,26%);transform:translateX(-50%)}
+.pile span{position:absolute;left:0;right:0;bottom:0;background:var(--c);color:white;font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;border-top:2px solid white;white-space:nowrap}
+.boxes .bx .avg{bottom:0;background:color-mix(in srgb,var(--c) 45%,white);border-radius:4px 4px 0 0}
+.avg em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:16px;font-weight:750;color:#18344a;white-space:nowrap;margin-bottom:3px}
+.boxes.c-f .dot{background:#8b9da9;width:9px;height:9px;margin-bottom:-4px}.boxes.c-f .dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;background:#18344a}
+.four{display:grid;grid-template-columns:54px 1fr 1fr;gap:9px;align-items:center;margin:12px 0}.four>b{text-align:center;font-size:15px}
+.four button{padding:13px 6px;display:grid;gap:2px;justify-items:center;border-radius:10px;border-width:2px}.four button:hover{background:#f2f6f8}.four button[aria-pressed=true]{background:#eaf1f3;color:#18344a;border-color:#18344a}
+.four .ring,.four .ring[aria-pressed=true]{border-color:#ef9a53;background:#fffaf5}.four button:disabled{opacity:.35;cursor:default}.four strong{font-size:22px}.four small{font-size:14px;color:#526879;font-weight:600}
+.hots tbody tr:nth-child(-n+2)>*{background:#fdeadb}
+.sc{height:310px;margin:4px 14px 0 46px;border-left:1px solid #8fa3af}
+.sc>s{position:absolute;top:0;bottom:0;border-left:1px solid #edf1f3}
+.sc .pt{width:11px;height:11px;margin:0 0 -5.5px -5.5px;opacity:.8}.sc .pt.big{width:15px;height:15px;margin:0 0 -7.5px -7.5px;opacity:1}
+.sc .pt[aria-pressed=true]{width:15px;height:15px;margin:0 0 -7.5px -7.5px;opacity:1}
+.sc .pt.off{background:#c6d0d6;opacity:.45;cursor:default}
+.spot{position:absolute;width:30px;height:30px;margin:0 0 -15px -15px;padding:0;border:2px dashed #b74618;border-radius:50%;background:#fff;color:#8f3410;font-size:15px;font-weight:800;z-index:2}.spot:hover{background:#fdeadb}.spot[aria-pressed=true]{background:#e5eaed;border-color:#8fa3af;color:#526879}
+.gx,.gy{position:absolute;left:0;bottom:0;pointer-events:none}.gx{border-left:2px dashed #ef9a53;margin-left:-1px}.gy{border-top:2px dashed #ef9a53;margin-bottom:-1px}
+.ylab,.xlab{font-size:14px;color:#425c6d;font-weight:650}.ylab{margin:6px 0 10px}.xlab{text-align:center;margin-left:46px}
+.xt{position:relative;height:23px;margin:4px 14px 0 46px;font-size:14px;color:#526879}.xt span{position:absolute;transform:translateX(-50%)}
+.dayinfo hr{flex-basis:100%;border:0;border-top:1px solid #dbe4e8;margin:2px 0}.days{margin-top:4px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mini{display:grid;gap:3px;padding:9px 9px 10px;text-align:center;border-radius:12px;border:2px solid #cbd9df;background:#fff;font-weight:600}
+.mini b{font-size:15px}.mini svg{width:100%;height:auto;display:block}.mini path{fill:none;stroke:#8fa3af}.mini circle{fill:var(--c);opacity:.6}.mini text{font-size:12px;fill:#526879}.mini strong{font-size:17px}
+.ruler{margin:12px 8px 4px}.rl{position:relative;height:44px;border-bottom:3px solid #18344a;margin:0 14px}.rl:before,.rl:after{content:"";position:absolute;bottom:-9px;height:15px;border-left:3px solid #18344a}.rl:before{left:0}.rl:after{right:0}
+.rl b{position:absolute;bottom:14px;transform:translateX(-50%);font-size:15px;color:#8f3410;white-space:nowrap}.rl b:after{content:"";position:absolute;left:50%;bottom:-20px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#d9682f}
+.rn{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:9px;font-weight:700;font-size:15px}.rn span:nth-child(2){text-align:center}.rn span:nth-child(3){text-align:right}.rn:not(.say) span:first-child{padding-left:6px}.rn:not(.say) span:last-child{padding-right:10px}.rn.say{margin-top:0;font-weight:500;font-size:14px;color:#526879}
+.sc .pt.star{background:#d9682f;width:17px;height:17px;margin:0 0 -8.5px -8.5px;opacity:1;z-index:2}.sc .pt.ghost{background:none;border:2px dashed #d9682f;width:17px;height:17px;margin:0 0 -8.5px -8.5px;opacity:1}
+.minis.duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin-left:auto;margin-right:auto}
+.lab{position:absolute;transform:translateY(50%);margin-left:14px;font-size:14px;font-weight:700;color:#8f3410;background:#ffffffe6;padding:0 5px;border-radius:4px;white-space:nowrap;z-index:2}
+.hill{position:absolute;inset:0;width:100%;height:100%}.hill polyline{fill:none;stroke:#ef9a53;stroke-width:2.5px;vector-effect:non-scaling-stroke}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.score div{border:1px solid #dbe4e8;border-radius:10px;padding:8px;text-align:center}.score .hot{border:2px solid #ef9a53;background:#fffaf5}.score small{display:block}.score strong{font-size:25px}
+@media(max-width:650px){
+main{padding:8px}section{padding:8px 6px}nav button{letter-spacing:-.06em}
+header{flex-wrap:nowrap}header b,header .btn,header button{white-space:nowrap;flex:none}header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.picks button{padding:5px 8px}.picks b{min-width:50px}
+.two{grid-template-columns:minmax(0,1fr)}.plot>u span{left:auto;right:0;bottom:auto;top:-128px}footer .push{margin-left:0}
+.facts table{font-size:14px}.facts th,.facts td{padding:7px 4px}
+.even{grid-template-columns:minmax(0,1fr)!important;gap:8px}.key{margin-left:9px}figcaption small{display:block;margin-left:0}.ticks{margin-left:46px}
+.pt{width:8px;height:8px;margin:0 0 -4px -4px}.long .pt{width:4px;height:4px;margin:0 0 -2px -2px}
+.boxes,.hist{margin-left:34px;margin-right:4px}.hist+.ticks,.names,.xname{margin-left:34px;margin-right:4px}.bin em{font-size:14px;letter-spacing:-.06em;padding:0}
+.stack+.facts th,.stack+.facts td{white-space:normal}
+.dayrow{grid-template-columns:minmax(0,1fr);gap:4px}.stack .hb b{width:66px}
+.piles{margin-left:40px;margin-right:4px}.piles+.names{margin-left:40px}.pile span{font-size:14px;letter-spacing:-.04em}.four{grid-template-columns:38px 1fr 1fr;gap:6px}
+.sc{height:270px}.sc,.xt{margin-left:30px;margin-right:8px}.sc .pt{width:9px;height:9px;margin:0 0 -4.5px -4.5px}
+.minis,.minis.duo{grid-template-columns:minmax(0,1fr)}.mini svg{max-width:290px;margin:auto}
+}
+</style>
+<main><header><b>DATA LAB</b><small>04 · 데이터의 관계와 의미 발견</small><a class="btn push" id="home" href="../index.html">목록</a><button id="fs">확대</button></header>
+<nav id="tabs" aria-label="학습 주제"></nav>
+<div class="row"><span class="tag" id="step"></span><button class="push" id="reset">초기화</button><button id="reveal"></button></div>
+<h1 id="q"></h1>
+<section id="work"></section>
+<div class="hint" id="answer" aria-live="polite"></div>
+<details id="py"><summary>Python 코드 보기</summary><pre id="code"></pre><div class="row"><button id="copy">전체 코드 복사</button><small>Colab에서는 한글 글꼴 설정 셀을 먼저 실행하세요.</small></div></details>
+<footer>DATA DETECTIVE · LAB-04-02 <span class="push" id="source"></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const weather=['맑음','흐림','비']
+// [월, 일, 날씨 번호, 최고기온, 강수량(null은 미확인), 요일, 우산, 부채]
+const all=[[6,1,0,26,0,"토",0,0],[6,2,1,26,0,"일",6,26],[6,3,1,24,0,"월",5,16],[6,4,2,28,15,"화",69,12],[6,5,2,16,2,"수",23,0],[6,6,1,27,0,"목",1,17],[6,7,0,29,0,"금",0,24],[6,8,1,25,0,"토",7,16],[6,9,2,23,1,"일",19,4],[6,10,2,24,10,"월",51,1],[6,11,0,26,0,"화",6,11],[6,12,0,25,0,"수",0,14],[6,13,2,22,13,"목",58,0],[6,14,0,28,0,"금",0,21],[6,15,1,26,0,"토",13,31],[6,16,2,25,16,"일",82,17],[6,17,2,25,5,"월",25,4],[6,18,0,26,0,"화",12,15],[6,19,0,28,0,"수",7,17],[6,20,0,22,0,"목",7,9],[6,21,0,25,0,"금",9,13],[6,22,0,33,0,"토",9,42],[6,23,2,27,6,"일",40,12],[6,24,0,30,0,"월",8,21],[6,25,2,31,9,"화",43,24],[6,26,0,32,0,"수",6,41],[6,27,2,24,11,"목",52,0],[6,28,1,34,0,"금",3,37],[6,29,2,25,6,"토",25,15],[6,30,0,28,0,"일",9,36],[7,1,0,25,0,"월",3,18],[7,2,2,24,5,"화",31,7],[7,3,0,34,0,"수",10,48],[7,4,0,28,0,"목",1,23],[7,5,2,26,14,"금",63,8],[7,6,0,32,0,"토",5,46],[7,7,2,30,7,"일",38,25],[7,8,2,27,4,"월",25,13],[7,9,0,34,0,"화",0,42],[7,10,1,29,null,"수",7,27],[7,11,2,35,16,"목",63,36],[7,12,0,26,0,"금",12,9],[7,13,2,28,10,"토",54,22],[7,14,0,30,0,"일",4,39],[7,15,0,27,0,"월",3,18],[7,16,0,33,0,"화",7,44],[7,17,2,30,10,"수",47,26],[7,18,2,22,15,"목",63,3],[7,19,2,26,6,"금",34,5],[7,20,0,25,0,"토",6,21],[7,21,0,32,0,"일",3,43],[7,22,2,29,16,"월",53,10],[7,23,0,33,0,"화",4,42],[7,24,0,32,0,"수",4,39],[7,25,2,28,14,"목",57,14],[7,26,0,32,0,"금",4,38],[7,27,2,29,14,"토",59,23],[7,28,2,29,5,"일",38,21],[7,29,0,28,0,"월",3,19],[7,30,0,27,0,"화",6,32],[7,31,0,37,0,"수",1,44],[8,1,0,36,0,"목",6,46],[8,2,0,31,0,"금",0,33],[8,3,1,32,0,"토",12,44],[8,4,2,26,10,"일",46,14],[8,5,2,36,9,"월",42,32],[8,6,0,30,0,"화",4,34],[8,7,0,28,0,"수",1,32],[8,8,2,29,7,"목",41,13],[8,9,2,28,7,"금",40,14],[8,10,1,31,0,"토",7,34],[8,11,1,32,0,"일",4,46],[8,12,0,27,0,"월",7,22],[8,13,0,26,0,"화",0,26],[8,14,1,32,0,"수",7,33],[8,15,2,28,15,"목",64,6],[8,16,1,30,0,"금",5,35],[8,17,2,29,3,"토",33,30],[8,18,0,29,0,"일",13,34],[8,19,2,31,3,"월",29,27],[8,20,2,27,5,"화",34,9],[8,21,2,30,6,"수",39,23],[8,22,1,33,0,"목",0,38],[8,23,0,28,0,"금",0,23],[8,24,2,23,17,"토",73,14],[8,25,0,29,0,"일",3,28],[8,26,1,31,0,"월",3,42],[8,27,2,27,17,"화",71,10],[8,28,0,29,0,"수",4,27],[8,29,2,27,16,"목",66,6],[8,30,0,35,0,"금",0,41],[8,31,2,29,13,"토",60,29],[9,1,0,30,0,"일",7,33],[9,2,0,29,0,"월",2,23],[9,3,0,31,0,"화",2,33],[9,4,0,30,0,"수",5,32],[9,5,2,22,12,"목",52,0],[9,6,2,28,2,"금",32,9],[9,7,0,28,0,"토",7,30],[9,8,0,27,0,"일",13,32],[9,9,0,27,0,"월",6,20],[9,10,0,28,0,"화",2,22],[9,11,1,29,0,"수",11,32],[9,12,0,29,0,"목",6,31],[9,13,2,27,7,"금",37,10],[9,14,2,26,8,"토",43,18],[9,15,2,27,17,"일",71,15],[9,16,1,22,0,"월",7,11],[9,17,0,29,0,"화",1,22],[9,18,0,25,0,"수",4,17],[9,19,0,20,0,"목",4,0],[9,20,1,27,0,"금",7,17],[9,21,0,26,0,"토",8,34],[9,22,2,25,9,"일",49,7],[9,23,0,28,0,"월",5,21],[9,24,2,23,8,"화",42,7],[9,25,0,21,0,"수",8,0],[9,26,0,25,0,"목",6,19],[9,27,2,18,6,"금",35,0],[9,28,0,29,0,"토",9,30]].map(([m,d,w,t,r,y,u,f])=>({m,d,w:weather[w],t,r,y,u,f,k:'토일'.includes(y)?'주말':'평일'}))
+const week=[1,2,6,7,10,13,14,18].map(d=>all.find(x=>x.m===7&&x.d===d))
+const day=x=>x.m+'/'+x.d
+const round=x=>Number(x.toFixed(1)).toLocaleString('ko-KR')
+const add=a=>a.reduce((p,q)=>p+q,0)
+
+const spans=[['7월 8일분',week],['6~9월 120일분',all]]
+const pairs=[['기온과 부채','최고기온(℃)','부채(개)',x=>x.t,x=>x.f,14,38,50,'최고기온','부채판매량'],['강수량과 우산','강수량(mm)','우산(개)',x=>x.r,x=>x.u,0,18,90,'강수량','우산판매량'],['우산과 부채','우산(개)','부채(개)',x=>x.u,x=>x.f,0,90,50,'우산판매량','부채판매량']]
+const rs=['0.97','0.83','-0.47'],graphs=['그래프 A','그래프 B','그래프 C'],two=['그래프 가 (0.72)','그래프 나 (-0.89)']
+const made=[[[21,12],[21,11],[22,25],[22,8],[23,16],[23,11],[24,13],[24,7],[26,28],[27,24],[27,38],[27,11],[28,29],[28,21],[29,27],[29,24],[32,36],[34,32]],[[3,36],[4,30],[4,27],[6,32],[6,29],[12,25],[12,9],[12,14],[12,11],[13,15],[13,13],[13,9],[14,9],[15,15],[16,14],[16,11],[17,9],[17,8]]]
+const shown2=[['7월 8일분'],['6~9월 120일분'],['예시 그래프']]
+const room=[[10,20],[15,60],[20,100],[25,60],[30,20]],shapes=['올라갔다가 내려온다','계속 올라간다','계속 내려간다'],zeros=['0','0.9','-0.9'],rel=['짐작할 수 없다. 아무 관계도 없다','짐작할 수 있다. 20℃에 가까울수록 높다']
+const says=['기온이 높은 날일수록 부채가 더 많이 팔리는 경향이 뚜렷하다','기온이 1℃ 높으면 부채가 0.83개 더 팔린다','기온을 알면 부채 판매량을 83% 맞힐 수 있다']
+const fall8=['크게 떨어졌다','거의 그대로다'],fall120=['크게 떨어졌다','조금만 떨어졌다'],trust=['3일의 기록으로 얻은 0.98','1,000일의 기록으로 얻은 0.85'],puts=[0,10,20,30,46]
+const avg=a=>add(a)/a.length
+const corr=p=>{const a=avg(p.map(q=>q[0])),b=avg(p.map(q=>q[1])),z=f=>add(p.map(f));return z(q=>(q[0]-a)*(q[1]-b))/Math.sqrt(z(q=>(q[0]-a)**2)*z(q=>(q[1]-b)**2))}
+const duo=(data,p)=>data.map(x=>[p[3](x),p[4](x)]).filter(q=>q[0]!==null&&q[1]!==null)
+const r2=v=>{const t=v.toFixed(2);return t==='-0.00'?'0.00':t}
+const july6=all.find(x=>x.m===7&&x.d===6),moved=(data,v)=>data.map(x=>[x.t,x===july6?v:x.f])
+
+const ids=['sign','zero','move'],names=['방향과 세기','숫자만 믿으면','하루를 바꾸면'],steps=['04 · 3-2 ~ 3-4','04 · 3-5, 3-6','04 · 4-5, 4-6']
+let k=0,s
+const fresh=()=>({a:0,abad:-1,big:2, b:0,bbad:-1, c:0,cbad:-1,put:46,wide:0,last:false})
+const btn=(act,html,on)=>'<button data-act="'+act+'" aria-pressed="'+!!on+'">'+html+'</button>'
+const line=(name,html)=>'<div class="picks"><b>'+name+'</b>'+html+'</div>'
+const picks=(kind,list,bad)=>line('고르기',list.map((t,i)=>btn(kind+i,t,bad===i)).join(''))
+const todo=(a,b)=>'<div class="todo"><b>'+a+'</b>'+b+'</div>'
+const num=v=>v.toLocaleString('ko-KR')
+const facts=(head,rows)=>'<div class="facts"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'
+// scatter frame: x from x0 to x1, y from 0 to y1; at() gives the CSS position of one value pair
+const frame=(xl,yl,x0,x1,xg,y1,yg)=>{
+ const X=v=>(v-x0)/(x1-x0)*100,Y=v=>v/y1*100,xs=[]
+ for(let v=Math.ceil(x0/xg)*xg;v<=x1;v+=xg)xs.push(v)
+ return {at:(x,y)=>'left:'+X(x)+'%;bottom:'+Y(y)+'%',
+  draw:html=>'<div class="ylab">'+yl+'</div><div class="plot sc">'+Array.from({length:y1/yg+1},(_,i)=>'<i style="bottom:'+Y(i*yg)+'%"><span>'+i*yg+'</span></i>').join('')+xs.map(v=>'<s style="left:'+X(v)+'%"></s>').join('')+html+'</div><div class="xt">'+xs.map(v=>'<span style="left:'+X(v)+'%">'+v+'</span>').join('')+'</div><div class="xlab">'+xl+'</div>'}
+}
+const spot=(f,p,c='')=>'<span class="pt '+c+'" style="'+f.at(...p)+'"></span>'
+// number line from -1 to 1
+const ruler=marks=>'<div class="ruler" role="img" aria-label="상관계수 -1부터 1까지'+marks.map(m=>', '+m[0]+' '+r2(m[1])).join('')+'"><div class="rl">'+marks.map(m=>'<b style="left:'+(m[1]+1)*50+'%">'+m[0]+'</b>').join('')+'</div><div class="rn"><span>-1</span><span>0</span><span>1</span></div><div class="rn say"><span>내려가는 직선</span><span>직선 관계 없음</span><span>올라가는 직선</span></div></div>'
+const mini=(title,q,xl,yl,x0,x1,y1,foot)=>{
+ const X=v=>26+(v-x0)/(x1-x0)*168,Y=v=>128-v/y1*118
+ return '<div class="mini"><b>'+title+'</b><svg viewBox="0 0 200 146" aria-hidden="true"><path d="M26 8V128H196"/>'+q.map(d=>'<circle cx="'+X(d[0]).toFixed(1)+'" cy="'+Y(d[1]).toFixed(1)+'" r="2.8"/>').join('')+'<text x="22" y="132" text-anchor="end">0</text><text x="22" y="18" text-anchor="end">'+y1+'</text><text x="26" y="143">'+x0+'</text><text x="196" y="143" text-anchor="end">'+x1+'</text></svg><small>가로 '+xl+' · 세로 '+yl+'</small><strong>'+foot+'</strong></div>'
+}
+
+const views=[
+()=>{
+ const n=s.a,free=n===5,sample=n===4||free&&s.big===2,range=free&&s.big<2?s.big:1,data=spans[range][1],r=pairs.map(p=>corr(duo(data,p)))
+ const guide=[
+  ['1단계','점 하나가 하루입니다. 오른쪽으로 갈수록 점들이 대체로 내려가는 그래프를 고르세요.'],
+  ['2단계','점들이 올라가면 상관계수는 양수(+), 내려가면 음수(-)입니다. 세 그래프의 상관계수는 0.97, 0.83, -0.47입니다. 그래프 C의 상관계수는 무엇일까요?'],
+  ['3단계','남은 0.97과 0.83은 그래프 A와 B의 상관계수입니다. 점들이 한 직선에 더 가깝게 모일수록 1에 가깝습니다. 0.97인 그래프를 고르세요.'],
+  ['4단계','양수와 음수의 세기도 비교해 봅시다. ‘예시 그래프 보기’를 누르세요.'],
+  ['5단계','상관계수가 0.72인 그래프 가와 -0.89인 그래프 나입니다. 점들이 한 직선에 더 가깝게 모인 그래프를 고르세요.'],
+  ['완료','부호(+, -)는 방향이고, 0에서 떨어진 거리는 직선에 가까운 정도입니다. 다른 기록도 눌러 상관계수를 비교해 보세요.']][n].slice()
+ if(s.abad>=0)guide[0]='다시 고르기'
+ const show=i=>n>2||n===2&&i===2,marks=sample?[['가 0.72',corr(made[0])],['나 -0.89',corr(made[1])]]:n===2?[['C',r[2]]]:n===3||free?r.map((v,i)=>['ABC'[i],v]):[]
+ $('q').textContent='점들이 모인 모양을 숫자로 나타내면?'
+ $('work').innerHTML=todo(...guide)+(n===0?picks('m',graphs,s.abad):n===1?picks('r',rs,s.abad):n===2?picks('m',graphs.slice(0,2),s.abad):n===3?line('다음',btn('x0','예시 그래프 보기')):n===4?picks('t',two,s.abad):line('기록',[2,0,1].map(i=>btn('g'+i,shown2[i][0],s.big===i)).join('')))+(n?ruler(marks):'')+'<div class="minis c-u'+(sample?' duo':'')+'">'+(sample?mini('가. 기온과 부채 (예시)',made[0],'최고기온(℃)','부채(개)',18,38,50,'상관계수 '+r2(corr(made[0])))+mini('나. 강수량과 부채 (예시)',made[1],'강수량(mm)','부채(개)',0,18,50,'상관계수 '+r2(corr(made[1]))):pairs.map((p,i)=>mini('ABC'[i]+'. '+p[0],duo(data,p),p[1],p[2],p[5],p[6],p[7],show(i)?'상관계수 '+r2(r[i]):'상관계수 ?')).join(''))+'</div>'+(sample?'<div class="note">두 그래프의 점은 상관계수가 0.72와 -0.89가 되도록 만든 예시이고, 우리 가게의 기록이 아닙니다.</div>'+facts(['','방향','0에서 떨어진 거리'],[['그래프 가 (0.72)','올라간다 (+)','0.72'],['그래프 나 (-0.89)','내려간다 (-)','0.89']]):'')
+ $('code').textContent=sample?'import pandas as pd\nimport matplotlib.pyplot as plt\n\n# 상관계수가 0.72와 -0.89가 되도록 만든 예시 숫자\na = pd.DataFrame('+JSON.stringify(made[0])+', columns=["최고기온", "부채"])\nb = pd.DataFrame('+JSON.stringify(made[1])+', columns=["강수량", "부채"])\n\nfig, axes = plt.subplots(1, 2, figsize=(10, 4))\nfor ax, data in zip(axes, [a, b]):\n    x, y = data.columns\n    r = data[x].corr(data[y])\n    print(x, y, "상관계수:", round(r, 2), "0에서 떨어진 거리:", round(abs(r), 2))\n    ax.scatter(data[x], data[y])\n    ax.set_title(f"상관계수 {r:.2f}")\n    ax.set_xlabel(x)\n    ax.set_ylabel(y)\n\nplt.tight_layout()\nplt.show()':'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\n'+(range?'':'\n# 7월의 8일만 선택\ndays = ['+week.map(d=>'"7월 '+d.d+'일"').join(', ')+']\ndf = df[df["날짜"].isin(days)]\n')+'\npairs = [("최고기온", "부채판매량"), ("강수량", "우산판매량"), ("우산판매량", "부채판매량")]\nfig, axes = plt.subplots(1, 3, figsize=(13, 4))\n\nfor ax, (x, y) in zip(axes, pairs):\n    # 두 값이 모두 있는 날만 사용\n    data = df[[x, y]].dropna()\n    r = data[x].corr(data[y])\n    print(x, y, len(data), "일", round(r, 2))\n    ax.scatter(data[x], data[y], alpha=0.6)\n    ax.set_title(f"상관계수 {r:.2f}")\n    ax.set_xlabel(x)\n    ax.set_ylabel(y)\n\nplt.tight_layout()\nplt.show()'
+ if(s.abad>=0)return ['다시 생각해 보기',...(n===0?['그래프 '+'ABC'[s.abad]+'의 점들은 오른쪽으로 갈수록 올라갑니다.','왼쪽 끝과 오른쪽 끝의 점 높이를 비교해 보세요.']:n===1?[rs[s.abad]+'은 양수입니다. 양수는 점들이 올라갈 때 나옵니다.','그래프 C의 점들은 내려갑니다. 앞에 - 가 붙은 숫자를 찾으세요.']:n===2?['그래프 A의 점들은 올라가지만 위아래로 넓게 퍼져 있습니다.','자를 대고 직선을 그었을 때 점들이 더 가까이 붙어 있을 그래프를 찾으세요.']:['그래프 가의 점들은 올라가지만 위아래로 넓게 퍼져 있습니다.','음수라고 해서 관계가 약한 것은 아닙니다. 표에서 0에서 떨어진 거리를 비교해 보세요.'])]
+ if(free&&s.big<2)return ['비교해 보기',spans[s.big][0]+'의 상관계수는 A '+r2(r[0])+', B '+r2(r[1])+', C '+r2(r[2])+'입니다.',s.big?'그래프 B는 강수량을 모르는 7월 10일을 빼고 119일로 계산했습니다.':'120일로 계산한 값과 다릅니다. 그래프 B는 강수량을 모르는 7월 10일을 빼고 7일로 계산했습니다.']
+ return [
+  ['살펴보기','우리 가게 120일의 산점도 세 개입니다.','상관계수는 두 숫자가 함께 변하는 방향과 세기를 -1부터 1까지의 숫자로 나타낸 값입니다.'],
+  ['맞아요','그래프 C는 우산이 많이 팔린 날일수록 부채가 대체로 적게 팔렸습니다.','이제 이 모양을 숫자로 나타내 봅시다.'],
+  ['맞아요','그래프 C는 내려가므로 음수인 -0.47입니다.','점들이 많이 흩어져 있어서 -1과는 거리가 있습니다.'],
+  ['맞아요','그래프 B(강수량과 우산)가 0.97, 그래프 A(기온과 부채)가 0.83입니다. B의 점들이 직선에 더 가깝게 모여 있습니다.','둘 다 양수라서 방향은 같고, 직선에 가까운 정도가 다릅니다.'],
+  ['살펴보기','하나는 올라가고 하나는 내려갑니다. 방향은 잠시 잊고 점들이 직선에 얼마나 가까운지만 보세요.','위의 -1부터 1까지의 직선에서 두 상관계수의 자리도 확인하세요.'],
+  ['맞아요','그래프 나입니다. -0.89는 0에서 0.89만큼, 0.72는 0에서 0.72만큼 떨어져 있습니다. 더 멀리 떨어진 -0.89가 직선에 더 가깝습니다.','- 는 내려간다는 뜻일 뿐, 관계가 약하다는 뜻이 아닙니다.']][n]
+},
+()=>{
+ const n=s.b,shop=n>3,f=shop?frame('최고기온(℃)','부채 판매량(개)',14,38,2,50,10):frame('실내 온도(℃)','만족도(점)',5,35,5,120,20)
+ const guide=[
+  ['1단계','실내 온도에 따른 만족도입니다. 온도가 높아질수록 점들은 어떻게 되나요?'],
+  ['2단계','이 다섯 점의 상관계수는 얼마일까요?'],
+  ['3단계','상관계수는 0입니다. 그렇다면 온도를 알 때 만족도를 짐작할 수 있을까요? 그래프와 표를 보고 고르세요.'],
+  ['4단계','이제 우리 가게의 상관계수를 해석해 봅시다. ‘우리 가게 기록 보기’를 누르세요.'],
+  ['5단계','우리 가게의 기온과 부채 판매량은 상관계수가 0.83입니다. 맞는 말을 고르세요.'],
+  ['완료','상관계수는 점들이 직선에 얼마나 가까운지만 알려 줍니다. 숫자를 보기 전에 산점도부터 확인하세요.']][n].slice()
+ if(s.bbad>=0)guide[0]='다시 고르기'
+ const mx=avg(room.map(p=>p[0])),my=avg(room.map(p=>p[1])),sg=v=>v>0?'+'+v:String(v),dx=room.map(p=>p[0]-mx),dy=room.map(p=>p[1]-my),mul=dx.map((v,i)=>v*dy[i]||0)
+ $('q').textContent=shop?'상관계수 0.83은 무슨 뜻일까?':'상관계수가 0이면 아무 관계도 없을까?'
+ $('work').innerHTML=todo(...guide)+(n===0?picks('h',shapes,s.bbad):n===1?picks('z',zeros,s.bbad):n===2?picks('e',rel,s.bbad):n===3?line('다음',btn('x0','우리 가게 기록 보기')):n===4?picks('v',says,s.bbad):'')+'<figure class="chart c-'+(shop?'f':'u')+'">'+f.draw(shop?all.map(x=>spot(f,[x.t,x.f])).join(''):(n===3?'<svg class="hill" viewBox="0 0 30 120" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+room.map(p=>(p[0]-5)+','+(120-p[1])).join(' ')+'"/></svg>':'')+room.map(p=>spot(f,p,'big')).join(''))+'</figure>'+(shop?'':n<2?facts(['실내 온도',...room.map(p=>p[0]+'℃')],[['만족도',...room.map(p=>p[1]+'점')]]):'<div class="note">차이는 평균에서 떨어진 정도입니다. 온도 평균은 '+mx+'℃, 만족도 평균은 '+my+'점입니다. 예) 10℃의 온도 차이: 10 - 20 = -10</div>'+facts(['온도','만족도','온도 차이','만족도 차이','곱'],[...room.map((p,i)=>[p[0]+'℃',p[1]+'점',sg(dx[i]),sg(dy[i]),sg(mul[i])]),['합계','','','','<mark>'+add(mul)+'</mark>']])+'<details class="eg"><summary>상관계수는 어떻게 계산하나요?</summary>① 온도와 만족도가 각각 평균에서 얼마나 떨어졌는지 구합니다. ② 두 차이를 곱해 모두 더합니다. ③ 두 숫자가 흩어진 크기로 나눕니다. 흩어진 크기는 차이를 제곱해 더한 값(온도 '+num(add(dx.map(v=>v*v)))+', 만족도 '+num(add(dy.map(v=>v*v)))+')을 곱한 뒤 제곱근을 구한 값으로, 약 '+num(Math.round(Math.sqrt(add(dx.map(v=>v*v))*add(dy.map(v=>v*v)))))+'입니다. 여기서는 0 ÷ 1,058 = 0입니다.</details>')
+ $('code').textContent=shop?'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\ndata = df[["최고기온", "부채판매량"]].dropna()\n\nr = data["최고기온"].corr(data["부채판매량"])\nprint("상관계수:", round(r, 2))\n\nplt.figure(figsize=(8, 5))\nplt.scatter(data["최고기온"], data["부채판매량"], alpha=0.7)\nplt.title(f"최고기온과 부채 판매량 (상관계수 {r:.2f})")\nplt.xlabel("최고기온(℃)")\nplt.ylabel("부채 판매량(개)")\nplt.grid(alpha=0.3)\nplt.show()':'import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({\n    "온도": [10, 15, 20, 25, 30],\n    "만족도": [20, 60, 100, 60, 20]\n})\n\n# 1. 평균에서 얼마나 떨어졌는지 구하기\ndf["온도 차이"] = df["온도"] - df["온도"].mean()\ndf["만족도 차이"] = df["만족도"] - df["만족도"].mean()\n\n# 2. 두 차이를 곱해 모두 더하기\ndf["곱"] = df["온도 차이"] * df["만족도 차이"]\nprint(df)\ntotal = df["곱"].sum()\n\n# 3. 두 숫자가 흩어진 크기로 나누기\nsize = ((df["온도 차이"] ** 2).sum() * (df["만족도 차이"] ** 2).sum()) ** 0.5\nprint("직접 계산:", total / size)\nprint("corr() 결과:", round(df["온도"].corr(df["만족도"]), 2))\n\nplt.figure(figsize=(8, 5))\nplt.scatter(df["온도"], df["만족도"], s=100)\nplt.title("실내 온도와 만족도")\nplt.xlabel("실내 온도(℃)")\nplt.ylabel("만족도(점)")\nplt.grid(alpha=0.3)\nplt.show()'
+ if(s.bbad>=0)return ['다시 생각해 보기',...(n===0?['10℃에서 20℃까지는 만족도가 올라가고, 20℃에서 30℃까지는 내려갑니다.','가장 높은 가운데 점의 왼쪽과 오른쪽을 따로 보세요.']:n===1?[zeros[s.bbad]+(s.bbad===1?'는 점들이 거의 한 직선으로 올라갈 때 나옵니다.':'는 점들이 거의 한 직선으로 내려갈 때 나옵니다.'),'이 점들은 올라가다가 내려옵니다. 한 직선으로 나타낼 수 있을까요?']:n===2?['20℃에서는 100점인데 10℃와 30℃에서는 20점입니다. 온도에 따라 만족도가 크게 다릅니다.','만약 오늘 실내 온도가 20℃라면 만족도는 높을까요, 낮을까요?']:s.bbad===1?['상관계수는 몇 개 더 팔리는지를 알려 주지 않습니다. 이 기록에서는 1℃ 높을 때 평균 3개쯤 더 팔렸습니다.','상관계수는 방향과 직선에 가까운 정도만 나타냅니다.']:['0.83은 맞힐 확률이 아닙니다. 28℃였던 날에도 6개부터 36개까지 팔렸습니다.','상관계수는 방향과 직선에 가까운 정도만 나타냅니다.'])]
+ return [
+  ['살펴보기','예시 숫자입니다. 점 하나가 온도 하나에서 조사한 만족도입니다.','왼쪽 끝에서 오른쪽 끝까지 점을 따라가 보세요.'],
+  ['맞아요','만족도는 20℃까지 올라갔다가 그 뒤로 내려옵니다.','온도가 높아질 때 만족도도 올라가면 양수, 만족도가 내려가면 음수입니다. 둘이 섞이면 어떻게 될까요?'],
+  ['맞아요','온도와 만족도가 평균에서 얼마나 떨어졌는지 구해 곱하고 모두 더하면 320 - 40 + 0 + 40 - 320 = 0입니다. 그래서 상관계수도 0입니다.','왼쪽 두 점의 곱(+320, -40)과 오른쪽 두 점의 곱(+40, -320)이 서로 지워졌습니다. 가운데 20℃는 평균과 같아서 곱이 0입니다.'],
+  ['맞아요','20℃에서 100점, 5℃ 벗어나면 60점, 10℃ 벗어나면 20점입니다. 온도에 따라 만족도가 규칙 있게 달라지므로 관계가 있습니다.','다만 점을 이으면 직선이 아니라 가운데가 높은 산 모양입니다. 상관계수는 직선에 가까운 정도만 재기 때문에 이런 관계를 0으로 나타냅니다.'],
+  ['살펴보기','우리 가게 120일의 기온과 부채 판매량입니다.','상관계수가 알려 주는 것은 방향과 직선에 가까운 정도입니다.'],
+  ['맞아요','0.83은 양수이고 1에 가까우므로, 기온이 높은 날일수록 부채가 더 많이 팔리는 경향이 뚜렷합니다.','그렇다고 기온 ‘때문에’ 팔렸다고 바로 말할 수는 없습니다. 다른 까닭이 함께 있을 수도 있기 때문입니다.']][n]
+},
+()=>{
+ const n=s.c,free=n===5,data=spans[s.wide][1],f=frame('최고기온(℃)','부채 판매량(개)',14,38,2,50,10),cap=spans[s.wide][0]
+ const at=(w,v)=>r2(corr(moved(spans[w][1],v))),gap=w=>(at(w,46)-at(w,0)).toFixed(2)
+ const guide=[
+  ['1단계','7월 6일(주황색 점)은 32℃였고 부채가 46개 팔렸습니다. 이날을 실수로 0개라고 적었다고 해 봅시다. ‘0개로 바꾸기’를 누르세요.'],
+  ['2단계','8일 기록에서 하루를 잘못 적자 상관계수가 0.94에서 0.39가 되었습니다. 상관계수는 어떻게 달라졌나요?'],
+  ['3단계','이번에는 똑같은 실수를 120일 기록에서 해 봅시다. ‘6~9월 120일분’을 누르세요.'],
+  ['4단계','120일 기록에서는 하루를 잘못 적자 상관계수가 0.83에서 0.80이 되었습니다. 상관계수는 어떻게 달라졌나요?'],
+  ['5단계','다른 두 조사에서 상관계수를 구했습니다. 하루의 실수에 덜 흔들려서 더 믿을 수 있는 결과는 어느 쪽일까요?'],
+  ['완료','상관계수를 볼 때는 며칠의 기록인지, 유난히 떨어진 점은 없는지 함께 확인하세요. 7월 6일의 판매량을 바꿔 가며 비교해 보세요.']][n].slice()
+ if(s.cbad>=0)guide[0]='다시 고르기'
+ const tag=(v,text)=>s.wide?'':'<span class="lab" style="'+f.at(32,v)+'">'+text+'</span>'
+ $('q').textContent='하루의 기록이 상관계수를 얼마나 바꿀까?'
+ $('work').innerHTML=todo(...guide)+(n===0?line('기록 바꾸기',btn('o0','0개로 바꾸기')):n===1?picks('k',fall8,s.cbad):n===3?picks('l',fall120,s.cbad):n===4?picks('j',trust,s.cbad):'')+(n===2||free?line('기록 범위',spans.map((t,i)=>btn('g'+i,t[0],s.wide===i)).join('')):'')+(n?line('7월 6일',(free?[46,30,20,10,0]:[46,0]).map(v=>btn('n'+v,v===46?'46개(실제 기록)':v+'개',s.put===v)).join('')):'')+'<figure class="chart c-u"><figcaption>'+cap+'의 최고기온과 부채 판매량<small>주황색 점: 7월 6일'+(s.put<46?' · 점선 동그라미: 원래 자리(46개)':'')+'</small></figcaption>'+f.draw(data.filter(x=>x!==july6).map(x=>spot(f,[x.t,x.f],s.wide?'':'big')).join('')+(s.put<46?spot(f,[32,46],'ghost')+tag(46,'원래 46개'):'')+spot(f,[32,s.put],'star')+tag(s.put,s.put===46?'7월 6일':'지금 '+s.put+'개'))+'</figure><div class="score"><div><small>'+cap+' · 실제 기록</small><strong>'+at(s.wide,46)+'</strong></div><div class="'+(s.put<46?'hot':'')+'"><small>'+(n===0?'7월 6일을 0개로 바꾸면':'7월 6일이 '+s.put+'개일 때')+'</small><strong>'+(n===0?'?':at(s.wide,s.put))+'</strong></div></div>'+(n>2?facts(['7월 6일을 0개로 바꾸면','원래 상관계수','바꾼 뒤','줄어든 크기'],[['8일 기록',at(0,46),at(0,0),'<mark>'+gap(0)+'</mark>'],['120일 기록',at(1,46),at(1,0),'<mark>'+gap(1)+'</mark>']]):'')
+ $('code').textContent='import pandas as pd\n\ndf = pd.read_csv("sales_clean.csv")\n'+(s.wide?'':'\n# 노션에서 사용한 7월의 8일만 선택\ndays = ['+week.map(d=>'"7월 '+d.d+'일"').join(', ')+']\ndf = df[df["날짜"].isin(days)]\n')+'\nprint("날수:", len(df))\nprint("실제 기록:", round(df["최고기온"].corr(df["부채판매량"]), 2))\n\n# 원래 기록은 그대로 두고, 복사한 표에서 7월 6일만 바꾸기\ntest = df.copy()\ntest.loc[test["날짜"] == "7월 6일", "부채판매량"] = '+s.put+'\nprint("바꾼 기록:", round(test["최고기온"].corr(test["부채판매량"]), 2))'
+ if(s.cbad>=0)return ['다시 생각해 보기',...(n===1?['0.94는 1에 가까워 점들이 직선에 가깝게 모였다는 뜻인데, 0.39는 그렇지 않습니다. 0.55나 줄었습니다.','‘46개(실제 기록)’와 ‘0개’를 번갈아 눌러 점과 숫자를 비교해 보세요.']:n===3?['0.83에서 0.80으로 0.03만 줄었습니다. 아직도 1에 가깝습니다.','아래 표에서 8일 기록의 0.55와 비교해 보세요.']:['3일이면 점이 세 개뿐입니다. 하루만 잘못 적어도 상관계수가 크게 바뀝니다.','표에서 8일 기록과 120일 기록 중 어느 쪽이 덜 흔들렸는지 보세요.'])]
+ return [
+  ['살펴보기','8일 기록의 상관계수는 0.94입니다. 점들이 직선에 가깝게 모여 있습니다.','하루를 바꾸면 이 숫자가 얼마나 달라지는지 봅시다.'],
+  s.put===46?['되돌린 상태','주황색 점이 실제 기록인 46개 자리에 있습니다. 상관계수도 원래의 0.94입니다.','‘0개’를 눌러 다시 비교해 보세요.']:['살펴보기','주황색 점이 46개 자리에서 0개 자리로 내려왔습니다. 점선 동그라미가 원래 자리입니다.','‘46개(실제 기록)’를 누르면 원래대로 되돌려 볼 수 있습니다.'],
+  ['맞아요','0.94에서 0.39로 0.55나 떨어졌습니다. 하루를 잘못 적었을 뿐인데 관계가 약한 것처럼 보입니다.','8일 중 하루는 전체의 8분의 1이라서 영향이 큽니다. 기록이 많으면 어떨까요?'],
+  ['살펴보기','같은 날을 똑같이 0개로 바꾸었는데 이번에는 0.83이 0.80이 되었습니다.','아래 표에서 줄어든 크기를 비교해 보세요.'],
+  ['맞아요','120일 기록에서는 0.03만 줄었습니다. 8일 기록에서는 0.55나 줄었습니다.','120일 중 하루는 전체의 120분의 1이라서 영향이 작습니다. 기록이 많을수록 하루의 실수에 덜 흔들립니다.'],
+  s.last?['맞아요','0.98이 더 크지만 3일뿐이라 하루만 달라져도 크게 바뀝니다. 1,000일의 0.85가 더 믿을 만합니다.','다만 기록이 많아도 한 계절이나 한 가게만 모은 기록이라면 다른 때, 다른 곳에도 맞는다고 할 수는 없습니다.']:['비교해 보기',cap+'에서 7월 6일이 '+s.put+'개일 때 상관계수는 '+at(s.wide,s.put)+'입니다.'+(s.put===46?' 실제 기록 그대로입니다.':''),'유난히 떨어진 점을 찾아도 바로 지우지 마세요. 잘못 적은 것인지, 정말 그런 날이었는지 먼저 확인해야 합니다.']][n]
+}]
+
+function render(){
+ $('step').textContent=steps[k]
+ $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+ $('reveal').hidden=true
+ const [title,txt,note]=views[k]()
+ $('answer').innerHTML='<b>'+title+'</b>'+txt+'<span>'+note+'</span>'
+ $('source').textContent=k===0&&(s.a===4||s.a===5&&s.big===2)||k===1&&s.b<4?'수업용 예시 숫자':'2024년 6~9월 · 수업용 모의 데이터'
+ $('copy').textContent='전체 코드 복사'
+}
+const step=(name,bad,ok,n)=>{if(ok){s[name]++;s[bad]=-1}else s[bad]=n}
+$('work').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||b.disabled)return
+ const act=b.dataset.act,kind=act[0],n=parseInt(act.slice(1))
+ if(k===0){
+  if(kind==='g')s.big=n
+  else if(kind==='x')s.a=4
+  else step('a','abad',n===(kind==='m'?s.a===0?2:1:({r:2,t:1})[kind]),n)
+ }else if(k===1){
+  if(kind==='x')s.b=4
+  else step('b','bbad',n===({h:0,z:0,e:1,v:0})[kind],n)
+ }else{
+  s.last=false
+  if(kind==='o'){s.put=0;s.c=1}
+  else if(kind==='g'){s.wide=n;if(s.c===2&&n){s.put=0;s.c=3}}
+  else if(kind==='n')s.put=n
+  else{step('c','cbad',n===({k:0,l:1,j:1})[kind],n);if(s.c===2)s.put=0;s.last=s.c===5}
+ }
+ render()
+ $('work').querySelector('[data-act="'+act+'"]')?.focus({preventScroll:true})
+}
+$('reset').onclick=()=>{s=fresh();render()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='복사 완료'}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='선택 완료 · Ctrl/Cmd+C'}}
+$('tabs').innerHTML=names.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join('')
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=ids[+b.dataset.i]}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'축소':'확대'
+function route(){k=Math.max(0,ids.indexOf(location.hash.slice(1)));if(!s)s=fresh();$('py').open=false;render();window.scrollTo(0,0)}
+window.onhashchange=route;route()
+</script></html>
