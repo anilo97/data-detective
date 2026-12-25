@@ -2,13 +2,13 @@
 <link rel="stylesheet" href="style.css">
 <div class="demo">시안입니다. 기록은 이 브라우저에만 저장됩니다. 실제로 쓰는 비밀번호는 넣지 마세요.</div>
 <main id="app"></main>
-<script src="config.js"></script><script src="store.js"></script><script src="web03.js"></script><script src="web04.js"></script><script src="web05.js"></script><script src="web06.js"></script>
+<script src="config.js"></script><script src="store.js"></script><script src="web03.js"></script><script src="web04.js"></script><script src="web05.js"></script><script src="web06.js"></script><script src="colab.js"></script>
 <script>
 const app=document.getElementById('app'),$=id=>document.getElementById(id)
 const FORE='<div class="fore"><b>내일 예보</b><span>토요일</span><span>비</span><span>최고 29℃</span><span>8mm</span><span class="push">우산과 부채를 합쳐 100개 준비</span></div>'
 const STAGES=['문제','계획','데이터','분석','결론']
 const LIST=[
- ['1일차',[['WEB-01','첫 번째 결정','web01'],['WEB-02','두 번째 결정','web02'],['WEB-03','데이터 오류 탐정','web03'],['WEB-04','분석 방법 고르기','web04'],['WEB-05','수상한 상관관계','web05'],['WEB-06','최종 결정','web06']]],
+ ['1일차',[['WEB-01','첫 번째 결정','web01'],['WEB-02','두 번째 결정','web02'],['WEB-03','데이터 오류 탐정','web03'],['WEB-04','분석 방법 고르기','web04'],['WEB-05','수상한 상관관계','web05'],['WEB-06','최종 결정','web06'],['COLAB','실습 기록 등록','colab']]],
  ['2일차 · 3일차',[['READ','나의 탐구 도서와 독서 기록'],['2일차','「소나기」 공동 탐구'],['3일차','나의 데이터 탐구']]]]
 let me,rec
 const flow=i=>'<ol class="flow" aria-label="데이터 탐구 과정">'+STAGES.map((s,j)=>`<li${i===j?' aria-current="step"':''}>${s}</li>`).join('')+'</ol>'
@@ -37,7 +37,7 @@ function auth(up){
   if((await Store.me()).role==='teacher')return location.replace('teacher.html')
   await route()})}
 }
-const finished=k=>k==='web02'?rec.web02?.data.umbrella!=null:['web03','web04','web05'].includes(k)?!!rec[k]?.data.done:!!rec[k]
+const finished=k=>k==='colab'?cDone(rec):k==='web02'?rec.web02?.data.umbrella!=null:['web03','web04','web05'].includes(k)?!!rec[k]?.data.done:!!rec[k]
 function home(){
  page(`<h1>${esc(me.name)} 탐정의 활동</h1>`+LIST.map(([d,a])=>`<section><h2>${d}</h2>${a.map(([n,t,k])=>k?`<div class="item"><span>${n}</span><span>${t}</span><span class="push">${finished(k)?'완료 ':''}<a class="btn${finished(k)?'':' main'}" href="#${k}">${finished(k)?'다시 보기':'시작하기'}</a></span></div>`:`<div class="item off"><span>${n}</span><span>${t}</span><span class="push">준비 중</span></div>`).join('')}</section>`).join(''))
 }
@@ -107,7 +107,7 @@ async function route(){
  me=await Store.me();if(!me)return auth(false)
  if(me.role==='teacher'&&!location.hash)return location.replace('teacher.html')
  try{rec=await Store.records()}catch(e){if(!await Store.me())return auth(false);app.innerHTML='<section><p>기록을 불러오지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.</p><button class="main" id="again">다시 불러오기</button></section>';$('again').onclick=route;return}
- ({web01,web02,web03,web04,web05,web06}[location.hash.slice(1)]||home)();scrollTo(0,0)
+ ({web01,web02,web03,web04,web05,web06,colab}[location.hash.slice(1)]||home)();scrollTo(0,0)
 }
 onhashchange=route;route()
 </script></html>
