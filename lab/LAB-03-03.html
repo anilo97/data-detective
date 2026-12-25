@@ -1,0 +1,386 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>변화 분석과 선그래프 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:12px 16px}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:8px}
+header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}
+header b{border-left:5px solid;padding-left:9px}
+.push{margin-left:auto}
+a{color:var(--t);text-decoration:none}
+button,a.btn{font:inherit;font-size:14px;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:600}
+button:hover,a.btn:hover{background:#e7f6f4}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.05em;line-height:1.4;margin:6px 0 10px}
+small,.note,footer{color:#526879;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin:12px 0}
+nav button{background:transparent;border:0;padding:7px 4px;white-space:nowrap}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#18344a;color:white}
+#reveal{background:var(--t);color:white;border-color:var(--t)}
+section{border:1px solid var(--b);background:white;padding:12px 15px;border-radius:14px;box-shadow:0 4px 18px #18344a06}
+.note{margin-top:8px}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin-top:9px;padding:10px 14px}
+.hint b{margin-right:10px}.hint span{display:block;font-size:14px;margin-top:3px}
+details{background:white;border-radius:9px;margin-top:8px;border:1px solid var(--b);padding:7px 12px}
+summary{font-weight:700;cursor:pointer;font-size:14px}
+pre{padding:12px 14px;margin:8px 0;overflow:auto;background:#132f42;color:white;border-radius:8px;font-size:14px;line-height:1.5}
+footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+[hidden]{display:none!important}
+.picks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.picks b{font-size:14px;color:#425c6d;min-width:62px}
+.picks button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:white}
+.todo{background:#fff1e6;border-radius:9px;padding:7px 13px;margin-bottom:8px;font-weight:650}.todo b{color:var(--o);margin-right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#e3f6f1;color:#00594f;border-radius:8px;padding:3px 10px;font-weight:700;text-align:center;line-height:1.3}
+.chips small{display:block;font-weight:500;color:#426b68}
+.dayinfo{display:flex;flex-wrap:wrap;gap:4px 14px;background:#f2f6f8;border-radius:9px;padding:7px 13px;margin:9px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:9px}
+th,td{padding:4px 3px;text-align:center;border-bottom:1px solid #e5eaed}
+th{background:#f2f6f8;font-size:14px;color:#526879}
+.choose td:nth-child(n+3){padding:3px}.choose button{width:100%;padding:3px 2px}
+.choose button[aria-pressed=true]{background:#18344a;color:white}
+.best{color:var(--t)!important;font-weight:800}
+.blank{border:1px dashed #b9cbd3;border-radius:11px;padding:60px 14px;text-align:center;color:#526879;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:4px}
+.chart{margin:0;min-width:0}
+figcaption{font-weight:700}figcaption small{font-weight:500;margin-left:9px}
+.plot{position:relative;height:230px;margin:34px 0 0 46px;border-bottom:1px solid #8fa3af}
+.plot>i,.plot>u{position:absolute;left:0;right:0;border-top:1px solid #e5eaed;font-style:normal;text-decoration:none}
+.plot>i:first-child{border-color:transparent}
+.plot>i span{position:absolute;right:100%;margin-right:7px;top:-11px;font-size:14px;color:#526879}
+.plot>i.off{border-color:transparent}
+.plot>u{border-top:2.5px dashed #18344a;pointer-events:none;z-index:2}
+.plot>u span{position:absolute;left:56%;bottom:1px;font-size:14px;font-weight:700;color:#18344a;background:#ffffffd9;padding:0 4px;border-radius:4px}
+.bars,.names{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.bars{position:absolute;inset:0}
+.bars>button{position:relative;height:100%;border:0;border-radius:6px 6px 0 0;background:transparent;padding:0}
+.bars>button:hover{background:#00776d12}
+.bar{position:absolute;bottom:0;left:50%;width:40px;margin-left:-20px;border-radius:4px 4px 0 0;background:var(--t)}
+.bars>button[aria-pressed=true]{background:#e3f6f1}
+.bars>button[aria-pressed=true] .bar{background:#18344a}
+.bar em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-weight:750;font-size:16px;white-space:nowrap;color:#18344a}
+.names{margin:6px 0 0 46px;text-align:center}.names small,.names strong{display:block;line-height:1.4}.names strong{font-size:15px;color:#425c6d}
+.swarm{position:relative;cursor:pointer}
+.dot{position:absolute;width:12px;height:12px;margin:0 0 -6px -6px;padding:0;border:1px solid white;border-radius:50%;background:var(--t)}
+.dot.hi{background:#d9682f}
+.dot:hover{background:#18344a}
+.dot[aria-pressed=true]{background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.rec{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}
+.rec.empty{display:grid;place-items:center;text-align:center;color:#526879;font-size:15px;min-height:96px}
+.rec h2{font-size:16px;margin:0}.rec h2 small{font-weight:500;margin-left:6px}
+.rec .sum{font-size:14px;color:#526879;margin:4px 0 8px}.rec .sum strong{display:block;font-size:22px;line-height:1.35;color:var(--t)}
+.rec .chips{max-height:150px;overflow:auto;padding:2px}
+.rec .chips span{min-width:44px;padding:2px 7px}
+.facts{overflow-x:auto;margin:10px 0 16px}.facts table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}.facts th,.facts td{position:static;background:none;color:#18344a;border:0;border-bottom:1px solid var(--b);padding:7px 8px;text-align:right;white-space:nowrap;font-weight:500}.facts thead th{color:#526879;font-weight:650}.facts th:first-child{text-align:left;font-weight:650}
+.sub{font-size:16px;margin:14px 0 0}.eg{margin:8px 0 0;padding:0;border:0;background:none;color:#18344a;font-size:15px;line-height:1.7}.eg summary{cursor:pointer;font-weight:700;padding:4px 0}
+.even{grid-template-columns:1fr 1fr}
+.c-u{--c:#00776d}.c-f{--c:#d9682f}
+.key{display:inline-flex;vertical-align:bottom;align-items:center;margin-left:14px;font-size:14px;font-weight:650}.key:before{content:"";width:18px;height:3px;border-radius:2px;background:var(--c);margin-right:6px}
+.trend{margin-right:14px}.months{margin:44px 34px 0 60px;height:220px}
+.trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trend polyline{fill:none;stroke:var(--c);stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.trend s{position:absolute;top:0;bottom:0;border-left:1px solid #8fa3af}
+.pt,.mk{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;padding:0;border:1px solid white;border-radius:50%;background:var(--c)}
+.long .pt{width:6px;height:6px;margin:0 0 -3px -3px;border:0}
+.pt:hover{background:var(--c)}
+.pt[aria-pressed=true]{width:14px;height:14px;margin:0 0 -7px -7px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.trend{cursor:pointer}.months{cursor:default}
+.tip{position:absolute;bottom:calc(100% + 4px);background:#18344a;color:white;border-radius:7px;padding:3px 9px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:4}
+.ticks{position:relative;height:26px;margin:5px 14px 0 46px}.ticks span{position:absolute;transform:translateX(-50%);font-size:14px;color:#526879;white-space:nowrap}
+.months+.ticks{margin:16px 34px 0 60px}.months+.ticks span{font-weight:700;color:#18344a}
+.mk em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:15px;font-weight:750;color:#18344a;white-space:nowrap}.mk .up{bottom:11px}.mk .down{top:9px}
+.grow{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}.grow h2{font-size:16px;margin:0 0 6px}
+.hb{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px}.track{display:flex;align-items:center;flex:1;min-width:0;padding-right:58px}
+.was,.plus{height:24px;flex:none}.was{background:var(--c);opacity:.38}.plus{background:var(--c);border-radius:0 4px 4px 0}
+.track em{font-style:normal;font-weight:750;font-size:16px;margin-left:7px;white-space:nowrap}
+.grow p{margin:6px 0 0;color:#526879;font-size:15px}.grow p strong{color:#18344a;font-size:18px;margin-left:3px}
+@media(max-width:650px){
+main{padding:8px}section{padding:8px 6px}nav button{letter-spacing:-.06em}
+header{flex-wrap:nowrap}header b,header .btn,header button{white-space:nowrap;flex:none}header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.picks button{padding:5px 8px}.picks b{min-width:50px}
+.two{grid-template-columns:minmax(0,1fr)}.plot>u span{left:auto;right:0;bottom:auto;top:-128px}footer .push{margin-left:0}
+.facts table{font-size:14px}.facts th,.facts td{padding:7px 4px}
+.even{grid-template-columns:minmax(0,1fr)!important;gap:8px}.key{margin-left:9px}figcaption small{display:block;margin-left:0}.ticks{margin-left:46px}
+.pt{width:8px;height:8px;margin:0 0 -4px -4px}.long .pt{width:4px;height:4px;margin:0 0 -2px -2px}
+}
+</style>
+<main><header><b>DATA LAB</b><small>03 · 데이터 분석 방법과 시각화</small><a class="btn push" id="home" href="../index.html">목록</a><button id="fs">확대</button></header>
+<nav id="tabs" aria-label="학습 주제"></nav>
+<div class="row"><span class="tag" id="step"></span><button class="push" id="reset">초기화</button><button id="reveal"></button></div>
+<h1 id="q"></h1>
+<section id="work"></section>
+<div class="hint" id="answer" aria-live="polite"></div>
+<details id="py"><summary>Python 코드 보기</summary><pre id="code"></pre><div class="row"><button id="copy">전체 코드 복사</button><small>Colab에서는 한글 글꼴 설정 셀을 먼저 실행하세요.</small></div></details>
+<footer>DATA DETECTIVE · LAB-03-03 <span class="push" id="source"></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const weather=['맑음','흐림','비']
+// [월, 일, 날씨 번호, 최고기온, 강수량(null은 미확인), 요일, 우산, 부채]
+const all=[[6,1,0,26,0,"토",0,0],[6,2,1,26,0,"일",6,26],[6,3,1,24,0,"월",5,16],[6,4,2,28,15,"화",69,12],[6,5,2,16,2,"수",23,0],[6,6,1,27,0,"목",1,17],[6,7,0,29,0,"금",0,24],[6,8,1,25,0,"토",7,16],[6,9,2,23,1,"일",19,4],[6,10,2,24,10,"월",51,1],[6,11,0,26,0,"화",6,11],[6,12,0,25,0,"수",0,14],[6,13,2,22,13,"목",58,0],[6,14,0,28,0,"금",0,21],[6,15,1,26,0,"토",13,31],[6,16,2,25,16,"일",82,17],[6,17,2,25,5,"월",25,4],[6,18,0,26,0,"화",12,15],[6,19,0,28,0,"수",7,17],[6,20,0,22,0,"목",7,9],[6,21,0,25,0,"금",9,13],[6,22,0,33,0,"토",9,42],[6,23,2,27,6,"일",40,12],[6,24,0,30,0,"월",8,21],[6,25,2,31,9,"화",43,24],[6,26,0,32,0,"수",6,41],[6,27,2,24,11,"목",52,0],[6,28,1,34,0,"금",3,37],[6,29,2,25,6,"토",25,15],[6,30,0,28,0,"일",9,36],[7,1,0,25,0,"월",3,18],[7,2,2,24,5,"화",31,7],[7,3,0,34,0,"수",10,48],[7,4,0,28,0,"목",1,23],[7,5,2,26,14,"금",63,8],[7,6,0,32,0,"토",5,46],[7,7,2,30,7,"일",38,25],[7,8,2,27,4,"월",25,13],[7,9,0,34,0,"화",0,42],[7,10,1,29,null,"수",7,27],[7,11,2,35,16,"목",63,36],[7,12,0,26,0,"금",12,9],[7,13,2,28,10,"토",54,22],[7,14,0,30,0,"일",4,39],[7,15,0,27,0,"월",3,18],[7,16,0,33,0,"화",7,44],[7,17,2,30,10,"수",47,26],[7,18,2,22,15,"목",63,3],[7,19,2,26,6,"금",34,5],[7,20,0,25,0,"토",6,21],[7,21,0,32,0,"일",3,43],[7,22,2,29,16,"월",53,10],[7,23,0,33,0,"화",4,42],[7,24,0,32,0,"수",4,39],[7,25,2,28,14,"목",57,14],[7,26,0,32,0,"금",4,38],[7,27,2,29,14,"토",59,23],[7,28,2,29,5,"일",38,21],[7,29,0,28,0,"월",3,19],[7,30,0,27,0,"화",6,32],[7,31,0,37,0,"수",1,44],[8,1,0,36,0,"목",6,46],[8,2,0,31,0,"금",0,33],[8,3,1,32,0,"토",12,44],[8,4,2,26,10,"일",46,14],[8,5,2,36,9,"월",42,32],[8,6,0,30,0,"화",4,34],[8,7,0,28,0,"수",1,32],[8,8,2,29,7,"목",41,13],[8,9,2,28,7,"금",40,14],[8,10,1,31,0,"토",7,34],[8,11,1,32,0,"일",4,46],[8,12,0,27,0,"월",7,22],[8,13,0,26,0,"화",0,26],[8,14,1,32,0,"수",7,33],[8,15,2,28,15,"목",64,6],[8,16,1,30,0,"금",5,35],[8,17,2,29,3,"토",33,30],[8,18,0,29,0,"일",13,34],[8,19,2,31,3,"월",29,27],[8,20,2,27,5,"화",34,9],[8,21,2,30,6,"수",39,23],[8,22,1,33,0,"목",0,38],[8,23,0,28,0,"금",0,23],[8,24,2,23,17,"토",73,14],[8,25,0,29,0,"일",3,28],[8,26,1,31,0,"월",3,42],[8,27,2,27,17,"화",71,10],[8,28,0,29,0,"수",4,27],[8,29,2,27,16,"목",66,6],[8,30,0,35,0,"금",0,41],[8,31,2,29,13,"토",60,29],[9,1,0,30,0,"일",7,33],[9,2,0,29,0,"월",2,23],[9,3,0,31,0,"화",2,33],[9,4,0,30,0,"수",5,32],[9,5,2,22,12,"목",52,0],[9,6,2,28,2,"금",32,9],[9,7,0,28,0,"토",7,30],[9,8,0,27,0,"일",13,32],[9,9,0,27,0,"월",6,20],[9,10,0,28,0,"화",2,22],[9,11,1,29,0,"수",11,32],[9,12,0,29,0,"목",6,31],[9,13,2,27,7,"금",37,10],[9,14,2,26,8,"토",43,18],[9,15,2,27,17,"일",71,15],[9,16,1,22,0,"월",7,11],[9,17,0,29,0,"화",1,22],[9,18,0,25,0,"수",4,17],[9,19,0,20,0,"목",4,0],[9,20,1,27,0,"금",7,17],[9,21,0,26,0,"토",8,34],[9,22,2,25,9,"일",49,7],[9,23,0,28,0,"월",5,21],[9,24,2,23,8,"화",42,7],[9,25,0,21,0,"수",8,0],[9,26,0,25,0,"목",6,19],[9,27,2,18,6,"금",35,0],[9,28,0,29,0,"토",9,30]].map(([m,d,w,t,r,y,u,f])=>({m,d,w:weather[w],t,r,y,u,f,k:'토일'.includes(y)?'주말':'평일'}))
+const week=[1,2,6,7,10,13,14,18].map(d=>all.find(x=>x.m===7&&x.d===d))
+const day=x=>x.m+'/'+x.d
+const round=x=>Number(x.toFixed(1)).toLocaleString('ko-KR')
+const add=a=>a.reduce((p,q)=>p+q,0)
+
+const items=[['우산',x=>x.u,'c-u'],['부채',x=>x.f,'c-f']]
+const spans=[['6월',6],['7월',7],['8월',8],['9월',9],['전체',0]]
+const demo=[[100,150,180,200],[20,40,50,60]]
+const real=items.map(([n,f])=>[6,7,8,9].map(m=>{const a=all.filter(x=>x.m===m).map(f);return add(a)/a.length}))
+const trials=[25,30,40,70]
+const looks=['증가량','증가율'],clues=['비 온 날 수','최고기온']
+const months=[6,7,8,9].map(m=>{const a=all.filter(x=>x.m===m),w=a.filter(x=>x.w==='비');return {m,rain:w.length,t:add(a.map(x=>x.t))/a.length,u:add(a.map(x=>x.u))/a.length,f:add(a.map(x=>x.f))/a.length,wet:add(w.map(x=>x.u))/w.length}})
+const one=v=>v.toFixed(1)
+const facts=(head,rows)=>'<div class="facts"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const means=['6월보다 300% 늘었다','6월의 3배가 되었다','300개가 팔렸다']
+
+const ids=['line','growth','index'],names=['선그래프 읽기','증가량과 증가율','100으로 맞추기'],steps=['03 · 6-1 ~ 6-5','03 · 6-6 ①','03 · 6-6 ②③']
+let k=0,s
+const fresh=()=>({span:1,day:-1,kind:0,got:0,bad:false, ga:0,gbad:-1,try:-1, base:false,real:false,ia:0,ibad:-1})
+const btn=(act,html,on)=>'<button data-act="'+act+'" aria-pressed="'+!!on+'">'+html+'</button>'
+const line=(name,html)=>'<div class="picks"><b>'+name+'</b>'+html+'</div>'
+const todo=(a,b)=>'<div class="todo"><b>'+a+'</b>'+b+'</div>'
+const nice=m=>{for(let p=1;;p*=10)for(const q of [1,2,5])if(m/(p*q)<=5)return p*q}
+const legend='<span class="key c-u">우산</span><span class="key c-f">부채</span>'
+const grid=(top,gap)=>Array.from({length:top/gap+1},(_,i)=>'<i style="bottom:'+i*gap/top*100+'%"><span>'+i*gap+'</span></i>').join('')
+const path=(v,top,cls,x=i=>i/(v.length-1)*100)=>'<polyline class="'+cls+'" points="'+v.map((y,i)=>x(i)+','+(100-y/top*100)).join(' ')+'"/>'
+const mx=i=>7+i/3*93 // months start clear of the axis numbers
+const svg=html=>'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+html+'</svg>'
+const shown=()=>spans[s.span][1]?all.filter(x=>x.m===spans[s.span][1]):all
+const rain=x=>x.r===null?'강수량 미확인':'강수량 '+x.r+'mm'
+
+const views=[
+()=>{
+ const data=shown(),x=all[s.day],now=spans[s.span],top=20*Math.ceil(Math.max(...data.flatMap(d=>[d.u,d.f]))/20),n=data.length
+ const where=now[1]?now[0]+'에':'넉 달 동안'
+ const guide=s.got===0?['1단계',where+' 우산이 가장 많이 팔린 날을 찾으세요. 초록색 선에서 가장 높은 점을 누르면 됩니다.']
+  :s.got===1?['2단계','이번에는 부채입니다. '+where+' 부채가 가장 많이 팔린 날을 찾아 주황색 선의 점을 누르세요.']
+  :s.got===2?now[1]?['3단계','기간에서 ‘전체’를 누르세요. 넉 달의 변화를 한눈에 볼 수 있습니다.']:['3단계','넉 달 중 우산이 가장 많이 팔린 날을 찾으세요. 초록색 선에서 가장 높은 점을 누르면 됩니다.']
+  :['완료','6월 16일은 비가 온 날이고 우산이 82개 팔렸습니다. 선그래프만으로는 왜 늘었는지 알 수 없습니다. 그래프 아래 표에서 비가 똑같이 온 날과 비교해 보세요.']
+ if(s.bad)guide[0]='다시 고르기'
+ const ticks=now[1]?[1,5,10,15,20,25,30].filter(d=>d<=n).map(d=>[(d-1)/(n-1),d+'일']):[6,7,8,9].map(m=>[all.findIndex(d=>d.m===m)/(n-1),m+'월'])
+ const cur=data.indexOf(x)
+ $('q').textContent='우산과 부채는 언제 갑자기 많이 팔렸을까?'
+ $('work').innerHTML=todo(...guide)+line('기간',spans.map((p,i)=>btn('p'+i,p[0],s.span===i)).join(''))+'<figure class="chart"><figcaption>날짜별 하루 판매량'+legend+'<small>세로축: 판매량(개)</small></figcaption><div class="plot trend'+(now[1]?'':' long')+'">'+grid(top,20)+svg(items.map(t=>path(data.map(t[1]),top,t[2])).join(''))+(cur>=0?'<s style="left:'+cur/(n-1)*100+'%"></s>':'')+items.map((t,j)=>data.map((d,i)=>'<button class="pt '+t[2]+'" data-act="d'+j+'-'+all.indexOf(d)+'"'+((cur<0?i:i-cur)||(cur>=0&&j!==s.kind)?' tabindex="-1"':'')+' aria-pressed="'+(cur===i&&s.kind===j)+'" aria-label="'+d.m+'월 '+d.d+'일 '+t[0]+' '+t[1](d)+'개" style="left:'+i/(n-1)*100+'%;bottom:'+t[1](d)/top*100+'%"></button>').join('')).join('')+'<div class="tip" hidden></div></div><div class="ticks">'+ticks.map(t=>'<span style="left:'+t[0]*100+'%">'+t[1]+'</span>').join('')+'</div></figure><div class="dayinfo" aria-live="polite">'+(cur>=0?'<b>'+x.m+'월 '+x.d+'일</b><span>'+x.w+'</span><span>'+rain(x)+'</span><span>최고 '+x.t+'℃</span><span>'+x.y+'요일</span><span><b>우산 '+x.u+'개</b></span><span><b>부채 '+x.f+'개</b></span>':'점을 누르면 그날의 날씨와 판매량이 여기에 나옵니다.')+'</div>'+(s.got===3?'<h2 class="sub">비가 똑같이 16mm 온 날</h2>'+facts(['날짜','요일','우산'],all.filter(d=>d.r===16).map(d=>[d.m+'월 '+d.d+'일',d.y+'요일',d.u+'개'])):'')
+ $('code').textContent='import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\n\n# 날짜형으로 바꾸고 날짜순으로 정렬\ndf["날짜"] = pd.to_datetime("2024년 " + df["날짜"], format="%Y년 %m월 %d일")\ndf = df.sort_values("날짜")\n'+(now[1]?'\n# '+now[0]+'만 선택\ndf = df[df["날짜"].dt.month == '+now[1]+']\n':'')+'\n# 우산이 가장 많이 팔린 날\nprint(df[df["우산판매량"] == df["우산판매량"].max()])\n\nplt.figure(figsize=(10, 5))\nplt.plot(df["날짜"], df["우산판매량"], label="우산")\nplt.plot(df["날짜"], df["부채판매량"], label="부채")\nplt.title("날짜별 하루 판매량")\nplt.xlabel("날짜")\nplt.ylabel("판매량(개)")\nplt.ylim(bottom=0)\nplt.legend()\nplt.show()'
+ if(s.bad&&x){
+  const t=items[s.got===1?1:0]
+  return ['다시 생각해 보기',s.kind!==(s.got===1?1:0)?'지금 누른 점은 '+items[s.kind][0]+' 선에 있습니다. '+t[0]+' 선은 '+(s.got===1?'주황색':'초록색')+'이에요.':x.m+'월 '+x.d+'일에는 '+t[0]+' '+t[1](x)+'개가 팔렸습니다. 더 높은 점이 있습니다.','점 위에 마우스를 올리면 그날의 판매량을 미리 볼 수 있어요.']
+ }
+ if(s.got===3)return ['생각해 보기','비의 양은 같은데 6월 16일에만 82개가 팔렸습니다. 표를 보면 요일이 다르네요.','단체 주문이나 근처 행사가 있었는지도 알아보려면 어떤 기록을 찾아야 할까요?<details class="eg"><summary>예시 답 보기</summary>주문 기록: 한 사람이 한꺼번에 많이 샀는지<br>행사 일정: 근처에서 축제나 경기가 열렸는지<br>할인 기록: 그날 우산을 싸게 팔았는지</details>']
+ if(s.got===0)return ['살펴보기','선그래프는 날짜 순서대로 점을 이어 변화를 보여 줍니다.','선이 갑자기 솟은 날에는 어떤 일이 있었을까요?']
+ if(s.got===1){const a=data.filter(d=>d.u===Math.max(...data.map(d=>d.u)));return ['맞아요',a.map(d=>d.m+'월 '+d.d+'일').join(', ')+'에 '+a[0].u+'개로 가장 많이 팔렸습니다.',(a.every(d=>d.w==='비')?(a.length>1?'모두 비가 온 날입니다. ':'비가 온 날입니다. '):'')+'부채도 같은 날에 많이 팔렸을까요?']}
+ const b=data.filter(d=>d.f===Math.max(...data.map(d=>d.f)))
+ return now[1]?['맞아요',b.map(d=>d.m+'월 '+d.d+'일('+d.w+', '+d.t+'℃)').join(', ')+'에 부채가 '+b[0].f+'개로 가장 많이 팔렸습니다.','우산과 부채가 많이 팔린 날의 날씨를 비교해 보세요.']:['살펴보기','우산 선은 자주 솟았다가 내려옵니다. 부채 선은 7월과 8월에 높은 날이 많습니다.','기간을 길게 보면 한 달만 볼 때 놓친 변화를 찾을 수 있어요.']
+},
+()=>{
+ const f=s.try<0?40:trials[s.try],free=s.ga===5
+ const guide=s.ga===0?['1단계','6월에서 7월로 갈 때 더 많은 개수가 늘어난 상품을 누르세요.']
+  :s.ga===1?['2단계','이번에는 처음 개수에 비해 더 크게 늘어난 상품을 누르세요.']
+  :s.ga===2?['3단계','부채의 증가율을 우산과 같은 50%로 맞춰 보세요. 부채의 7월 판매량을 골라 누르세요.']
+  :s.ga===3?['4단계','다음 달에 우산을 몇 개 더 준비할지 정하려고 합니다. 무엇을 봐야 할까요?']
+  :s.ga===4?['5단계','우산과 부채 중 어느 쪽이 처음에 비해 더 빠르게 늘고 있는지 알고 싶습니다. 무엇을 봐야 할까요?']
+  :['완료','몇 개 늘었는지는 증가량, 처음에 비해 얼마나 늘었는지는 증가율로 봅니다. 하나만 보면 놓치는 것이 있으니 함께 확인하세요.']
+ if(s.gbad>=0||s.ga===2&&s.try>=0)guide[0]='다시 고르기'
+ const card=(n,c,a,b)=>'<div class="grow '+c+'"><h2>'+n+'</h2>'+[['6월',a,0],['7월',a,b-a]].map(([m,v,p])=>'<div class="hb"><b>'+m+'</b><span class="track"><span class="was" style="width:'+v/150*100+'%"></span>'+(p?'<span class="plus" style="width:'+p/150*100+'%"></span>':'')+'<em>'+(v+p)+'개</em></span></div>').join('')+'<p>'+(s.ga>0?'증가량 '+b+' − '+a+' = <strong>'+(b-a)+'개</strong>':'증가량 ?')+'</p><p>'+(s.ga>1?'증가율 '+(b-a)+' ÷ '+a+' × 100 = <strong>'+round((b-a)/a*100)+'%</strong>':'증가율 ?')+'</p></div>'
+ $('q').textContent='우산과 부채 중 어느 쪽이 더 많이 늘었을까?'
+ $('work').innerHTML=todo(...guide)+(s.ga<2?line('고르기',items.map((t,i)=>btn('g'+i,t[0],s.gbad===i)).join('')):s.ga===3||s.ga===4?line('고르기',looks.map((v,i)=>btn('w'+i,v,s.gbad===i)).join('')):line('부채 7월',trials.map((v,i)=>btn('t'+i,v+'개',s.try===i)).join('')))+'<div class="two even">'+card('우산','c-u',100,150)+card('부채','c-f',20,f)+'</div><div class="note">진한 부분이 7월에 늘어난 개수입니다. 두 상품의 막대는 같은 눈금으로 그렸습니다.</div>'
+ $('code').textContent='import pandas as pd\n\n# 노션 6-6의 예시 숫자\ndf = pd.DataFrame({\n    "상품": ["우산", "부채"],\n    "6월": [100, 20],\n    "7월": [150, '+f+']\n})\n\ndf["증가량"] = df["7월"] - df["6월"]\ndf["증가율"] = df["증가량"] / df["6월"] * 100\n\nprint(df)'
+ if(s.ga===3&&s.gbad>=0)return ['다시 생각해 보기','우산도 부채도 똑같이 50% 늘었지만 늘어난 개수는 50개와 10개로 다릅니다.','50%라는 숫자만으로 몇 개를 더 준비할지 알 수 있을까요?']
+ if(s.ga===4&&s.gbad>=0)return ['다시 생각해 보기','늘어난 개수만 보면 우산이 훨씬 빠르게 늘어난 것 같습니다. 하지만 둘 다 처음의 절반만큼 늘었습니다.','처음 개수에 비해 얼마나 늘었는지 알려 주는 것은 무엇일까요?']
+ if(s.gbad>=0)return ['다시 생각해 보기',s.ga?'우산은 100개에서 50개가 늘어 처음의 절반만큼 늘었습니다.':'부채는 20개에서 40개로 20개 늘었습니다.',s.ga?'부채는 처음 20개의 몇 배가 되었나요?':'우산은 몇 개 늘었는지 비교해 보세요.']
+ if(s.ga===0)return ['살펴보기','막대 끝에 적힌 6월과 7월의 개수를 비교해 보세요.','늘어난 개수를 증가량이라고 합니다.']
+ if(s.ga===1)return ['맞아요','우산은 50개, 부채는 20개 늘어 증가량은 우산이 더 큽니다.','그런데 부채는 처음에 20개뿐이었습니다. 처음 개수에 비하면 어떨까요?']
+ if(s.ga===3)return ['맞아요','둘 다 50% 늘었지만 우산은 50개, 부채는 10개 늘었습니다.','처음 개수가 다르면 증가율이 같아도 늘어난 개수는 다릅니다.']
+ if(s.ga===4)return ['맞아요','우산은 6월보다 50개 더 팔렸습니다. 준비할 개수를 정할 때는 늘어난 개수가 필요합니다.','이번에는 처음 개수가 다른 두 상품의 빠르기를 비교해 봅시다.']
+ if(free)return ['맞아요','지금 증가율은 우산 50%, 부채 '+round((f-20)/20*100)+'%입니다. 증가량은 우산 50개, 부채 '+(f-20)+'개입니다.','부채의 7월 판매량을 바꿔 보며 증가량과 증가율을 비교해 보세요.']
+ if(s.try>=0)return ['다시 생각해 보기','20개에서 '+f+'개가 되면 '+(f-20)+'개 늘어 증가율은 '+round((f-20)/20*100)+'%입니다.',f===70?'증가량은 우산과 같은 50개지만 증가율은 훨씬 큽니다. 20개의 50%는 몇 개일까요?':'20개의 50%는 몇 개일까요?']
+ return ['맞아요','부채는 20개에서 40개로 두 배가 되어 100% 늘었습니다. 우산은 50% 늘었습니다.','증가량은 우산, 증가율은 부채가 더 큽니다. 무엇을 기준으로 보느냐에 따라 답이 달라져요.']
+},
+()=>{
+ const raw=s.real?real:demo,v=s.base?raw.map(a=>a.map(x=>x/a[0]*100)):raw,max=Math.max(...v.flat()),gap=nice(max),top=gap*Math.ceil(max/gap),show=x=>s.base?String(Math.round(x)):round(x)+'개'
+ const guide=s.ia===0?['1단계','9월에 더 많은 개수가 팔린 상품을 누르세요.']
+  :s.ia===1?!s.base?['2단계','보는 방법에서 ‘6월을 100으로’를 누르세요. 두 선이 같은 곳에서 출발합니다.']:['3단계','6월에 비해 9월에 더 크게 늘어난 상품을 누르세요.']
+  :s.ia===2?['4단계','부채의 9월 지수는 300입니다. 무슨 뜻인지 골라 누르세요.']
+  :s.ia===3?['5단계','자료에서 ‘우리 가게 기록’을 누르세요. 우리 가게는 어떻게 변했을까요?']
+  :s.ia===4?['6단계','아래 표를 보세요. 9월에 우산이 7월, 8월보다 덜 팔린 것은 무엇과 관련이 있을까요?']
+  :s.ia===5?['7단계','9월에 부채가 7월, 8월보다 덜 팔린 것은 무엇과 관련이 있을까요?']
+  :['완료','9월에는 비 온 날이 적었고 7월, 8월보다 덜 더웠습니다. 이제 버튼을 자유롭게 눌러 비교해 보세요.']
+ if(s.ibad>=0)guide[0]='다시 고르기'
+ const ask=s.ia===0||s.ia===1&&s.base,free=s.ia===6
+ $('q').textContent='처음 판매량이 다른 두 상품의 변화를 어떻게 비교할까?'
+ $('work').innerHTML=todo(...guide)+(s.ia===3||free?line('자료',btn('e0','노션 예시 숫자',!s.real)+btn('e1','우리 가게 기록',s.real)):'')+(s.ia===1||free?line('보는 방법',btn('b0','원래 개수',!s.base)+btn('b1','6월을 100으로',s.base)):'')+(ask?line('고르기',items.map((t,i)=>btn('i'+i,t[0],s.ibad===i)).join('')):s.ia===2?line('고르기',means.map((t,i)=>btn('m'+i,t,s.ibad===i)).join('')):s.ia===4||s.ia===5?line('고르기',clues.map((t,i)=>btn('c'+i,t,s.ibad===i)).join('')):'')+(s.ia>3&&s.real?facts(['우리 가게 기록',...months.map(m=>m.m+'월')],[['비 온 날 수',...months.map(m=>m.rain+'일')],['우산 하루 평균',...months.map(m=>one(m.u)+'개')],['평균 최고기온',...months.map(m=>one(m.t)+'℃')],['부채 하루 평균',...months.map(m=>one(m.f)+'개')]]):'')+'<figure class="chart"><figcaption>'+(s.real?'우리 가게 하루 평균 판매량':'노션 예시 숫자 · 월별 판매량')+(s.base?' 지수(6월 = 100)':'')+legend+'<small>세로축: '+(s.base?'지수':'판매량(개)')+'</small></figcaption><div class="plot trend months">'+grid(top,gap)+svg(v.map((a,j)=>path(a,top,items[j][2],mx)).join(''))+v.map((a,j)=>a.map((y,i)=>{const o=v[1-j][i],same=Math.abs(o-y)<1e-9;return '<span class="mk '+items[j][2]+'" style="left:'+mx(i)+'%;bottom:'+y/top*100+'%">'+(same&&j?'':'<em class="'+(y>=o?'up':'down')+'">'+show(y)+'</em>')+'</span>'}).join('')).join('')+'</div><div class="ticks">'+['6월','7월','8월','9월'].map((m,i)=>'<span style="left:'+mx(i)+'%">'+m+'</span>').join('')+'</div></figure>'
+ $('code').textContent='import pandas as pd\nimport matplotlib.pyplot as plt\n\n'+(s.real?'df = pd.read_csv("sales_clean.csv")\ndf["월"] = df["날짜"].str.split("월").str[0].astype(int)\n\n# 달마다 날수가 달라 하루 평균으로 비교\nmonthly = df.groupby("월")[["우산판매량", "부채판매량"]].mean()\n':'# 노션 6-6의 예시 숫자\nmonthly = pd.DataFrame({\n    "우산판매량": [100, 150, 180, 200],\n    "부채판매량": [20, 40, 50, 60]\n}, index=[6, 7, 8, 9])\n')+(s.base?'\n# 6월을 100으로 바꾸기\nmonthly = monthly / monthly.iloc[0] * 100\n':'')+(s.real&&s.ia>3?'\n# 달마다 비 온 날 수와 평균 최고기온\nweather = pd.DataFrame({\n    "비 온 날 수": (df["날씨"] == "비").groupby(df["월"]).sum(),\n    "평균 최고기온": df.groupby("월")["최고기온"].mean()\n})\nprint(weather.round(1))\n\n':'')+'print(monthly.round(1))\n\nplt.figure(figsize=(8, 5))\nfor name in monthly.columns:\n    plt.plot(monthly.index, monthly[name], marker="o", label=name)\nplt.xticks(monthly.index, ["6월", "7월", "8월", "9월"])\nplt.title("'+(s.base?'6월을 100으로 놓은 판매량 지수':s.real?'월별 하루 평균 판매량':'월별 판매량')+'")\nplt.ylabel("'+(s.base?'지수':'판매량(개)')+'")\nplt.ylim(bottom=0)\nplt.legend()\nplt.show()'
+ const [jn,jl,ag,sp]=months
+ if(s.ibad>=0&&s.ia===4)return ['다시 생각해 보기','6월과 9월은 평균 최고기온이 '+one(sp.t)+'℃로 같은데 우산은 '+one(jn.u)+'개와 '+one(sp.u)+'개로 다릅니다.','표에서 6월과 9월에 서로 다른 것은 무엇인가요?']
+ if(s.ibad>=0&&s.ia===5)return ['다시 생각해 보기','9월에는 비 온 날이 가장 적은데도 부채가 7월, 8월보다 덜 팔렸습니다.','표에서 7월, 8월보다 9월에 내려간 다른 값을 찾아보세요.']
+ if(s.ibad>=0)return ['다시 생각해 보기',s.ia===0?'9월에 부채는 60개, 우산은 200개 팔렸습니다.':s.ia===1?'9월 지수는 우산 200, 부채 300입니다. 지수가 클수록 6월에 비해 크게 늘었습니다.':s.ibad?'부채는 9월에 60개 팔렸습니다. 300은 개수가 아니라 6월을 100으로 놓은 값입니다.':'지수 100이 출발점입니다. 300은 100에서 200만큼 늘어난 값이에요.',s.ia===2?'부채는 6월에 20개, 9월에 60개 팔렸습니다.':'그래프 오른쪽 끝의 숫자를 비교해 보세요.']
+ if(s.ia===0)return ['살펴보기','지수를 쉽게 익히려고 만든 노션 6-6의 예시 숫자입니다. 우리 가게 기록은 뒤에서 살펴봅니다.','그래프 오른쪽 끝의 숫자를 비교해 보세요.']
+ if(s.ia===1)return s.base?['살펴보기','6월 판매량을 100으로 놓고 나머지 달을 다시 계산했습니다.','지수 = 그달 판매량 ÷ 6월 판매량 × 100']:['맞아요','9월에는 우산이 200개, 부채가 60개로 우산이 더 많이 팔렸습니다.','하지만 처음부터 우산이 많았습니다. 출발점을 같게 하면 어떻게 보일까요?']
+ if(s.ia===2)return ['맞아요','6월에 비해서는 부채가 더 크게 늘었습니다. 우산 지수는 200, 부채 지수는 300입니다.','개수로는 우산이, 지수로는 부채가 앞섭니다.']
+ if(s.ia===3)return ['맞아요','지수 300은 6월의 3배, 즉 6월보다 200% 늘었다는 뜻입니다.','이제 예시 숫자 대신 우리 가게 기록에 같은 방법을 써 봅시다. 달마다 날수가 달라 하루 평균으로 비교합니다.']
+ if(s.ia===4)return ['살펴보기','9월 지수는 우산 '+Math.round(real[0][3]/real[0][0]*100)+', 부채 '+Math.round(real[1][3]/real[1][0]*100)+'입니다. 100보다 작으면 6월보다 줄고, 크면 늘었다는 뜻입니다.','그런데 7월, 8월과 비교하면 9월에는 둘 다 덜 팔렸습니다.']
+ if(s.ia===5)return ['맞아요','비 온 날이 7월과 8월에는 '+jl.rain+'일씩, 9월에는 '+sp.rain+'일이었습니다.','비 온 날만 모으면 9월에도 우산이 하루 평균 '+one(sp.wet)+'개 팔려 7월('+one(jl.wet)+'개), 8월('+one(ag.wet)+'개)과 크게 다르지 않습니다.']
+ return ['맞아요','평균 최고기온이 7월 '+one(jl.t)+'℃, 8월 '+one(ag.t)+'℃에서 9월 '+one(sp.t)+'℃로 내려갔습니다.','날씨와 판매량이 함께 변했다는 뜻이지, 날씨만이 원인이라고 확정할 수는 없습니다. 할인이나 행사 기록도 있으면 더 정확히 알 수 있어요.']
+}]
+
+function render(){
+ $('step').textContent=steps[k]
+ $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+ $('reveal').hidden=true
+ const [title,txt,note]=views[k]()
+ $('answer').innerHTML='<b>'+title+'</b>'+txt+'<span>'+note+'</span>'
+ $('source').textContent=k===0||k===2&&s.real?'2024년 6~9월 · 수업용 모의 데이터 120일분':'노션 6-6의 예시 숫자'
+ $('copy').textContent='전체 코드 복사'
+}
+// the point closest to the pointer, so small points are easy to hit
+function near(e,reach){
+ let best=reach,hit=null
+ $('work').querySelectorAll('.pt').forEach(p=>{const r=p.getBoundingClientRect(),z=Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY);if(z<best){best=z;hit=p}})
+ return hit
+}
+function pickDay(j,i){
+ const data=shown(),want=s.got===1?1:0,f=items[want][1],x=all[i]
+ s.kind=j;s.day=i
+ if(s.got===3||s.got===2&&s.span<4){s.bad=false;return}
+ s.bad=!(j===want&&f(x)===Math.max(...data.map(f)))
+ if(!s.bad)s.got++
+}
+$('work').onclick=e=>{
+ let b=e.target.closest('button')
+ if(k===0&&e.target.closest('.plot')&&e.clientX)b=near(e,36)
+ if(!b)return
+ const act=b.dataset.act,kind=act[0],n=parseInt(act.slice(1))
+ if(k===0){if(kind==='p'){s.span=n;s.day=-1;s.bad=false}else pickDay(n,+act.split('-')[1])}
+ else if(k===1){
+  if(kind==='t'){s.try=n;if(s.ga===2&&trials[n]===30)s.ga=3}
+  else if(kind==='w'){if(n===s.ga-3){s.ga++;s.gbad=-1}else s.gbad=n}
+  else if(n===s.ga){s.ga++;s.gbad=-1}else s.gbad=n
+ }else{
+  if(kind==='e'){s.real=!!n;s.ibad=-1;if(n&&s.ia===3)s.ia=4}
+  else if(kind==='b'){s.base=!!n;s.ibad=-1}
+  else if(n===(kind==='m'?1:kind==='c'?s.ia-4:s.ia)){s.ia++;s.ibad=-1}else s.ibad=n
+ }
+ render()
+ $('work').querySelector('[data-act="'+act+'"]')?.focus({preventScroll:true})
+}
+$('work').onkeydown=e=>{
+ const p=e.target.closest('.pt'),step={ArrowLeft:-1,ArrowRight:1}[e.key];if(!p||!step)return
+ const [j,i]=p.dataset.act.slice(1).split('-').map(Number),to=$('work').querySelector('[data-act="d'+j+'-'+(i+step)+'"]')
+ if(to){e.preventDefault();to.focus()}
+}
+$('work').onpointermove=e=>{
+ const tip=$('work').querySelector('.tip');if(!tip)return
+ const p=e.target.closest('.plot')&&near(e,36);tip.hidden=!p;if(!p)return
+ const x=all[+p.dataset.act.split('-')[1]],at=parseFloat(p.style.left)
+ tip.textContent=day(x)+' '+x.w+' · 우산 '+x.u+'개 · 부채 '+x.f+'개';tip.style.left=at+'%';tip.style.transform='translateX(-'+at+'%)'
+}
+$('reset').onclick=()=>{s=fresh();render()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='복사 완료'}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='선택 완료 · Ctrl/Cmd+C'}}
+$('tabs').innerHTML=names.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join('')
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=ids[+b.dataset.i]}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'축소':'확대'
+function route(){k=Math.max(0,ids.indexOf(location.hash.slice(1)));if(!s)s=fresh();$('py').open=false;render();window.scrollTo(0,0)}
+window.onhashchange=route;route()
+</script></html>
