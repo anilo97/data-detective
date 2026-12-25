@@ -1,0 +1,402 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>산점도 · DATA LAB</title>
+<!--
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face{font-family:"Pretendard";font-weight:100 900;font-display:swap;src:url(../assets/PretendardVariable.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;color:#172e42;background:#f5f8f9;font:16px/1.55 "Pretendard",system-ui,"Noto Sans CJK KR",sans-serif;word-break:keep-all;--t:#00776d;--o:#b74618;--b:#dbe4e8;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:12px 16px}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:8px}
+header b,.tag{font-size:14px;letter-spacing:1.4px;font-weight:800;color:var(--t)}
+header b{border-left:5px solid;padding-left:9px}
+.push{margin-left:auto}
+a{color:var(--t);text-decoration:none}
+button,a.btn{font:inherit;font-size:14px;color:inherit;border:1px solid #cbd9df;background:white;border-radius:8px;padding:5px 11px;cursor:pointer;font-weight:600}
+button:hover,a.btn:hover{background:#e7f6f4}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef9a53;outline-offset:2px}
+h1{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.05em;line-height:1.4;margin:6px 0 10px}
+small,.note,footer{color:#526879;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;background:#e4ecef;padding:4px;border-radius:11px;margin:12px 0}
+nav button{background:transparent;border:0;padding:7px 4px;white-space:nowrap}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#18344a;color:white}
+#reveal{background:var(--t);color:white;border-color:var(--t)}
+section{border:1px solid var(--b);background:white;padding:12px 15px;border-radius:14px;box-shadow:0 4px 18px #18344a06}
+.note{margin-top:8px}
+.hint{background:#e1f3ef;color:#10564f;border-radius:10px;margin-top:9px;padding:10px 14px}
+.hint b{margin-right:10px}.hint span{display:block;font-size:14px;margin-top:3px}
+details{background:white;border-radius:9px;margin-top:8px;border:1px solid var(--b);padding:7px 12px}
+summary{font-weight:700;cursor:pointer;font-size:14px}
+pre{padding:12px 14px;margin:8px 0;overflow:auto;background:#132f42;color:white;border-radius:8px;font-size:14px;line-height:1.5}
+footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+[hidden]{display:none!important}
+.picks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.picks b{font-size:14px;color:#425c6d;min-width:62px}
+.picks button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:white}
+.todo{background:#fff1e6;border-radius:9px;padding:7px 13px;margin-bottom:8px;font-weight:650}.todo b{color:var(--o);margin-right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#e3f6f1;color:#00594f;border-radius:8px;padding:3px 10px;font-weight:700;text-align:center;line-height:1.3}
+.chips small{display:block;font-weight:500;color:#426b68}
+.dayinfo{display:flex;flex-wrap:wrap;gap:4px 14px;background:#f2f6f8;border-radius:9px;padding:7px 13px;margin:9px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:9px}
+th,td{padding:4px 3px;text-align:center;border-bottom:1px solid #e5eaed}
+th{background:#f2f6f8;font-size:14px;color:#526879}
+.choose td:nth-child(n+3){padding:3px}.choose button{width:100%;padding:3px 2px}
+.choose button[aria-pressed=true]{background:#18344a;color:white}
+.best{color:var(--t)!important;font-weight:800}
+.blank{border:1px dashed #b9cbd3;border-radius:11px;padding:60px 14px;text-align:center;color:#526879;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:4px}
+.chart{margin:0;min-width:0}
+figcaption{font-weight:700}figcaption small{font-weight:500;margin-left:9px}
+.plot{position:relative;height:230px;margin:34px 0 0 46px;border-bottom:1px solid #8fa3af}
+.plot>i,.plot>u{position:absolute;left:0;right:0;border-top:1px solid #e5eaed;font-style:normal;text-decoration:none}
+.plot>i:first-child{border-color:transparent}
+.plot>i span{position:absolute;right:100%;margin-right:7px;top:-11px;font-size:14px;color:#526879}
+.plot>i.off{border-color:transparent}
+.plot>u{border-top:2.5px dashed #18344a;pointer-events:none;z-index:2}
+.plot>u span{position:absolute;left:56%;bottom:1px;font-size:14px;font-weight:700;color:#18344a;background:#ffffffd9;padding:0 4px;border-radius:4px}
+.bars,.names{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.bars{position:absolute;inset:0}
+.bars>button{position:relative;height:100%;border:0;border-radius:6px 6px 0 0;background:transparent;padding:0}
+.bars>button:hover{background:#00776d12}
+.bar{position:absolute;bottom:0;left:50%;width:40px;margin-left:-20px;border-radius:4px 4px 0 0;background:var(--t)}
+.bars>button[aria-pressed=true]{background:#e3f6f1}
+.bars>button[aria-pressed=true] .bar{background:#18344a}
+.bar em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-weight:750;font-size:16px;white-space:nowrap;color:#18344a}
+.names{margin:6px 0 0 46px;text-align:center}.names small,.names strong{display:block;line-height:1.4}.names strong{font-size:15px;color:#425c6d}
+.swarm{position:relative;cursor:pointer}
+.dot{position:absolute;width:12px;height:12px;margin:0 0 -6px -6px;padding:0;border:1px solid white;border-radius:50%;background:var(--t)}
+.dot.hi{background:#d9682f}
+.dot:hover{background:#18344a}
+.dot[aria-pressed=true]{background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.rec{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}
+.rec.empty{display:grid;place-items:center;text-align:center;color:#526879;font-size:15px;min-height:96px}
+.rec h2{font-size:16px;margin:0}.rec h2 small{font-weight:500;margin-left:6px}
+.rec .sum{font-size:14px;color:#526879;margin:4px 0 8px}.rec .sum strong{display:block;font-size:22px;line-height:1.35;color:var(--t)}
+.rec .chips{max-height:150px;overflow:auto;padding:2px}
+.rec .chips span{min-width:44px;padding:2px 7px}
+.facts{overflow-x:auto;margin:10px 0 16px}.facts table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}.facts th,.facts td{position:static;background:none;color:#18344a;border:0;border-bottom:1px solid var(--b);padding:7px 8px;text-align:right;white-space:nowrap;font-weight:500}.facts thead th{color:#526879;font-weight:650}.facts th:first-child{text-align:left;font-weight:650}
+.sub{font-size:16px;margin:14px 0 0}.eg{margin:8px 0 0;padding:0;border:0;background:none;color:#18344a;font-size:15px;line-height:1.7}.eg summary{cursor:pointer;font-weight:700;padding:4px 0}
+.even{grid-template-columns:1fr 1fr}
+.c-u{--c:#00776d}.c-f{--c:#d9682f}
+.key{display:inline-flex;vertical-align:bottom;align-items:center;margin-left:14px;font-size:14px;font-weight:650}.key:before{content:"";width:18px;height:3px;border-radius:2px;background:var(--c);margin-right:6px}
+.trend{margin-right:14px}.months{margin:44px 34px 0 60px;height:220px}
+.trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trend polyline{fill:none;stroke:var(--c);stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.trend s{position:absolute;top:0;bottom:0;border-left:1px solid #8fa3af}
+.pt,.mk{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;padding:0;border:1px solid white;border-radius:50%;background:var(--c)}
+.long .pt{width:6px;height:6px;margin:0 0 -3px -3px;border:0}
+.pt:hover{background:var(--c)}
+.pt[aria-pressed=true]{width:14px;height:14px;margin:0 0 -7px -7px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.trend{cursor:pointer}.months{cursor:default}
+.tip{position:absolute;bottom:calc(100% + 4px);background:#18344a;color:white;border-radius:7px;padding:3px 9px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:4}
+.ticks{position:relative;height:26px;margin:5px 14px 0 46px}.ticks span{position:absolute;transform:translateX(-50%);font-size:14px;color:#526879;white-space:nowrap}
+.months+.ticks{margin:16px 34px 0 60px}.months+.ticks span{font-weight:700;color:#18344a}
+.mk em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:15px;font-weight:750;color:#18344a;white-space:nowrap}.mk .up{bottom:11px}.mk .down{top:9px}
+.grow{border:1px solid var(--b);border-radius:11px;padding:10px 13px;min-width:0}.grow h2{font-size:16px;margin:0 0 6px}
+.hb{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px}.track{display:flex;align-items:center;flex:1;min-width:0;padding-right:58px}
+.was,.plus{height:24px;flex:none}.was{background:var(--c);opacity:.38}.plus{background:var(--c);border-radius:0 4px 4px 0}
+.track em{font-style:normal;font-weight:750;font-size:16px;margin-left:7px;white-space:nowrap}
+.grow p{margin:6px 0 0;color:#526879;font-size:15px}.grow p strong{color:#18344a;font-size:18px;margin-left:3px}
+nav{grid-template-columns:1fr 1fr}
+.c-r{--c:#2f6fa8}.c-d{--c:#b87a12}
+.hist,.boxes{margin:34px 14px 0 46px;height:270px}.boxes{margin-top:14px;height:330px}
+.bin{position:absolute;top:0;bottom:0;margin:0;padding:0;border:0;background:none;border-radius:0;min-height:0}
+.bin:hover{background:#eaf1f3}.bin>span{position:absolute;left:1px;right:1px;bottom:0;background:var(--c)}
+.bin[aria-pressed=true]{background:#fdeadb;box-shadow:inset 0 0 0 2px #ef9a53}
+.bin em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:white;border-radius:4px;padding:0 3px;line-height:1.25;z-index:3;font-style:normal;font-size:14px;font-weight:700;color:#18344a;margin-bottom:2px}
+.hist>u{position:absolute;top:-8px;bottom:0;left:0;right:auto;width:0;border:0;border-left:2px dashed #b74618;text-decoration:none;pointer-events:none;z-index:2}
+.plot.hist>u span{position:absolute;left:0;right:auto;top:-24px;bottom:auto;transform:none;white-space:nowrap;font-size:14px;font-weight:700;color:#8f3410;background:none;padding:0}
+.xname{text-align:center;color:#526879;font-size:14px;margin:0 0 4px 46px}
+.grp{position:absolute;top:0;bottom:0}
+.dot{width:7px;height:7px;margin-bottom:-3px;border:0;background:#9fb0bb}.dot:hover{background:#526879}
+.dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;border:2px solid white;background:#18344a;outline:3px solid #ef9a53;z-index:3}
+.bx{position:absolute;top:0;bottom:0;left:calc(50% + 8px);width:34%;max-width:90px}
+.bx b{position:absolute;display:block;left:0;right:0;padding:0;margin:0}
+.bx .wh{left:50%;right:auto;width:0;border-left:2px solid #526879}.bx .cap{left:28%;right:28%;height:2px;margin-bottom:-1px;background:#526879}
+.bx .body{background:color-mix(in srgb,var(--c) 28%,white);border:2px solid var(--c);border-radius:3px}
+.bx .med{height:4px;margin-bottom:-2px;background:#18344a}
+.out{left:50%;width:12px;height:12px;margin:0 0 -6px -6px;background:#d9682f;border:1px solid white}.boxes.c-f .out{background:#18344a}
+.col{position:absolute;inset:0;margin:0;padding:0;border:0;background:none;border-radius:8px;z-index:4;min-height:0}.col:hover{background:#00776d14}.col[aria-pressed=true]{background:none;box-shadow:inset 0 0 0 2px #ef9a53}
+.names{display:flex;margin:7px 14px 0 46px}.names span{flex:1;text-align:center;color:#526879;font-size:14px}.names b{color:#18344a;margin-right:5px;font-size:15px}
+.dayinfo .eg{flex-basis:100%;margin-top:2px}
+nav{grid-template-columns:repeat(3,1fr)}
+.pie{display:flex;justify-content:center;padding:6px 0}.pie svg{width:min(270px,80vw);display:block}
+.pie path{fill:var(--c);stroke:white;stroke-width:2}.pie .tap{cursor:pointer}.pie .tap:hover{filter:brightness(1.12)}
+.pie text{fill:white;font-size:15px;font-weight:750;text-anchor:middle;pointer-events:none}.pie .thin text{font-size:12px}
+.stack{display:grid;gap:10px;margin-top:10px}.stack .hb b{width:76px;flex:none}.stack .track{padding-right:88px}.stack .plus{border-radius:0 4px 4px 0;min-width:2px}
+.facts mark{background:#fdeadb;color:#8f3410;padding:1px 4px;border-radius:4px}
+.hot{border:2px solid #ef9a53;background:#fffaf5}
+.dayrow{display:grid;grid-template-columns:62px minmax(0,1fr) 150px;gap:10px;align-items:center;margin:12px 0;font-size:15px}.dayrow>span{color:#526879}
+.full{display:flex;height:34px;gap:2px}.full i{background:var(--c);border-radius:3px}
+.unit{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}.unit i{aspect-ratio:1;background:var(--c);border-radius:2px}
+.piles{height:270px;margin:14px 14px 0 52px}.piles+.names{margin-left:52px}
+.pile{position:absolute;top:0;bottom:0;width:min(120px,26%);transform:translateX(-50%)}
+.pile span{position:absolute;left:0;right:0;bottom:0;background:var(--c);color:white;font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;border-top:2px solid white;white-space:nowrap}
+.boxes .bx .avg{bottom:0;background:color-mix(in srgb,var(--c) 45%,white);border-radius:4px 4px 0 0}
+.avg em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:16px;font-weight:750;color:#18344a;white-space:nowrap;margin-bottom:3px}
+.boxes.c-f .dot{background:#8b9da9;width:9px;height:9px;margin-bottom:-4px}.boxes.c-f .dot[aria-pressed=true]{width:12px;height:12px;margin-bottom:-6px;background:#18344a}
+.four{display:grid;grid-template-columns:54px 1fr 1fr;gap:9px;align-items:center;margin:12px 0}.four>b{text-align:center;font-size:15px}
+.four button{padding:13px 6px;display:grid;gap:2px;justify-items:center;border-radius:10px;border-width:2px}.four button:hover{background:#f2f6f8}.four button[aria-pressed=true]{background:#eaf1f3;color:#18344a;border-color:#18344a}
+.four .ring,.four .ring[aria-pressed=true]{border-color:#ef9a53;background:#fffaf5}.four button:disabled{opacity:.35;cursor:default}.four strong{font-size:22px}.four small{font-size:14px;color:#526879;font-weight:600}
+.hots tbody tr:nth-child(-n+2)>*{background:#fdeadb}
+nav{grid-template-columns:repeat(2,1fr)!important}
+.sc{height:310px;margin:4px 14px 0 46px;border-left:1px solid #8fa3af}
+.sc>s{position:absolute;top:0;bottom:0;border-left:1px solid #edf1f3}
+.sc .pt{width:11px;height:11px;margin:0 0 -5.5px -5.5px;opacity:.8}.sc .pt.big{width:15px;height:15px;margin:0 0 -7.5px -7.5px;opacity:1}
+.sc .pt[aria-pressed=true]{width:15px;height:15px;margin:0 0 -7.5px -7.5px;opacity:1}
+.sc .pt.off{background:#c6d0d6;opacity:.45;cursor:default}
+.spot{position:absolute;width:30px;height:30px;margin:0 0 -15px -15px;padding:0;border:2px dashed #b74618;border-radius:50%;background:#fff;color:#8f3410;font-size:15px;font-weight:800;z-index:2}.spot:hover{background:#fdeadb}.spot[aria-pressed=true]{background:#e5eaed;border-color:#8fa3af;color:#526879}
+.gx,.gy{position:absolute;left:0;bottom:0;pointer-events:none}.gx{border-left:2px dashed #ef9a53;margin-left:-1px}.gy{border-top:2px dashed #ef9a53;margin-bottom:-1px}
+.ylab,.xlab{font-size:14px;color:#425c6d;font-weight:650}.ylab{margin:6px 0 10px}.xlab{text-align:center;margin-left:46px}
+.xt{position:relative;height:23px;margin:4px 14px 0 46px;font-size:14px;color:#526879}.xt span{position:absolute;transform:translateX(-50%)}
+.dayinfo hr{flex-basis:100%;border:0;border-top:1px solid #dbe4e8;margin:2px 0}.days{margin-top:4px}
+@media(max-width:650px){
+main{padding:8px}section{padding:8px 6px}nav button{letter-spacing:-.06em}
+header{flex-wrap:nowrap}header b,header .btn,header button{white-space:nowrap;flex:none}header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.picks button{padding:5px 8px}.picks b{min-width:50px}
+.two{grid-template-columns:minmax(0,1fr)}.plot>u span{left:auto;right:0;bottom:auto;top:-128px}footer .push{margin-left:0}
+.facts table{font-size:14px}.facts th,.facts td{padding:7px 4px}
+.even{grid-template-columns:minmax(0,1fr)!important;gap:8px}.key{margin-left:9px}figcaption small{display:block;margin-left:0}.ticks{margin-left:46px}
+.pt{width:8px;height:8px;margin:0 0 -4px -4px}.long .pt{width:4px;height:4px;margin:0 0 -2px -2px}
+.boxes,.hist{margin-left:34px;margin-right:4px}.hist+.ticks,.names,.xname{margin-left:34px;margin-right:4px}.bin em{font-size:14px;letter-spacing:-.06em;padding:0}
+.stack+.facts th,.stack+.facts td{white-space:normal}
+.dayrow{grid-template-columns:minmax(0,1fr);gap:4px}.stack .hb b{width:66px}
+.piles{margin-left:40px;margin-right:4px}.piles+.names{margin-left:40px}.pile span{font-size:14px;letter-spacing:-.04em}.four{grid-template-columns:38px 1fr 1fr;gap:6px}
+.sc{height:270px}.sc,.xt{margin-left:30px;margin-right:8px}.sc .pt{width:9px;height:9px;margin:0 0 -4.5px -4.5px}
+}
+</style>
+<main><header><b>DATA LAB</b><small>04 · 데이터의 관계와 의미 발견</small><a class="btn push" id="home" href="../index.html">목록</a><button id="fs">확대</button></header>
+<nav id="tabs" aria-label="학습 주제"></nav>
+<div class="row"><span class="tag" id="step"></span><button class="push" id="reset">초기화</button><button id="reveal"></button></div>
+<h1 id="q"></h1>
+<section id="work"></section>
+<div class="hint" id="answer" aria-live="polite"></div>
+<details id="py"><summary>Python 코드 보기</summary><pre id="code"></pre><div class="row"><button id="copy">전체 코드 복사</button><small>Colab에서는 한글 글꼴 설정 셀을 먼저 실행하세요.</small></div></details>
+<footer>DATA DETECTIVE · LAB-04-01 <span class="push" id="source"></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const weather=['맑음','흐림','비']
+// [월, 일, 날씨 번호, 최고기온, 강수량(null은 미확인), 요일, 우산, 부채]
+const all=[[6,1,0,26,0,"토",0,0],[6,2,1,26,0,"일",6,26],[6,3,1,24,0,"월",5,16],[6,4,2,28,15,"화",69,12],[6,5,2,16,2,"수",23,0],[6,6,1,27,0,"목",1,17],[6,7,0,29,0,"금",0,24],[6,8,1,25,0,"토",7,16],[6,9,2,23,1,"일",19,4],[6,10,2,24,10,"월",51,1],[6,11,0,26,0,"화",6,11],[6,12,0,25,0,"수",0,14],[6,13,2,22,13,"목",58,0],[6,14,0,28,0,"금",0,21],[6,15,1,26,0,"토",13,31],[6,16,2,25,16,"일",82,17],[6,17,2,25,5,"월",25,4],[6,18,0,26,0,"화",12,15],[6,19,0,28,0,"수",7,17],[6,20,0,22,0,"목",7,9],[6,21,0,25,0,"금",9,13],[6,22,0,33,0,"토",9,42],[6,23,2,27,6,"일",40,12],[6,24,0,30,0,"월",8,21],[6,25,2,31,9,"화",43,24],[6,26,0,32,0,"수",6,41],[6,27,2,24,11,"목",52,0],[6,28,1,34,0,"금",3,37],[6,29,2,25,6,"토",25,15],[6,30,0,28,0,"일",9,36],[7,1,0,25,0,"월",3,18],[7,2,2,24,5,"화",31,7],[7,3,0,34,0,"수",10,48],[7,4,0,28,0,"목",1,23],[7,5,2,26,14,"금",63,8],[7,6,0,32,0,"토",5,46],[7,7,2,30,7,"일",38,25],[7,8,2,27,4,"월",25,13],[7,9,0,34,0,"화",0,42],[7,10,1,29,null,"수",7,27],[7,11,2,35,16,"목",63,36],[7,12,0,26,0,"금",12,9],[7,13,2,28,10,"토",54,22],[7,14,0,30,0,"일",4,39],[7,15,0,27,0,"월",3,18],[7,16,0,33,0,"화",7,44],[7,17,2,30,10,"수",47,26],[7,18,2,22,15,"목",63,3],[7,19,2,26,6,"금",34,5],[7,20,0,25,0,"토",6,21],[7,21,0,32,0,"일",3,43],[7,22,2,29,16,"월",53,10],[7,23,0,33,0,"화",4,42],[7,24,0,32,0,"수",4,39],[7,25,2,28,14,"목",57,14],[7,26,0,32,0,"금",4,38],[7,27,2,29,14,"토",59,23],[7,28,2,29,5,"일",38,21],[7,29,0,28,0,"월",3,19],[7,30,0,27,0,"화",6,32],[7,31,0,37,0,"수",1,44],[8,1,0,36,0,"목",6,46],[8,2,0,31,0,"금",0,33],[8,3,1,32,0,"토",12,44],[8,4,2,26,10,"일",46,14],[8,5,2,36,9,"월",42,32],[8,6,0,30,0,"화",4,34],[8,7,0,28,0,"수",1,32],[8,8,2,29,7,"목",41,13],[8,9,2,28,7,"금",40,14],[8,10,1,31,0,"토",7,34],[8,11,1,32,0,"일",4,46],[8,12,0,27,0,"월",7,22],[8,13,0,26,0,"화",0,26],[8,14,1,32,0,"수",7,33],[8,15,2,28,15,"목",64,6],[8,16,1,30,0,"금",5,35],[8,17,2,29,3,"토",33,30],[8,18,0,29,0,"일",13,34],[8,19,2,31,3,"월",29,27],[8,20,2,27,5,"화",34,9],[8,21,2,30,6,"수",39,23],[8,22,1,33,0,"목",0,38],[8,23,0,28,0,"금",0,23],[8,24,2,23,17,"토",73,14],[8,25,0,29,0,"일",3,28],[8,26,1,31,0,"월",3,42],[8,27,2,27,17,"화",71,10],[8,28,0,29,0,"수",4,27],[8,29,2,27,16,"목",66,6],[8,30,0,35,0,"금",0,41],[8,31,2,29,13,"토",60,29],[9,1,0,30,0,"일",7,33],[9,2,0,29,0,"월",2,23],[9,3,0,31,0,"화",2,33],[9,4,0,30,0,"수",5,32],[9,5,2,22,12,"목",52,0],[9,6,2,28,2,"금",32,9],[9,7,0,28,0,"토",7,30],[9,8,0,27,0,"일",13,32],[9,9,0,27,0,"월",6,20],[9,10,0,28,0,"화",2,22],[9,11,1,29,0,"수",11,32],[9,12,0,29,0,"목",6,31],[9,13,2,27,7,"금",37,10],[9,14,2,26,8,"토",43,18],[9,15,2,27,17,"일",71,15],[9,16,1,22,0,"월",7,11],[9,17,0,29,0,"화",1,22],[9,18,0,25,0,"수",4,17],[9,19,0,20,0,"목",4,0],[9,20,1,27,0,"금",7,17],[9,21,0,26,0,"토",8,34],[9,22,2,25,9,"일",49,7],[9,23,0,28,0,"월",5,21],[9,24,2,23,8,"화",42,7],[9,25,0,21,0,"수",8,0],[9,26,0,25,0,"목",6,19],[9,27,2,18,6,"금",35,0],[9,28,0,29,0,"토",9,30]].map(([m,d,w,t,r,y,u,f])=>({m,d,w:weather[w],t,r,y,u,f,k:'토일'.includes(y)?'주말':'평일'}))
+const week=[1,2,6,7,10,13,14,18].map(d=>all.find(x=>x.m===7&&x.d===d))
+const day=x=>x.m+'/'+x.d
+const round=x=>Number(x.toFixed(1)).toLocaleString('ko-KR')
+const add=a=>a.reduce((p,q)=>p+q,0)
+
+const five=[[20,5],[23,9],[25,15],[28,22],[30,30]]
+const spots=[[[22,28],[28,22],[28,12]],[[30,30],[30,15],[23,30]]],right=[1,0]
+const reads=['25℃인 날에 부채가 15개 팔렸다','15℃인 날에 부채가 25개 팔렸다','부채가 25일 동안 15개 팔렸다'],whats=['하루','부채 한 개','손님 한 명']
+const ways=['위로 올라간다','아래로 내려간다','높이가 거의 같다'],sky2=['비 온 날','비 안 온 날'],plans=['10~30개 사이','꼭 21개','가장 더운 날처럼 44개쯤']
+const wet=x=>x.w==='비',avg=(a,f)=>add(a.map(f))/a.length
+const t28=all.filter(x=>x.t===28),like=all.filter(x=>x.t===29&&wet(x))
+
+const ids=['dots','read'],names=['점 찍어 보기','산점도 읽기'],steps=['04 · 2-1, 2-2','04 · 2-3, 2-4']
+let k=0,s
+const fresh=()=>({a:0,abad:-1,one:-1, b:0,bbad:-1,sky:false,day:-1})
+const btn=(act,html,on)=>'<button data-act="'+act+'" aria-pressed="'+!!on+'">'+html+'</button>'
+const line=(name,html)=>'<div class="picks"><b>'+name+'</b>'+html+'</div>'
+const picks=(kind,list,bad)=>line('고르기',list.map((t,i)=>btn(kind+i,t,bad===i)).join(''))
+const todo=(a,b)=>'<div class="todo"><b>'+a+'</b>'+b+'</div>'
+const one=v=>v.toFixed(1)
+const rain=x=>x.r===null?'강수량 미확인':'강수량 '+x.r+'mm'
+const facts=(head,rows)=>'<div class="facts"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'
+// scatter frame: x from x0 to x1, y from 0 to y1; at() gives the CSS position of one value pair
+const frame=(x0,x1,xg,y1,yg)=>{
+ const X=v=>(v-x0)/(x1-x0)*100,Y=v=>v/y1*100,xs=[]
+ for(let v=Math.ceil(x0/xg)*xg;v<=x1;v+=xg)xs.push(v)
+ return {at:(x,y)=>'left:'+X(x)+'%;bottom:'+Y(y)+'%',
+  guide:(x,y)=>'<em class="gx" style="left:'+X(x)+'%;height:'+Y(y)+'%"></em><em class="gy" style="bottom:'+Y(y)+'%;width:'+X(x)+'%"></em>',
+  draw:html=>'<div class="ylab">부채 판매량(개)</div><div class="plot sc">'+Array.from({length:y1/yg+1},(_,i)=>'<i style="bottom:'+Y(i*yg)+'%"><span>'+i*yg+'</span></i>').join('')+xs.map(v=>'<s style="left:'+X(v)+'%"></s>').join('')+html+'</div><div class="xt">'+xs.map(v=>'<span style="left:'+X(v)+'%">'+v+'</span>').join('')+'</div><div class="xlab">최고기온(℃)</div>'}
+}
+
+const views=[
+()=>{
+ const n=s.a,f=frame(18,32,2,35,5),shown=n===0?3:n===1?4:5,free=n===5
+ const guide=[
+  ['1단계','표의 4일은 28℃였고 부채가 22개 팔렸습니다. 가로축에서 28, 세로축에서 22를 찾아 만나는 자리(A, B, C)를 누르세요.'],
+  ['2단계','5일은 30℃였고 부채가 30개 팔렸습니다. 알맞은 자리를 누르세요.'],
+  ['3단계','이번에는 거꾸로 읽어 봅시다. 주황색 테두리의 점은 무엇을 뜻하나요?'],
+  ['4단계','표에는 다섯 줄이 있고, 그래프에는 점이 다섯 개 있습니다. 점 하나는 무엇의 기록인가요?'],
+  ['5단계','오른쪽으로 갈수록 기온이 높은 날입니다. 오른쪽으로 갈수록 점들은 어떻게 되나요?'],
+  ['완료','표의 한 줄이 점 하나가 되었습니다. 점을 누르면 어느 날의 기록인지 볼 수 있습니다. 다음 탭에서 120일의 점을 읽어 보세요.']][n].slice()
+ if(s.abad>=0)guide[0]='다시 고르기'
+ const hot=n===1?3:n===2?2:n===3?-1:free?s.one:-1
+ $('q').textContent='표에 적힌 하루를 그래프에 어떻게 나타낼까?'
+ $('work').innerHTML=todo(...guide)+(n===2?picks('r',reads,s.abad):n===3?picks('w',whats,s.abad):n===4?picks('u',ways,s.abad):'')+'<figure class="chart c-f">'+f.draw((hot>=0?f.guide(...five[hot]):'')+five.slice(0,shown).map((p,i)=>'<button class="pt big" data-act="o'+i+'" aria-label="'+(i+1)+'일 '+p[0]+'℃ 부채 '+p[1]+'개" aria-pressed="'+(hot===i)+'"'+(free?'':' tabindex="-1"')+' style="'+f.at(...p)+'"></button>').join('')+(n<2?spots[n].map((p,i)=>'<button class="spot" data-act="p'+i+'" aria-pressed="'+(s.abad===i)+'" style="'+f.at(...p)+'">'+'ABC'[i]+'</button>').join(''):''))+'</figure><div class="days">'+facts(['날짜','최고기온','부채 판매량','그래프의 점'],five.map((p,i)=>[(i===(n<2?n+3:hot)?'<mark>'+(i+1)+'일</mark>':(i+1)+'일'),p[0]+'℃',p[1]+'개',i<shown?'('+p[0]+', '+p[1]+')':'?']))+'</div>'
+ $('code').textContent='import matplotlib.pyplot as plt\n\n# 노션 2-2의 예시 숫자\ntemp = [20, 23, 25, 28, 30]\nfan = [5, 9, 15, 22, 30]\n\nplt.figure(figsize=(8, 5))\nplt.scatter(temp, fan, s=80)\nplt.title("최고기온과 부채 판매량")\nplt.xlabel("최고기온(℃)")\nplt.ylabel("부채 판매량(개)")\nplt.ylim(bottom=0)\nplt.grid(alpha=0.3)\nplt.show()'
+ if(s.abad>=0)return ['다시 생각해 보기',...(n<2?[ '누른 '+'ABC'[s.abad]+'는 '+spots[n][s.abad][0]+'℃인 날에 부채가 '+spots[n][s.abad][1]+'개 팔렸다는 뜻입니다.',n===0&&s.abad===0?'가로와 세로가 바뀌었습니다. 기온은 가로축에서 찾습니다.':'가로축은 기온, 세로축은 판매량입니다. 두 숫자가 모두 맞는지 확인하세요.']:n===2?[s.abad===1?'두 숫자를 바꾸어 읽었습니다.':'가로축의 숫자는 날수가 아니라 기온입니다.','점에서 점선을 따라 아래로 내려가면 기온, 왼쪽으로 가면 판매량입니다.']:n===3?['점은 다섯 개인데 팔린 부채는 모두 81개입니다. 손님 수는 기록에 없습니다.','표의 한 줄에 무엇이 적혀 있는지 보세요.']:['20℃인 날은 5개, 30℃인 날은 30개 팔렸습니다.','왼쪽 끝의 점과 오른쪽 끝의 점 중 어느 쪽이 더 높은가요?'])]
+ return [
+  ['살펴보기','1일부터 3일까지는 점을 미리 찍어 두었습니다.','노션 2-2의 예시 숫자입니다. 표의 (20, 5)는 20℃인 날에 5개 팔렸다는 뜻입니다.'],
+  ['맞아요','28에서 위로, 22에서 오른쪽으로 가면 만나는 자리입니다. (28, 22)라고 씁니다.','기온을 먼저, 판매량을 나중에 씁니다.'],
+  ['맞아요','다섯 날의 점을 모두 찍었습니다. 이런 그래프를 산점도라고 합니다.','이번에는 점을 보고 어떤 날인지 읽어 보세요.'],
+  ['맞아요','아래로 내려가면 25℃, 왼쪽으로 가면 15개입니다. 표의 3일입니다.','점의 위치만 보고도 숫자 두 개를 읽을 수 있습니다.'],
+  ['맞아요','점 하나는 하루의 기록입니다. 그날의 기온과 판매량이 함께 들어 있습니다.','이제 점 하나가 아니라 점 전체의 모양을 봅시다.'],
+  free&&s.one>=0?['기록 보기',(s.one+1)+'일은 최고기온 '+five[s.one][0]+'℃, 부채 '+five[s.one][1]+'개입니다.','점선이 가로축과 세로축에서 만나는 숫자를 확인하세요.']:['맞아요','기온이 높은 날일수록 부채가 더 많이 팔렸습니다.','다섯 날만 고른 예시라 점들이 가지런합니다. 실제 기록도 이렇게 가지런할까요?']][n]
+},
+()=>{
+ const n=s.b,free=n===6,sky=free?s.sky:n>3,f=frame(14,38,2,50,10),x=all[s.day]
+ const on=n===2||n===3||n===4?t28:n===5?like:all
+ const guide=[
+  ['1단계','우리 가게의 120일 기록입니다. 가장 더웠던 날의 점을 누르세요. 기온은 가로축에 있습니다.'],
+  ['2단계','점 전체를 보세요. 오른쪽으로 갈수록 점들은 대체로 어떻게 되나요?'],
+  ['3단계','28℃였던 16일만 진하게 남겼습니다. 그중 부채가 가장 적게 팔린 날의 점을 누르세요.'],
+  ['4단계','기온이 같은데 왜 판매량이 다를까요? 날씨를 확인해 봅시다. ‘비 온 날 색칠하기’를 누르세요.'],
+  ['5단계','28℃였던 16일 중에서 하루 평균 부채가 더 적게 팔린 것은 언제인가요?'],
+  ['6단계','내일은 비가 오고 29℃입니다. 비가 오면서 29℃였던 6일만 진하게 남겼습니다. 내일 팔릴 부채를 어떻게 예상하는 것이 알맞을까요?'],
+  ['완료','산점도에서는 점 전체의 방향을 먼저 보고, 그다음 떨어진 점과 흩어진 까닭을 찾습니다. 점을 자유롭게 눌러 보세요.']][n].slice()
+ if(s.bbad>=0)guide[0]='다시 고르기'
+ $('q').textContent='기온이 높을수록 부채가 더 많이 팔릴까?'
+ const same=x?all.filter(d=>d.t===x.t&&d.f===x.f):[]
+ $('work').innerHTML=todo(...guide)+(n===1?picks('u',ways,s.bbad):n===3?line('날씨',btn('c1','비 온 날 색칠하기')):n===4?picks('y',sky2,s.bbad):n===5?picks('l',plans,s.bbad):free?line('색',btn('c0','한 가지 색',!s.sky)+btn('c1','비 온 날 색칠하기',s.sky)):'')+'<figure class="chart c-f"><figcaption>최고기온과 부채 판매량'+(sky?'<span class="key c-r">비 온 날</span><span class="key c-d">비 안 온 날</span>':'')+'<small>점 하나가 하루 · 가로축은 14℃부터</small></figcaption>'+f.draw(all.map((d,i)=>{const o=on.includes(d);return '<button class="pt'+(sky?wet(d)?' c-r':' c-d':'')+(o?'':' off')+'" data-act="d'+i+'" aria-label="'+d.m+'월 '+d.d+'일 '+d.t+'℃ 부채 '+d.f+'개" aria-pressed="'+(x===d)+'"'+(o?'':' disabled')+' style="'+f.at(d.t,d.f)+'"></button>'}).join(''))+'</figure><div class="dayinfo" aria-live="polite">'+(x?same.map(d=>'<b>'+d.m+'월 '+d.d+'일</b><span>최고 '+d.t+'℃</span><span><b>부채 '+d.f+'개</b></span><span>'+d.w+'</span><span>'+rain(d)+'</span><span>'+d.y+'요일</span>').join('<hr>'):'점을 누르면 그날의 기록이 여기에 나옵니다.')+'</div>'
+ $('code').textContent='import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv("sales_clean.csv")\n\n# 기온과 판매량이 모두 있는 날만 사용\ndata = df.dropna(subset=["최고기온", "부채판매량"])\nprint("날수:", len(data))\n\nplt.figure(figsize=(9, 5))\n'+(sky?'# 비 온 날과 비 안 온 날을 다른 색으로 그리기\nrain = data[data["날씨"] == "비"]\ndry = data[data["날씨"] != "비"]\nplt.scatter(rain["최고기온"], rain["부채판매량"], label="비 온 날", alpha=0.7)\nplt.scatter(dry["최고기온"], dry["부채판매량"], label="비 안 온 날", alpha=0.7)\nplt.legend()\n':'plt.scatter(data["최고기온"], data["부채판매량"], alpha=0.7)\n')+'plt.title("최고기온과 부채 판매량")\nplt.xlabel("최고기온(℃)")\nplt.ylabel("부채 판매량(개)")\nplt.grid(alpha=0.3)\nplt.show()'+(n>1&&n<5?'\n\n# 28℃였던 날만 골라 날씨별로 비교하기\nsame = data[data["최고기온"] == 28].copy()\nsame["비"] = (same["날씨"] == "비").map({True: "비 온 날", False: "비 안 온 날"})\nprint(same.groupby("비")["부채판매량"].agg(["count", "min", "max", "mean"]).round(1))':n===5?'\n\n# 비가 오면서 29℃였던 날\nlike = data[(data["날씨"] == "비") & (data["최고기온"] == 29)]\nprint(like[["날짜", "부채판매량"]])\nprint("평균:", like["부채판매량"].mean())':'')
+ if(s.bbad>=0)return ['다시 생각해 보기',...(n===0?['누른 점은 '+x.t+'℃였던 날입니다. 더 더운 날이 있습니다.','위쪽이 아니라 가장 오른쪽에 있는 점을 찾으세요.']:n===1?['왼쪽에는 0개에 가까운 점이 많고, 오른쪽에는 30개가 넘는 점이 많습니다.','점 하나하나 말고 전체가 놓인 모양을 보세요.']:n===2?['누른 날은 '+x.f+'개 팔렸습니다. 더 적게 팔린 날이 있습니다.','판매량은 세로축에 있습니다. 가장 아래에 있는 진한 점을 찾으세요.']:n===4?['비 안 온 날 10일은 하루 평균 24.4개입니다.','진하게 남은 점 중 아래쪽에 많은 색을 보세요.']:s.bbad===1?['21개는 6일의 평균일 뿐입니다. 실제로는 10개 팔린 날도, 30개 팔린 날도 있었습니다.','한 숫자로 꼭 맞히기는 어렵습니다. 점들이 놓인 범위를 보세요.']:['44개는 37℃이고 맑았던 날의 기록입니다. 내일과 많이 다릅니다.','비가 오면서 29℃였던 날의 점을 보세요.'])]
+ return [
+  ['살펴보기','점이 120개입니다. 점 하나가 하루의 최고기온과 부채 판매량입니다.','같은 기록이 겹쳐 점이 하나로 보이는 곳도 있습니다. 누르면 겹친 날이 모두 나옵니다.'],
+  ['맞아요','가장 오른쪽 점은 7월 31일입니다. 37℃였고 부채가 44개 팔렸습니다.','이제 점 하나가 아니라 전체 모양을 보세요.'],
+  ['맞아요','기온이 높을수록 부채가 더 많이 팔리는 경향이 있습니다.','하지만 점들이 한 줄로 가지런하지는 않습니다. 기온이 같은 날끼리 살펴봅시다.'],
+  ['맞아요','8월 15일은 28℃인데 6개만 팔렸습니다. 같은 28℃에 36개 팔린 날도 있습니다.','기온만으로는 판매량이 정해지지 않습니다. 아래 기록에서 이날의 날씨를 확인해 보세요.'],
+  ['살펴보기','파란 점이 비 온 날입니다.','진하게 남은 28℃의 점들이 위아래로 어떻게 놓였는지 보세요.'],
+  ['맞아요','28℃에서 비 온 날 6일은 하루 평균 12.8개, 비 안 온 날 10일은 24.4개입니다.','기온이 같아도 비가 오면 부채가 덜 팔렸습니다. 점들이 위아래로 흩어진 까닭 중 하나입니다.'],
+  n===6&&(s.day>=0)?['기록 보기','아래 기록에서 기온, 날씨, 요일을 함께 살펴보세요.','옆에 있는 점과 무엇이 다른지 비교하면 흩어진 까닭을 찾을 수 있습니다.']:['맞아요','비가 오면서 29℃였던 6일에는 10개에서 30개까지 팔렸습니다. 내일도 그 사이로 예상하는 것이 알맞습니다.','6일뿐이라 범위를 벗어날 수도 있습니다. 다음 실험실에서는 점들이 얼마나 가지런한지를 숫자로 나타냅니다.']][n]
+}]
+
+function render(){
+ $('step').textContent=steps[k]
+ $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+ $('reveal').hidden=true
+ const [title,txt,note]=views[k]()
+ $('answer').innerHTML='<b>'+title+'</b>'+txt+'<span>'+note+'</span>'
+ $('source').textContent=k?'2024년 6~9월 · 수업용 모의 데이터':'노션 2-2의 예시 숫자'
+ $('copy').textContent='전체 코드 복사'
+}
+// the point closest to the pointer, so small points are easy to hit
+function near(e,reach){
+ let best=reach,hit=null
+ $('work').querySelectorAll('.pt:not([disabled]),.spot').forEach(p=>{const r=p.getBoundingClientRect(),z=Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY);if(z<best){best=z;hit=p}})
+ return hit
+}
+const step=(name,bad,ok,n)=>{if(ok){s[name]++;s[bad]=-1}else s[bad]=n}
+$('work').onclick=e=>{
+ let b=e.target.closest('button')
+ if(e.target.closest('.plot')&&e.clientX)b=near(e,26)
+ if(!b)return
+ const act=b.dataset.act,kind=act[0],n=parseInt(act.slice(1))
+ if(k===0){
+  if(kind==='o'){if(s.a<5)return;s.one=n}
+  else step('a','abad',n===(kind==='p'?right[s.a]:0),n)
+ }else if(kind==='d'){
+  s.day=n
+  if(s.b===0)step('b','bbad',all[n].t===37,n)
+  else if(s.b===2)step('b','bbad',all[n].f===6,n)
+ }else if(kind==='c'){s.sky=!!n;if(s.b===3)s.b=4}
+ else{step('b','bbad',n===0,n);if(s.bbad<0)s.day=-1}
+ render()
+ $('work').querySelector('[data-act="'+act+'"]')?.focus({preventScroll:true})
+}
+$('reset').onclick=()=>{s=fresh();render()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='복사 완료'}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='선택 완료 · Ctrl/Cmd+C'}}
+$('tabs').innerHTML=names.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join('')
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=ids[+b.dataset.i]}
+$('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.open(location.href,'_blank','noopener')}}
+document.onfullscreenchange=()=>$('fs').textContent=document.fullscreenElement?'축소':'확대'
+function route(){k=Math.max(0,ids.indexOf(location.hash.slice(1)));if(!s)s=fresh();$('py').open=false;render();window.scrollTo(0,0)}
+window.onhashchange=route;route()
+</script></html>
