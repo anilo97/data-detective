@@ -49,3 +49,5 @@ ul.plain{list-style:none;padding:0;margin:8px 0 0}ul.plain li{padding:6px 0;bord
 .dec{font-size:16px;margin:14px 0 5px}.dec+.bars{grid-template-columns:1fr}.dec+.bars>span{display:none}.num{border-top:1px solid var(--b);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.num:first-child{border:0}.num b,.num .hint{flex-basis:100%;margin:0}.num input{width:84px;text-align:center}
 
 .nb{border-top:1px solid var(--b);padding:11px 0}.nb:first-of-type{border:0}details{margin-top:5px}summary{cursor:pointer;color:var(--t);font-weight:650;font-size:15px}input[type=file]{width:100%;margin-top:5px}
+
+.book{display:flex;gap:12px;align-items:center;justify-content:space-between}.book button{flex:none}.book button[aria-pressed=true]{background:var(--n);color:#fff;border-color:var(--n)}.book .okline{font-size:14px}.book .hint{color:#6d4a00}

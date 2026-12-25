@@ -5,7 +5,7 @@
 <div id="board" hidden>
 <h1>학생별 활동 기록</h1><div class="chips" id="flt"></div>
 <div class="cols"><section><table id="list"><thead><tr><th>학번</th><th>이름</th><th>1차<br>우산</th><th>2차<br>우산</th><th>최종<br>우산</th><th>진행</th></tr></thead><tbody></tbody></table></section><section id="one" aria-live="polite"></section></div></div></main>
-<script src="config.js"></script><script src="store.js"></script><script src="web03.js"></script><script src="web04.js"></script><script src="web05.js"></script><script src="web06.js"></script><script src="colab.js"></script>
+<script src="config.js"></script><script src="store.js"></script><script src="web03.js"></script><script src="web04.js"></script><script src="web05.js"></script><script src="web06.js"></script><script src="colab.js"></script><script src="read.js"></script>
 <script>
 const $=id=>document.getElementById(id)
 const R=(data,history=[])=>({data,history:history.map(data=>({data}))})
@@ -16,6 +16,7 @@ const FAKE=[
   web04:R({m:{'04':{ok:true,first:{type:'요약형',data:['학생별 하루 수면 시간'],calc:'평균만 구하기',graph:'히스토그램'},pick:{type:'요약형',data:['학생별 하루 수면 시간'],calc:'시간 구간별로 학생 수 세기',graph:'히스토그램'}},'08':{ok:true,first:{type:'비교형',data:['지역','문화시설 수'],calc:'문화시설 수만 비교하기',graph:'막대그래프'},pick:{type:'비교형',data:['지역','청소년 인구','문화시설 수'],calc:'문화시설 수 ÷ 청소년 인구 × 10,000',graph:'막대그래프'}},'03':{ok:true,first:{type:'시계열형',data:['연도','대구의 연평균 기온'],calc:'연도순으로 놓고 살펴보기',graph:'선그래프'},pick:{type:'시계열형',data:['연도','대구의 연평균 기온'],calc:'연도순으로 놓고 살펴보기',graph:'선그래프'}}},mine:{q:'요일에 따라 급식 잔반의 양이 다를까?',why:'금요일에 유난히 많이 남는 것 같아서 정말 그런지 확인하고 싶다.',type:'비교형',data:'요일, 급식 잔반 무게',graph:'막대그래프'},done:true}),
   web05:R({c:{'1':{first:'틀렸다',clues:[1,2],end0:2,end:2,ok:true},'2':{first:'믿을 만하다',clues:[2,0],end0:2,end:0,ok:true},'3':{first:'믿을 만하다',clues:[1,3],end0:0,end:1,ok:true},'4':{first:'아직 모른다',clues:[2,0],end0:1,end:1,ok:true}},rule:'조사한 수가 충분한지',done:true}),
   web06:R({picks:[{name:'비 + 기온 28℃ 이상',days:19,umb:69},{name:'내일과 유사한 조건',days:4,umb:68}],umbrella:69,reason:'비가 오고 28℃ 이상인 19일은 우산이 69개, 내일과 유사한 4일은 68개였다. 두 결과가 비슷했지만 4일은 너무 적어서 19일의 결과를 따랐다.',rule:'조사한 수가 충분한지',need:'비 오는 더운 주말의 기록이 더 많이 필요하다.'}),
+  read:R({field:'경영학·경제학',book:{t:'운수 좋은 날',a:'현진건'},notes:[{s:'비 오는 날 김 첨지가 손님을 계속 태워 평소보다 많은 돈을 버는 장면',kind:'중요한 선택을 하는 장면',q:'하루 수입이 한 번의 운행에 얼마나 달려 있었을까?'}],done:true}),
   colab02:R({a:{...Object.fromEntries(C1['02'].q.map(q=>[q[0],''])),...Object.fromEntries(C1['02'].q.filter(q=>q[3]).map((q,i)=>[q[0],['비가 온 날인데 0mm로 바뀌어서 강수량과 우산의 관계가 약해 보일 수 있다.','- 가장 크게 달라진 통계량: 우산 판매량의 평균과 최댓값\n- 그 값을 크게 바꾼 기록: 잘못 적힌 큰 값 하나\n- 강수량이 비어 있는 기록을 지우지 않은 이유: 우산과 부채 판매량은 쓸 수 있어서'][i]]))}}),
   later:{'탐구 설계 (09차시)':'「운수 좋은 날」 김 첨지의 하루 수입은 특정 운행에 얼마나 의존했을까? 작품에서 네 번의 운임을 직접 표로 만들었다.','AI 코드 검증 (10차시)':'구성비의 합이 100%인지 확인했고, 150 ÷ 290을 직접 계산해 51.7%가 맞는지 대조했다.','결론과 근거 (11차시)':'네 번의 운임 290전 중 한 번이 150전(51.7%)으로 나머지를 합한 140전보다 많았다. 수입이 한 번의 운행에 크게 의존했다.','한계 (11차시)':'하루 기록뿐이라 평소 수입은 알 수 없다. 운행 시간과 비용도 반영하지 못했다.','달라진 생각과 생활 활용 (12차시)':'작품에서도 데이터를 만들 수 있다는 것을 알았다. 급식 잔반을 일주일 동안 재어 확인해 보고 싶다.'}}},
  {sid:'9902',name:'예시 둘',records:{web01:R({umbrella:80,reason:'비가 온다고 했으니 우산이 훨씬 많이 필요하다.'}),web02:R({umbrella:72,days:['7/7','7/13'],conds:['날씨','최고기온'],reason:'비 온 날에도 30℃였던 7월 7일에는 부채가 25개 팔렸다. 부채를 조금 늘렸다.'},[{umbrella:80,days:['7/18'],conds:['날씨'],reason:'7월 18일에 비가 와서 우산이 63개 팔렸으므로 그대로 두었다.'}])}},
@@ -23,13 +24,13 @@ const FAKE=[
  {sid:'9904',name:'예시 넷',records:{web01:R({umbrella:40,reason:'토요일이라 나들이객이 더워서 부채를 살 것 같다.'}),web02:R({umbrella:null})}},
  {sid:'9905',name:'예시 다섯',records:{web01:R({umbrella:60,reason:'비가 8mm 온다고 해서 우산을 조금 더 준비했다.'})}},
  {sid:'9906',name:'예시 여섯',records:{}}]
-const F=['전체','결정을 바꾼 학생','유지한 학생','아직 마치지 않은 학생'];let all,sel,f=0
+const F=['전체','결정을 바꾼 학생','유지한 학생','1일차를 마치지 않은 학생','책을 고르지 않은 학생'];let all,sel,f=0
 const d1=s=>s.records.web01?.data,d2=s=>s.records.web02?.data.umbrella!=null?s.records.web02.data:null
 const d3=s=>w3Lines(s.records.web03)
 const d6=s=>s.records.web06?.data
 const nums=s=>[d1(s),d2(s),d6(s)].filter(Boolean).map(d=>d.umbrella),changed=s=>new Set(nums(s)).size>1
-const pass=s=>[true,changed(s),nums(s).length>1&&!changed(s),!d2(s)||!d3(s)||!s.records.web04?.data.done||!s.records.web05?.data.done||!d6(s)||!cDone(s.records)][f]
-const state=s=>d6(s)?cDone(s.records)?'1일차 등록':'WEB-06 완료':s.records.web05?s.records.web05.data.done?'WEB-05 완료':'WEB-05 중':s.records.web04?s.records.web04.data.done?'WEB-04 완료':'WEB-04 중':d3(s)?'WEB-03 완료':s.records.web03?'WEB-03 중':d2(s)?'WEB-02 완료':s.records.web02?'WEB-02 중':d1(s)?'WEB-01 완료':'시작 전'
+const pass=s=>[true,changed(s),nums(s).length>1&&!changed(s),!d2(s)||!d3(s)||!s.records.web04?.data.done||!s.records.web05?.data.done||!d6(s)||!cDone(s.records),!s.records.read][f]
+const state=s=>d6(s)?cDone(s.records)?s.records.read?s.records.read.data.done?'독서 완료':'책 고름':'1일차 완료':'WEB-06 완료':s.records.web05?s.records.web05.data.done?'WEB-05 완료':'WEB-05 중':s.records.web04?s.records.web04.data.done?'WEB-04 완료':'WEB-04 중':d3(s)?'WEB-03 완료':s.records.web03?'WEB-03 중':d2(s)?'WEB-02 완료':s.records.web02?'WEB-02 중':d1(s)?'WEB-01 완료':'시작 전'
 function list(){
  const a=all.filter(pass);if(!a.includes(sel))sel=a[0]
  $('flt').innerHTML=F.map((n,i)=>`<button aria-pressed="${i===f}">${n}</button>`).join('');$('flt').childNodes.forEach((b,i)=>b.onclick=()=>{f=i;list()})
@@ -47,6 +48,7 @@ function parts(s){
  const z=d6(s);for(const h of s.records.web06?.history||[])if(z&&(h.data.reason!==z.reason||h.data.umbrella!==z.umbrella))p.push(['최종 결정, 고치기 전',w6Meta(h.data),h.data.reason])
  p.push(['최종 결정과 근거 (WEB-06)',z&&w6Meta(z)+(a?` · 첫 번째 결정과 비교: ${diff(a.umbrella,z.umbrella)}`:''),z?.reason],['내 결정을 의심하고 떠올린 더 필요한 데이터 (WEB-06)',z&&`나만의 기준: ${z.rule}`,z?.need])
  const n=cTeacher(s.records);p.push(['Colab에서 쓴 답 (1일차)',n?.meta,'',n?.lines,n?.all])
+ const g=rTeacher(s.records.read);p.push(['탐구 도서와 독서 기록 (READ)',g?.meta,'',g?.lines])
  for(const k of LATER)p.push([k,'',s.records.later?.[k]])
  return p
 }
