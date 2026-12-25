@@ -50,7 +50,8 @@ const ServerStore=(()=>{
   renewing||=call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.refresh})}).then(t=>{const n=keep(t,{sid:s.sid,name:s.name,role:s.role});set(n);return n.token},e=>{if(e.status===400||e.status===401||e.status===403){set(null);fail('로그인이 끝났습니다. 다시 로그인해 주세요.')}throw e}).finally(()=>renewing=null)
   return renewing
  }
- const rest=async(p,o)=>call('/rest/v1/'+p,{...o,token:await token()})
+ /* 서버가 로그인을 인정하지 않으면(401) 로그인 화면으로 돌아가게 한다. 쓰던 글은 임시 저장에 남는다. */
+ const rest=async(p,o)=>{const t=await token();try{return await call('/rest/v1/'+p,{...o,token:t})}catch(e){if(e.status===401){set(null);fail('로그인이 끝났습니다. 다시 로그인해 주세요.')}throw e}}
  async function enter(t){
   if(!t?.access_token)fail('가입 설정이 끝나지 않았습니다. 선생님께 말해 주세요.')
   const [u]=await call('/rest/v1/dd_profiles?select=sid,name,role&id=eq.'+t.user.id,{token:t.access_token})
