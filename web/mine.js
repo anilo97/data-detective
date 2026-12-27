@@ -1,0 +1,96 @@
+/* 3일차 나의 데이터 탐구: 설계서(09차시), 인사이트(11차시), MY REPORT. 저장 형태 = {plan:{book,scene,q,h,who,rule,src,how}, five:{claim,ev,why,limit,idea}}
+   칸 이름과 순서는 노션 09·11차시, COLAB-10의 plan과 같다. */
+const MN={
+ plan:[['book','탐구 작품','제목과 작가','현진건 「운수 좋은 날」'],
+  ['scene','관심 장면과 탐구 동기','어떤 장면에서 왜 궁금해졌나요?','김 첨지가 손님을 계속 태우는 장면에서, 하루 수입이 운행 한 번에 얼마나 달려 있었는지 궁금했다.'],
+  ['q','탐구 질문','데이터로 답할 수 있는 질문 하나','김 첨지의 하루 수입은 가장 비싼 운행 한 번에 얼마나 의존했을까?'],
+  ['h','가설','예상하는 답. 세우지 않았다면 비워 두세요.','가장 높은 운임이 전체 수입의 절반 이상일 것이다.'],
+  ['who','탐구 대상과 변수','표의 한 행은 무엇이고, 무엇을 재나요? 단위도 쓰세요.','한 행은 운행 한 번. 목적지(범주형), 운임(수치형, 단위는 전)'],
+  ['rule','분석 기준','어디까지 넣고, 무엇을 기준으로 나누나요?','작품에서 운임이 확인되는 네 차례 운행'],
+  ['src','데이터 확보','어디에서 어떻게 구하나요?','현진건 「운수 좋은 날」에서 직접 추출'],
+  ['how','분석 방법과 시각화','무엇을 계산하고 어떤 그래프로 그리나요?','합계와 비율, 막대그래프']],
+ five:[['claim','주장','탐구 질문에 대한 나의 답'],['ev','증거','주장을 뒷받침하는 숫자. 나의 답 표에서 가져오세요.'],['why','추론','이 증거가 주장을 뒷받침하는 이유'],['limit','한계','이번 분석으로 알 수 없는 것과 그 이유'],['idea','제안','작품 속 문제에 도움이 될 방법, 작품의 새로운 해석, 다음에 할 탐구 중 하나']]
+}
+const mnEmpty=(k,v)=>MN[k].filter(([i])=>i!=='h'&&!v?.[i]).map(x=>x[1])
+const mnDone=d=>!!d&&!mnEmpty('plan',d.plan).length&&!mnEmpty('five',d.five).length
+const mnLines=(k,v)=>MN[k].filter(([i])=>v?.[i]).map(([i,n])=>`${n}: ${v[i]}`)
+/* 선생님 화면 */
+const mnState=r=>!r?null:mnDone(r.data)?'3일차 완료':r.data.five?'인사이트 중':'설계서 중'
+const mnTeacher=(r,k)=>r?.data[k]?{meta:mnEmpty(k,r.data[k]).length?`아직 비어 있는 칸: ${mnEmpty(k,r.data[k]).join(', ')}`:'',lines:mnLines(k,r.data[k])}:null
+
+function mine(tab){
+ const saved=rec.mine?.data||{},rd=rec.read?.data,un=draft('mine')||{}
+ tab||=saved.five||un.five?'five':'plan'
+ const val=k=>un[k]||saved[k]||(k==='plan'&&rd?{book:`${rd.book.a} 「${rd.book.t}」`}:{})
+ const go=t=>{mine(t);scrollTo(0,0)}
+ const tabs=[['plan','① 설계서'],['five','② 인사이트'],['report','③ MY REPORT']]
+ const show=html=>{
+  page(`<div class="noprint"><span class="tag">3일차 · 09, 11, 12차시</span><h1>나의 데이터 탐구</h1><div class="chips" id="tb">${tabs.map(([k,n])=>`<button type="button" aria-pressed="${k===tab}">${n}</button>`).join('')}</div></div>`+html)
+  $('tb').childNodes.forEach((b,i)=>b.onclick=()=>go(tabs[i][0]))
+ }
+ /* 복사가 막힌 브라우저에서는 글을 펼쳐 직접 복사하게 한다 */
+ const copy=async(btn,text)=>{const t=btn.textContent;try{await navigator.clipboard.writeText(text);btn.textContent='복사했습니다';setTimeout(()=>btn.textContent=t,2000)}catch{$('raw').hidden=false;$('raw').value=text;$('raw').select()}}
+ const RAW='<textarea id="raw" readonly hidden aria-label="복사할 내용" style="min-height:200px;margin-top:10px"></textarea>'
+ const one=s=>s.replace(/\s+/g,' ').trim()
+
+ if(tab==='report'){
+  const p=saved.plan,f=saved.five
+  if(!p&&!f)return show('<section><p>아직 저장한 내용이 없습니다. 설계서부터 써 주세요.</p></section>')
+  const miss=[...mnEmpty('plan',p),...mnEmpty('five',f)],part=(k,v)=>MN[k].filter(([i])=>v?.[i]).map(([i,n])=>`<div class="st"><h3>${n}</h3><p style="white-space:pre-wrap">${esc(v[i])}</p></div>`).join('')
+  show(`${un.plan||un.five?'<p class="hint noprint">저장하지 않은 내용이 있습니다. 저장해야 여기에 나옵니다.</p>':''}${miss.length?`<p class="hint noprint">아직 비어 있는 칸: ${miss.join(', ')}</p>`:''}
+  <section><small>MY REPORT · ${esc(me.sid)} ${esc(me.name)}</small><h2 class="big">${esc(p?.q||'나의 데이터 탐구')}</h2></section>
+  ${p?`<section><h2>탐구 설계</h2>${part('plan',p)}</section>`:''}${f?`<section><h2>나의 인사이트</h2>${part('five',f)}</section>`:''}
+  <div class="noprint"><p class="muted">발표할 때 그래프는 Colab 노트북에서 보여 주세요.</p><div class="row"><button class="main" id="cp">복사하기</button><button id="pr">인쇄하기</button></div>${RAW}</div>`)
+  $('cp').onclick=e=>copy(e.target,['[탐구 설계]',...mnLines('plan',p),'','[나의 인사이트]',...mnLines('five',f)].join('\n'))
+  $('pr').onclick=()=>print();return
+ }
+
+ const isPlan=tab==='plan',v={...val(tab)},keep=()=>{un[tab]=v;setDraft('mine',un)}
+ const left=()=>mnEmpty(tab,v)
+ const notes=isPlan&&rd?.done?rd.notes:[]
+ const p=val('plan')
+ const before=isPlan?'':`<section><h2>나의 탐구 질문</h2>${p.q?`<p class="quote">${esc(p.q)}</p>${p.h?`<small>가설</small><p class="quote">${esc(p.h)}</p>`:''}`:'<p class="hint">설계서에 탐구 질문을 먼저 써 주세요.</p>'}</section>`
+ const field=([i,n,hint,ex])=>`<div class="nb"><label for="m_${i}"><b>${n}</b> <span class="muted">${hint}</span></label>
+  ${i==='scene'?notes.map((x,j)=>`<div class="askbox"><small>독서 미션에 쓴 장면과 궁금한 점</small><p>${esc(x.s)}<br>${esc(x.q)}</p><button type="button" data-n="${j}">이 내용 가져오기</button></div>`).join(''):''}
+  <textarea id="m_${i}" maxlength="400" style="min-height:${i==='book'?46:72}px;margin-top:5px">${esc(v[i])}</textarea>${ex?`<small>예: ${ex}</small>`:''}</div>`
+ show(before+`<section><h2>${isPlan?'탐구 설계서':'나의 인사이트 다섯 칸'}</h2><p class="muted">${isPlan?'다 쓰지 못해도 저장할 수 있습니다. 분석하다가 계획이 바뀌면 고쳐서 다시 저장하세요.':'한 칸에 한두 문장이면 충분합니다. 12차시 발표에 그대로 사용합니다.'}</p>${MN[tab].map(field).join('')}</section>
+ <p class="err" id="err" role="alert"></p><p class="okline" id="ok" role="status"></p>
+ <div class="row"><button class="main" id="sv">저장하기</button><button id="cp">${isPlan?'Colab용으로 복사':'AI 검토용으로 복사'}</button></div>
+ <p class="muted">${isPlan?'복사한 글은 COLAB-10에서 <b>plan</b>의 따옴표 세 개(""") 사이에 있는 예시를 지우고 붙여 넣으세요.':'복사한 글을 AI에게 보내고, 받은 의견을 보고 고칠 칸만 고치세요.'}</p>${RAW}`)
+ MN[tab].forEach(([i])=>$('m_'+i).oninput=e=>{v[i]=e.target.value;$('ok').textContent='';keep()})
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=notes[b.dataset.n],t=$('m_scene');t.value=((t.value.trim()?t.value.trim()+'\n':'')+n.s+' '+n.q).slice(0,400);t.oninput({target:t});t.focus()})
+ $('sv').onclick=()=>busy($('sv'),'err',async()=>{
+  $('ok').textContent=''
+  const d=Object.fromEntries(MN[tab].map(([i])=>[i,(v[i]||'').trim()]))
+  if(!Object.values(d).some(Boolean))throw new Error('한 칸 이상 쓴 뒤에 저장해 주세요.')
+  rec.mine=await Store.save('mine',{...rec.mine?.data,[tab]:d});Object.assign(saved,rec.mine.data);Object.assign(v,d)
+  delete un[tab];setDraft('mine',Object.keys(un).length?un:null)
+  const m=left();$('ok').textContent='저장했습니다.'+(m.length?` 아직 비어 있는 칸: ${m.join(', ')}`:isPlan?'':' MY REPORT에서 한 장으로 볼 수 있습니다.')})
+ $('cp').onclick=e=>{
+  $('err').textContent=''
+  if(isPlan){
+   if(!v.q?.trim())return $('err').textContent='탐구 질문을 쓴 뒤에 복사해 주세요.'
+   /* 파이썬의 따옴표 세 개 안에 들어가므로 줄바꿈, 역슬래시, 큰따옴표를 정리한다 */
+   return copy(e.target,MN.plan.slice(2).map(([i,n])=>`${n}: ${one(v[i]||'')||(i==='h'?'세우지 않음':'')}`.replace(/\\/g,'/').replace(/"/g,"'")).join('\n'))
+  }
+  if(!p.q?.trim())return $('err').textContent='설계서에 탐구 질문을 쓴 뒤에 복사해 주세요.'
+  if(left().length)return $('err').textContent='아직 비어 있는 칸: '+left().join(', ')
+  copy(e.target,`나는 문학 작품에서 발견한 문제를 데이터로 분석하는 프로젝트를 수행했어.
+
+## 탐구 질문
+${p.q.trim()}
+
+## 나의 인사이트
+${MN.five.map(([i,n])=>`${n}: ${one(v[i])}`).join('\n')}
+
+## 요청 사항
+위 내용을 검토하고 다음 질문에 답해 줘.
+1. 나의 주장은 처음 탐구 질문에 답하고 있는가?
+2. 제시한 증거가 주장을 충분히 뒷받침하는가?
+3. 데이터를 지나치게 확대하여 해석한 부분이 있는가?
+4. 내가 고려하지 못한 다른 해석이 있는가?
+5. 추가로 확인하면 좋은 데이터는 무엇인가?
+새로운 분석 수치나 근거를 임의로 만들지 마.
+내 글을 대신 써 주지 말고 보완할 부분을 구체적인 질문으로 제시해 줘.`)
+ }
+}
