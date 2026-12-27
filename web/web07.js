@@ -18,8 +18,8 @@ function web07(){
  function form(){
   let own=!!s.scene&&!W7.scenes.includes(s.scene)
   page(top+`${old?.done?'<button type="button" id="bk" style="margin-bottom:12px">← 고치지 않고 돌아가기</button>':''}<p class="muted">3일차에는 <b>내가 고른 책</b>으로 이 칸을 채웁니다. 오늘은 「소나기」의 다른 궁금증 하나로 가볍게 연습해 봅시다.</p>
-  <section><h2>1. 어떤 장면에 관심이 가나요?</h2>${ex('두 사람이 들판과 산으로 놀러 가는 장면')}${chips('scene',[...W7.scenes,'다른 장면 쓰기'])}<label class="f" id="ow">내가 고른 장면<input id="os" maxlength="100" value="${esc(own?s.scene:'')}" placeholder="누가 무엇을 하는 장면인지 쓰세요"></label></section>
-  <section><h2>2. 어떤 눈으로 보았나요?</h2>${ex('격차 · 오늘날 청소년은 지역에 따라 자연환경을 이용할 기회가 다를까?')}${chips('view',Object.keys(W7.views))}<p class="hint" id="vh" role="status"></p>
+  <section><h2>1. 어떤 장면에 관심이 가나요?</h2>${ex('두 사람이 멀리 산까지 놀러 갔다가 소나기를 만나는 장면')}${chips('scene',[...W7.scenes,'다른 장면 쓰기'])}<label class="f" id="ow">내가 고른 장면<input id="os" maxlength="100" value="${esc(own?s.scene:'')}" placeholder="누가 무엇을 하는 장면인지 쓰세요"></label></section>
+  <section><h2>2. 어떤 눈으로 보았나요?</h2>${ex('부족함 · 두 사람 가까이에 안전하게 함께 시간을 보낼 곳은 없었을까?')}${chips('view',Object.keys(W7.views))}<p class="hint" id="vh" role="status"></p>
   <label for="fi"><b>그 장면에서 처음 떠오른 궁금증</b> <span class="muted">떠오른 대로 한 문장으로 쓰세요.</span></label><textarea id="fi" maxlength="200" style="min-height:64px">${esc(s.first)}</textarea></section>
   <section><h2>3. 데이터로 답할 수 있는 질문으로 바꾸세요</h2>${ex('비교형 · 대구의 고등학교는 지역에 따라 주변 공원 접근성에 어떤 차이가 있을까?')}<p><b>무엇을 알고 싶은 질문인가요?</b></p>${chips('type',W4.types.map(t=>t[0]))}<div class="hint" id="qh" role="status"></div>
   <label for="qq"><b>나의 데이터 탐구 질문</b> <span class="muted">누구를, 무엇을 재는지가 드러나게 쓰세요.</span></label><textarea id="qq" maxlength="200" style="min-height:64px">${esc(s.q)}</textarea></section>
