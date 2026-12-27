@@ -1,11 +1,11 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선생님 화면 · DATA DETECTIVE</title>
-<link rel="stylesheet" href="style.css?v=20261228g">
+<link rel="stylesheet" href="style.css?v=20261228h">
 <div class="demo">시안입니다. ‘예시’ 학생의 기록은 모두 지어낸 것입니다. 실제로는 선생님 계정으로 로그인해야 열립니다.</div>
 <main class="wide"><header><b class="logo">DATA DETECTIVE</b><small>선생님 화면</small><button class="push" id="re">새로 고침</button><a class="btn" href="index.html#home">학생 화면</a><button id="out" hidden>로그아웃</button></header>
 <div id="board" hidden>
 <h1>학생별 활동 기록</h1><div class="chips" id="flt"></div>
 <div class="cols"><section><table id="list"><thead><tr><th>학번</th><th>이름</th><th>1차<br>우산</th><th>2차<br>우산</th><th>최종<br>우산</th><th>진행</th></tr></thead><tbody></tbody></table></section><section id="one" aria-live="polite"></section></div></div></main>
-<script src="config.js?v=20261228g"></script><script src="store.js?v=20261228g"></script><script src="web03.js?v=20261228g"></script><script src="web04.js?v=20261228g"></script><script src="web05.js?v=20261228g"></script><script src="web06.js?v=20261228g"></script><script src="colab.js?v=20261228g"></script><script src="read.js?v=20261228g"></script><script src="web07.js?v=20261228g"></script><script src="web08.js?v=20261228g"></script><script src="mine.js?v=20261228g"></script>
+<script src="config.js?v=20261228h"></script><script src="store.js?v=20261228h"></script><script src="web03.js?v=20261228h"></script><script src="web04.js?v=20261228h"></script><script src="web05.js?v=20261228h"></script><script src="web06.js?v=20261228h"></script><script src="colab.js?v=20261228h"></script><script src="read.js?v=20261228h"></script><script src="web07.js?v=20261228h"></script><script src="web08.js?v=20261228h"></script><script src="mine.js?v=20261228h"></script>
 <script>
 const $=id=>document.getElementById(id)
 const R=(data,history=[])=>({data,history:history.map(data=>({data}))})
@@ -42,7 +42,7 @@ function list(){
 }
 function parts(s){
  const a=d1(s),b=d2(s),p=[],e=w4Mine(s.records.web04)
- for(const [k,n] of [['plan','나의 탐구 설계서 (3일차)'],['run','나의 분석 결과 (3일차)'],['five','나의 인사이트 (3일차)'],['back','돌아보기 (3일차)']]){const m=mnTeacher(s.records,k);p.push([n,m?.meta,'',m?.lines,'',m?.link])}
+ for(const [k,n] of [['plan','나의 탐구 설계서 (3일차)'],['run','나의 분석 결과 (3일차)'],['five','나의 인사이트 (3일차)'],['back','돌아보기 (3일차)']]){const m=mnTeacher(s.records,k);p.push([n,m?.meta,'',m?.lines])}
  p.push(['내 생활의 질문과 분석 계획 (WEB-04)',e?.meta,e?.q])
  p.push(['처음 생각 (WEB-01)',a&&`우산 ${a.umbrella}개, 부채 ${100-a.umbrella}개`,a?.reason])
  for(const h of s.records.web02?.history||[])if(h.data.umbrella!=null)p.push(['두 번째 결정, 고치기 전',`우산 ${h.data.umbrella}개 · 참고한 날 ${h.data.days.join(', ')}`,h.data.reason])
@@ -58,7 +58,7 @@ function parts(s){
 function one(){
  if(!sel)return $('one').innerHTML=''
  const s=sel,p=parts(s)
- $('one').innerHTML=`<div class="row"><h2>${esc(s.sid)} ${esc(s.name)}</h2><button class="push" id="cp">기록 복사</button></div><small>학생이 쓴 문장과 고른 내용을 그대로 모았습니다. 생활기록부 문장은 자동으로 만들지 않습니다.</small>`+p.map(([t,m,q,l,x,u])=>`<div class="st${q||l?'':' none'}"><h3>${t}</h3>${q||l?`${m?`<small>${esc(m)}</small>`:''}${q?`<p class="quote">${esc(q)}</p>`:`<ul class="plain">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}${x?`<details><summary>모두 보기</summary>${x}</details>`:''}${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">학생의 Colab 노트북 열기</a></p>`:''}`:'<small>아직 기록이 없습니다.</small>'}</div>`).join('')+(LIVE?`<div class="st"><h3>비밀번호를 잊은 학생</h3><small>새 비밀번호를 정해 학생에게 알려 주세요.</small><form class="row" id="rp"><input id="np" autocomplete="off" aria-label="새 비밀번호" placeholder="6자 이상"><button id="rb">바꾸기</button></form><p class="err" id="rm" role="status"></p></div>`:'')
+ $('one').innerHTML=`<div class="row"><h2>${esc(s.sid)} ${esc(s.name)}</h2><button class="push" id="cp">기록 복사</button></div><small>학생이 쓴 문장과 고른 내용을 그대로 모았습니다. 생활기록부 문장은 자동으로 만들지 않습니다.</small>`+p.map(([t,m,q,l,x])=>`<div class="st${q||l?'':' none'}"><h3>${t}</h3>${q||l?`${m?`<small>${esc(m)}</small>`:''}${q?`<p class="quote">${esc(q)}</p>`:`<ul class="plain">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}${x?`<details><summary>모두 보기</summary>${x}</details>`:''}`:'<small>아직 기록이 없습니다.</small>'}</div>`).join('')+(LIVE?`<div class="st"><h3>비밀번호를 잊은 학생</h3><small>새 비밀번호를 정해 학생에게 알려 주세요.</small><form class="row" id="rp"><input id="np" autocomplete="off" aria-label="새 비밀번호" placeholder="6자 이상"><button id="rb">바꾸기</button></form><p class="err" id="rm" role="status"></p></div>`:'')
  if(LIVE)$('rp').onsubmit=async e=>{e.preventDefault();const v=$('np').value;if(v.length<6)return $('rm').textContent='6자 이상으로 써 주세요.';$('rb').disabled=true;try{await Store.resetPassword(s.sid,v);$('np').value='';$('rm').textContent=s.name+' 학생의 비밀번호를 바꿨습니다.'}catch(x){$('rm').textContent=x.name==='Error'?x.message:'연결하지 못했습니다. 다시 눌러 주세요.'}$('rb').disabled=false}
  $('cp').onclick=async e=>{const t=[s.sid+' '+s.name,...p.filter(x=>x[2]||x[3]).map(([t,m,q,l])=>`\n[${t}]${m?'\n'+m:''}\n${q?`"${q}"`:l.map(x=>'- '+x).join('\n')}`)].join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='복사했습니다'}catch{e.target.textContent='복사하지 못했습니다'}}
 }

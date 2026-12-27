@@ -69,7 +69,7 @@ const ServerStore=(()=>{
   async save(key,data){const s=get();if(!s)fail('로그인이 끝났습니다. 다시 로그인해 주세요.')
    const [r]=await rest('dd_records?on_conflict=user_id,key&select=key,data,history,updated_at',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify({user_id:s.id,key,data})});return shape(r)},
   async everyone(){
-   const [p,r]=await Promise.all([rows('dd_profiles?select=id,sid,name&role=eq.student&order=sid'),rows('dd_records?select=user_id,key,data,history,updated_at&order=user_id,key')])
+   const [p,r]=await Promise.all([rows('dd_profiles?select=id,sid,name&role=eq.student&order=sid'),rows('dd_records?select=user_id,key,data,history,updated_at&key=not.like.graph*&order=user_id,key')])
    const by=Object.fromEntries(p.map(u=>[u.id,{sid:u.sid,name:u.name,records:{}}]));for(const x of r)if(by[x.user_id])by[x.user_id].records[x.key]=shape(x);return Object.values(by)},
   async resetPassword(sid,pw){await rest('rpc/dd_reset_password',{method:'POST',body:JSON.stringify({p_sid:sid,p_new:pw})})}
  }

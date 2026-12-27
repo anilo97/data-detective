@@ -31,9 +31,22 @@ const mnLines=(k,v)=>MN[k].filter(([i])=>i!=='link'&&v?.[i]).map(([i,n])=>`${n}:
 const mnUrl=s=>/^https:\/\/(colab\.research|drive)\.google\.com\/\S+$/.test(s||'')
 /* 선생님 화면 */
 const mnState=r=>{const d=mnAll(r);return!d?null:mnDone(d)?'3일차 완료':d.back?'돌아보기 중':d.five?'인사이트 중':d.run?'분석 결과 씀':'설계서 중'}
-const mnTeacher=(r,k)=>{const d=mnAll(r)?.[k];return d?{meta:mnEmpty(k,d).length?`아직 비어 있는 칸: ${mnEmpty(k,d).join(', ')}`:'',lines:mnLines(k,d),link:mnUrl(d.link)?d.link:''}:null}
+const mnTeacher=(r,k)=>{const d=mnAll(r)?.[k];return d?{meta:mnEmpty(k,d).length?`아직 비어 있는 칸: ${mnEmpty(k,d).join(', ')}`:'',lines:mnLines(k,d)}:null}
 
-/* COLAB-10 노트북에서 STEP 05의 나의 답과 STEP 04의 검증 결과만 뽑는다. 파일은 서버로 보내지 않는다. */
+/* MY REPORT의 묶음: 이름, 단계, 칸, 복사할 때 칸 이름을 붙일지. 학교 서식이 정해지면 이름과 순서를 여기서 맞춘다. */
+const MNG=[['탐구 동기','plan',['book','scene','motive'],true],['탐구 방법','plan',['q','h','who','rule','src','how'],true],['분석 결과','run',['ans','chk'],false],['결론','five',['claim','ev','why','limit','idea'],false],['느낀 점','back',['hard','change','life'],false]]
+/* 그래프는 기록 하나의 한도(20,000바이트)에 맞게 줄여 graph1~3에 하나씩 저장한다. 없어진 그래프는 빈 글자로 바꾼다. */
+const MNP=['graph1','graph2','graph3']
+const mnPics=r=>MNP.map(k=>r[k]?.data.img).filter(s=>/^data:image\/(webp|jpeg);base64,[\w+/=]+$/.test(s||''))
+const mnPicHtml=(a,b)=>a.map((s,i)=>`<div class="st"><h3>그래프${a.length>1?' '+(i+1):''}</h3><img src="${s}" alt="Colab에서 가져온 그래프 ${i+1}" style="max-width:100%;display:block">${b?`<div class="row" style="margin-top:8px"><button data-pc="${i}">그림 복사</button><button data-ps="${i}">그림 저장</button></div>`:''}</div>`).join('')+(a.length&&b?'<p class="muted">더 선명한 그림이 필요하면 Colab에서 그래프를 오른쪽 클릭하고 이미지 복사를 누르세요.</p>':'')
+const mnDraw=async(src,w)=>{const m=new Image();m.src=src;await m.decode();const c=document.createElement('canvas'),k=Math.min(1,(w||m.width)/m.width);c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(m,0,0,c.width,c.height);return c}
+const mnPng=async s=>{const c=await mnDraw(s);return new Promise(r=>c.toBlob(r,'image/png'))}
+async function mnShrink(src){
+ for(const w of [1000,800,640,480,360]){const c=await mnDraw(src,w);for(const q of [.9,.8,.7,.6,.5,.4,.3]){let s=c.toDataURL('image/webp',q);if(!s.startsWith('data:image/webp'))s=c.toDataURL('image/jpeg',q);if(s.length<19500)return s}}
+ return''
+}
+
+/* COLAB-10 노트북에서 STEP 05의 나의 답, STEP 04의 검증 결과, 마지막 그래프 세 개까지만 뽑는다. 파일은 서버로 보내지 않는다. */
 function mnRead(text){
  const no=m=>{throw new Error(m)},str=s=>(Array.isArray(s)?s.join(''):String(s||'')).replace(/\r/g,'')
  let nb;try{nb=JSON.parse(text.normalize('NFC'))}catch{no('Colab에서 내려받은 .ipynb 파일을 골라 주세요.')}
@@ -47,7 +60,8 @@ function mnRead(text){
  const ans=rows(cell).map((r,i)=>`${i+1}. 질문: ${r[0]}\n결과: ${r[1]}\n얻은 방법: ${r[2]}`).join('\n\n')+(h&&h!=='아직 고르지 않음'?`\n\n가설과 비교하면: ${h}`:'')
  const t=cells.findLast(c=>/^내가_계산한_값[ \t]*=/m.test(c.s)&&/내가 계산한 값 \S+ \/ AI의 결과 \S+/.test(c.o))
  let chk='';if(t){const [,a,b]=/내가 계산한 값 (\S+) \/ AI의 결과 (\S+)/.exec(t.o),e=/^내가_계산한_값[ \t]*=(.*)$/m.exec(t.s)[1].split('#')[0].trim();chk=`직접 계산: ${e}\n내가 계산한 값 ${a}, AI의 결과 ${b}. 두 값이 ${t.o.includes('✅')?'같았다':'달랐다'}.`}
- return{ans:ans.slice(0,1500),chk:chk.slice(0,500)}
+ const pics=nb.cells.flatMap(c=>Array.isArray(c?.outputs)?c.outputs:[]).map(o=>str(o?.data?.['image/png']).replace(/\s/g,'')).filter(Boolean).slice(-3)
+ return{ans:ans.slice(0,1500),chk:chk.slice(0,500),pics}
 }
 
 /* 1·2일차에 이미 쓴 글에서 MY REPORT에 넣을 것만 뽑는다. 학생이 다시 쓰지 않는다. */
@@ -79,15 +93,22 @@ function mine(tab){
  const one=s=>s.replace(/\s+/g,' ').trim()
 
  if(tab==='report'){
-  const p=saved.plan,a=saved.run,f=saved.five,b=saved.back,past=mnPast(rec)
-  if(!p&&!a&&!f&&!b&&!past.length)return show('<section><p>아직 저장한 내용이 없습니다. 설계서부터 써 주세요.</p></section>')
-  const miss=[...mnEmpty('plan',p),...mnEmpty('run',a),...mnEmpty('five',f),...mnEmpty('back',b)],part=(k,v)=>MN[k].filter(([i])=>i!=='link'&&v?.[i]).map(([i,n])=>`<div class="st"><h3>${n}</h3><p style="white-space:pre-wrap">${esc(v[i])}</p></div>`).join('')
-  show(`${un.plan||un.run||un.five||un.back?'<p class="hint noprint">저장하지 않은 내용이 있습니다. 저장해야 여기에 나옵니다.</p>':''}${miss.length?`<p class="hint noprint">아직 비어 있는 칸: ${miss.join(', ')}</p>`:''}
-  <section><small>MY REPORT · ${esc(me.sid)} ${esc(me.name)}</small><h2 class="big">${esc(p?.q||'나의 데이터 탐구')}</h2></section>
-  ${p?`<section><h2>탐구 설계</h2>${part('plan',p)}</section>`:''}${a?`<section><h2>분석 결과</h2>${part('run',a)}</section>`:''}${f?`<section><h2>나의 인사이트</h2>${part('five',f)}</section>`:''}${b?`<section><h2>돌아보기</h2>${part('back',b)}</section>`:''}${past.length?`<section><h2>여기까지 온 과정</h2><p class="muted noprint">1·2일차에 쓴 글을 자동으로 가져왔습니다. 다시 쓰지 않아도 됩니다.</p>${past.map(([n,t])=>`<div class="st"><h3>${n}</h3><p style="white-space:pre-wrap">${esc(t)}</p></div>`).join('')}</section>`:''}
-  <div class="noprint"><p class="muted">발표할 때 그래프는 Colab 노트북에서 보여 주세요.</p><div class="row"><button class="main" id="cp">복사하기</button><button id="pr">인쇄하기</button></div>${RAW}</div>`)
-  $('cp').onclick=e=>copy(e.target,['[탐구 설계]',...mnLines('plan',p),'','[분석 결과]',...mnLines('run',a),'','[나의 인사이트]',...mnLines('five',f),'','[돌아보기]',...mnLines('back',b),...(past.length?['','[여기까지 온 과정]',...past.map(x=>x.join('\n'))]:[])].join('\n'))
-  $('pr').onclick=()=>print();return
+  const past=mnPast(rec),link=saved.run?.link,pics=mnPics(rec)
+  if(!saved.plan&&!saved.run&&!saved.five&&!saved.back&&!past.length)return show('<section><p>아직 저장한 내용이 없습니다. 설계서부터 써 주세요.</p></section>')
+  const miss=['plan','run','five','back'].flatMap(k=>mnEmpty(k,saved[k]))
+  const G=[...MNG.map(([n,k,ids,label])=>[n,MN[k].filter(([i])=>ids.includes(i)&&saved[k]?.[i]).map(([i,t])=>[t,saved[k][i]]),label]),['여기까지 온 과정 (1·2일차)',past,true]].filter(g=>g[1].length||(g[0]==='분석 결과'&&pics.length))
+  const all=([,items,label])=>items.map(([t,x])=>label?`${t}: ${x}`:x).join('\n')
+  show(`${un.plan||un.run||un.five||un.back?'<p class="hint">저장하지 않은 내용이 있습니다. 저장해야 여기에 나옵니다.</p>':''}${miss.length?`<p class="hint">아직 비어 있는 칸: ${miss.join(', ')}</p>`:''}
+  <section><small>MY REPORT · ${esc(me.sid)} ${esc(me.name)}</small><h2 class="big">${esc(saved.plan?.q||'나의 데이터 탐구')}</h2><p>학교 서식의 칸에 맞는 묶음을 복사해 붙여 넣으세요. 한 칸만 필요하면 그 칸의 <b>복사</b>를 누릅니다.</p>${mnUrl(link)?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">내 Colab 노트북 열기</a>`:'<p class="muted">② 분석 결과에 Colab 주소를 붙여 두면 여기에서 바로 열 수 있습니다.</p>'}</section>
+  ${G.map((g,i)=>`<section><div class="row" style="justify-content:space-between"><h2>${g[0]}</h2>${g[1].length?`<button class="main" data-g="${i}">묶음 복사</button>`:''}</div>${g[1].map(([t,x],j)=>`<div class="st"><div class="row" style="justify-content:space-between"><h3>${t}</h3><button data-g="${i}" data-i="${j}" aria-label="${t} 복사">복사</button></div><p style="white-space:pre-wrap">${esc(x)}</p></div>`).join('')}${g[0]==='분석 결과'?mnPicHtml(pics,true):''}</section>`).join('')}
+  <div class="row"><button id="cp">전체 복사</button></div><p class="err" id="err" role="alert"></p>${RAW}`)
+  /* 어디까지 옮겼는지 알 수 있게 복사한 단추에 표시를 남긴다 */
+  const did=(b,t='✓ 복사함')=>b.textContent=t
+  const put=async(b,text)=>{try{await navigator.clipboard.writeText(text);did(b)}catch{$('raw').hidden=false;$('raw').value=text;$('raw').select()}}
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>put(b,b.dataset.i?G[b.dataset.g][1][b.dataset.i][1]:all(G[b.dataset.g])))
+  app.querySelectorAll('[data-pc]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':mnPng(pics[b.dataset.pc])})]);did(b)}catch{$('err').textContent='이 브라우저에서는 그림을 복사할 수 없습니다. 그림 저장을 눌러 주세요.'}})
+  app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=async()=>{const u=URL.createObjectURL(await mnPng(pics[b.dataset.ps])),l=document.createElement('a');l.href=u;l.download=`그래프${+b.dataset.ps+1}.png`;l.click();setTimeout(()=>URL.revokeObjectURL(u),5000);did(b,'✓ 저장함')})
+  $('cp').onclick=e=>put(e.target,G.filter(g=>g[1].length).map(g=>`[${g[0]}]\n${all([g[0],g[1],true])}`).join('\n\n'));return
  }
 
  const isPlan=tab==='plan',isRun=tab==='run',isBack=tab==='back',v={...val(tab)},keep=()=>{un[tab]=v;setDraft('mine',un)}
@@ -100,8 +121,8 @@ function mine(tab){
  const field=([i,n,hint,ex])=>`<div class="nb"><label for="m_${i}"><b>${n}</b> <span class="muted">${hint}</span></label>
   ${i==='life'&&life?`<div class="askbox"><small>1일차에 찾은 내 생활의 질문</small><p>${esc(life)}</p><small>지금 다시 본다면 무엇을, 어떻게 확인해 보고 싶나요?</small></div>`:''}
   <textarea id="m_${i}" maxlength="${i==='ans'?1500:i==='chk'?500:isBack?300:400}" style="min-height:${i==='ans'?200:72}px;margin-top:5px">${esc(v[i])}</textarea>${ex?`<small>예: ${ex}</small>`:''}</div>`
- const runTop=()=>`<section><h2>10차시 Colab 파일 고르기</h2><p>1. Colab에서 <b>파일 → 다운로드 → .ipynb 다운로드</b>를 누릅니다.<br>2. 아래에서 그 파일을 고릅니다. <b>바로 채워지고 저장됩니다.</b></p><input type="file" id="fi" aria-label="10차시 Colab 파일 고르기"><p class="err" id="er1" role="alert"></p><p class="okline" id="ok1" role="status"></p></section>`
- const runLink=()=>`<details${v.link?' open':''}><summary>선생님께 노트북 링크도 보내고 싶다면 (선택)</summary><p class="muted">Colab 오른쪽 위의 <b>공유</b>에서 볼 수 있는 사람을 정하고 링크를 복사해 붙여 넣은 뒤 저장합니다. 링크가 열리는 사람은 파일 이름의 학번과 이름도 볼 수 있습니다. MY REPORT에는 나오지 않습니다.</p><label class="f">Colab 링크<input id="m_link" maxlength="300" value="${esc(v.link)}"></label></details>`
+ const runTop=()=>`<section><h2>10차시 Colab 파일 고르기</h2><p>1. Colab에서 <b>파일 → 다운로드 → .ipynb 다운로드</b>를 누릅니다.<br>2. 아래에서 그 파일을 고릅니다. <b>바로 채워지고 저장됩니다.</b></p><input type="file" id="fi" aria-label="10차시 Colab 파일 고르기"><p class="err" id="er1" role="alert"></p><p class="okline" id="ok1" role="status"></p><div id="pv">${mnPicHtml(mnPics(rec))}</div></section>`
+ const runLink=()=>`<div class="nb"><label for="m_link"><b>내 노트북 주소</b> <span class="muted">(선택) 나중에 찾기 쉽게 Colab 주소창의 주소를 붙여 두세요.</span></label><input id="m_link" maxlength="300" value="${esc(v.link)}" placeholder="https://colab.research.google.com/drive/…" style="margin-top:5px"><small>공유 설정은 바꾸지 않아도 됩니다. MY REPORT에서 바로 열 수 있습니다.</small></div>`
  const [bt,ba]=isPlan?mnSplit(v.book):[]
  const planTop=()=>`<section><h2>탐구 작품</h2><p class="muted">${rd?'독서 미션에서 정한 책입니다.':'아직 독서 미션에서 책을 정하지 않았습니다. 여기에 바로 써도 됩니다.'}</p><label class="f">제목<input id="m_bt" maxlength="60" value="${esc(bt)}"></label><label class="f">작가<input id="m_ba" maxlength="40" value="${esc(ba)}"></label></section>
  <section><h2>STEP 01. 작품에서 탐구할 문제 발견하기</h2><p class="muted">${notes.length?'독서 미션에 쓴 글을 가져왔습니다. 다시 쓰지 않아도 됩니다. 달라진 것이 있으면 고치세요.':'독서 미션에 쓴 장면이 아직 없습니다. 아래 도움말을 보면서 여기에 쓰세요.'}</p>
@@ -126,18 +147,26 @@ function mine(tab){
   $('ok').textContent=''
   const d=Object.fromEntries(MN[tab].map(([i])=>[i,(v[i]||'').trim()]))
   if(!Object.values(d).some(Boolean))throw new Error('한 칸 이상 쓴 뒤에 저장해 주세요.')
-  if(d.link&&!mnUrl(d.link))throw new Error('Colab 링크는 https://colab.research.google.com/ 으로 시작하는 주소를 넣어 주세요.')
+  if(d.link&&!mnUrl(d.link))throw new Error('내 노트북 주소는 https://colab.research.google.com/ 으로 시작합니다. 주소창에서 다시 복사해 주세요.')
+  if(/\/github\//.test(d.link))throw new Error('이 주소는 선생님이 준 원본입니다. 드라이브에 저장한 내 사본의 주소를 붙여 넣어 주세요.')
   if(isRun)rec.run10=await Store.save('run10',d);else rec.mine=await Store.save('mine',{...rec.mine?.data,[tab]:d})
   Object.assign(saved,mnAll(rec));Object.assign(v,d)
   delete un[tab];setDraft('mine',Object.keys(un).length?un:null)
-  const m=left();$('ok').textContent='저장했습니다.'+(m.length?` 아직 비어 있는 칸: ${m.join(', ')}`:isPlan||isRun?'':' MY REPORT에서 한 장으로 볼 수 있습니다.')}
+  const m=left();$('ok').textContent='저장했습니다.'+(m.length?` 아직 비어 있는 칸: ${m.join(', ')}`:isPlan||isRun?'':' MY REPORT에서 서식에 맞게 복사할 수 있습니다.')}
  $('sv').onclick=()=>busy($('sv'),'err',save)
+ if(isRun)$('m_link').onchange=()=>busy($('sv'),'err',save)
  if(isRun)$('fi').onchange=e=>{const f=e.target.files[0];if(f)busy(e.target,'er1',async()=>{
   $('ok1').textContent='';if(f.size>3e7)throw new Error('파일이 너무 큽니다.')
   const x=mnRead(await f.text());e.target.value=''
   if((v.ans||v.chk)&&(v.ans!==x.ans||v.chk!==x.chk)&&!confirm('지금 있는 글을 파일의 내용으로 바꿀까요?'))return
   for(const i of ['ans','chk']){v[i]=x[i];$('m_'+i).value=x[i]}keep();await save()
-  $('ok1').textContent='파일에서 가져와 저장했습니다. 아래 내용을 확인하세요.'+(x.chk?'':' STEP 04에서 계산을 비교한 결과는 찾지 못했습니다.')})}
+  let bad=0
+  for(const [i,k] of MNP.entries()){
+   let img='';if(x.pics[i])try{img=await mnShrink('data:image/png;base64,'+x.pics[i]);if(!img)bad++}catch{bad++}
+   if(img!==(rec[k]?.data.img||''))rec[k]=await Store.save(k,{img})
+  }
+  const n=mnPics(rec).length;$('pv').innerHTML=mnPicHtml(mnPics(rec))
+  $('ok1').textContent=`파일에서 답${n?`과 그래프 ${n}개`:''}를 가져와 저장했습니다. 내용을 확인하세요.`+(bad?` 그래프 ${bad}개는 가져오지 못했습니다.`:n?'':' 그래프는 찾지 못했습니다. Colab에서 그래프를 실행하고 저장한 뒤 다시 내려받아 주세요.')+(x.chk?'':' STEP 04에서 계산을 비교한 결과는 찾지 못했습니다.')})}
  if(!isBack&&!isRun)$('cp').onclick=e=>{
   $('err').textContent=''
   if(isPlan){
