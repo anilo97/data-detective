@@ -1,4 +1,4 @@
-/* 3일차 나의 데이터 탐구: 설계서(09차시), 인사이트(11차시), 돌아보기(12차시), MY REPORT. 저장 형태 = {plan:{book,scene,q,h,who,rule,src,how}, five:{claim,ev,why,limit,idea}, back:{hard,change,life}}
+/* WEB-09 나의 데이터 탐구(3일차): 설계서(09차시), 인사이트(11차시), 돌아보기(12차시), MY REPORT. 저장 형태 = {plan:{book,scene,q,h,who,rule,src,how}, five:{claim,ev,why,limit,idea}, back:{hard,change,life}}
    칸 이름과 순서는 노션 09·11차시, COLAB-10의 plan과 같다. */
 const MN={
  plan:[['book','탐구 작품','제목과 작가','현진건 「운수 좋은 날」'],
@@ -33,12 +33,15 @@ function mnPast(r){
 
 function mine(tab){
  const saved=rec.mine?.data||{},rd=rec.read?.data,un=draft('mine')||{}
- tab||=saved.back||un.back?'back':saved.five||un.five?'five':'plan'
+ /* 쓰던 단계를 연다. 다 썼으면 처음(설계서)부터 보여 준다 */
+ tab||=mnDone(saved)&&!Object.keys(un).length?'plan':saved.back||un.back?'back':saved.five||un.five?'five':'plan'
  const val=k=>un[k]||saved[k]||(k==='plan'&&rd?{book:`${rd.book.a} 「${rd.book.t}」`}:{})
  const go=t=>{mine(t);scrollTo(0,0)}
  const tabs=[['plan','① 설계서'],['five','② 인사이트'],['back','③ 돌아보기'],['report','④ MY REPORT']]
+ const nx=tabs[tabs.findIndex(t=>t[0]===tab)+1]
  const show=html=>{
-  page(`<div class="noprint"><span class="tag">3일차 · 09, 11, 12차시</span><h1>나의 데이터 탐구</h1><div class="chips" id="tb">${tabs.map(([k,n])=>`<button type="button" aria-pressed="${k===tab}">${n}</button>`).join('')}</div></div>`+html)
+  page(`<div class="noprint"><span class="tag">WEB-09 · 09, 11, 12차시</span><h1>나의 데이터 탐구</h1><p>이제 <b>내가 고른 책</b>으로 탐구합니다. 「소나기」에서 함께 한 과정을 내 주제로 처음부터 해 봅시다.</p><div class="chips" id="tb">${tabs.map(([k,n])=>`<button type="button" aria-pressed="${k===tab}">${n}</button>`).join('')}</div></div>`+html+(nx?`<button type="button" class="noprint" id="nx" style="margin-top:14px">다음: ${nx[1]} →</button>`:''))
+  if(nx)$('nx').onclick=()=>go(nx[0])
   $('tb').childNodes.forEach((b,i)=>b.onclick=()=>go(tabs[i][0]))
  }
  /* 복사가 막힌 브라우저에서는 글을 펼쳐 직접 복사하게 한다 */
