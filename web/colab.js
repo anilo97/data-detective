@@ -222,10 +222,13 @@ function cRead(text){
 /* 질문과 답 목록. 학생 화면과 선생님 화면의 ‘모두 보기’에서 함께 쓴다. */
 const cAll=(n,d)=>`<ul class="plain">${C1[n].q.map(q=>{const v=d.a[q[0]];return`<li><small>${esc(cPlain(q[1]))}</small>${v?`<p class="quote">${esc(v)}</p>`:`<br><span class="muted">${v===''?'빈칸':'칸을 찾지 못함'}</span>`}</li>`}).join('')}</ul>`
 const cDone=r=>Object.keys(C1).every(n=>r[cKey(n)])
+/* 답에서 처음부터 적혀 있던 질문과 쓰지 않은 줄을 뺀다. 숫자를 채우는 줄(___)은 무엇의 숫자인지 알 수 있게 그대로 둔다. */
+const cOnly=(q,v)=>{const T=q[2].split('\n').map(t=>t.trim()).filter(Boolean)
+ return v.split('\n').map(l=>l.trim()).filter(l=>!T.includes(l)).map(l=>{const t=T.find(t=>!t.includes('___')&&l.startsWith(t));return(t?l.slice(t.length):l).replace(/^- /,'').trim()}).filter(Boolean).join(' / ')}
 /* 선생님 화면: 등록한 차시, 먼저 보일 답, 모두 보기 */
 function cTeacher(r){
  const a=Object.keys(C1).filter(n=>r[cKey(n)]);if(!a.length)return null
- const lines=a.flatMap(n=>C1[n].q.filter(q=>q[3]&&r[cKey(n)].data.a[q[0]]).map(q=>`${q[3]}: ${r[cKey(n)].data.a[q[0]].replace(/^- /gm,'').replace(/\s*\n\s*/g,' / ')}`))
+ const lines=a.flatMap(n=>C1[n].q.filter(q=>q[3]).map(q=>[q[3],cOnly(q,r[cKey(n)].data.a[q[0]]||'')]).filter(x=>x[1]).map(x=>x.join(': ')))
  return{meta:a.map(n=>`${n}차시 ${C1[n].q.length}칸 중 ${cCount(n,r[cKey(n)].data)}칸 씀`).join(' · '),lines:lines.length?lines:['생각을 쓰는 칸이 비어 있습니다.'],all:a.map(n=>`<h3>${n}차시 ${esc(C1[n].title)}</h3>${cAll(n,r[cKey(n)].data)}`).join('')}
 }
 
