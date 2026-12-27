@@ -1,4 +1,4 @@
-/* 3일차 나의 데이터 탐구: 설계서(09차시), 인사이트(11차시), MY REPORT. 저장 형태 = {plan:{book,scene,q,h,who,rule,src,how}, five:{claim,ev,why,limit,idea}}
+/* 3일차 나의 데이터 탐구: 설계서(09차시), 인사이트(11차시), 돌아보기(12차시), MY REPORT. 저장 형태 = {plan:{book,scene,q,h,who,rule,src,how}, five:{claim,ev,why,limit,idea}, back:{hard,change,life}}
    칸 이름과 순서는 노션 09·11차시, COLAB-10의 plan과 같다. */
 const MN={
  plan:[['book','탐구 작품','제목과 작가','현진건 「운수 좋은 날」'],
@@ -9,21 +9,24 @@ const MN={
   ['rule','분석 기준','어디까지 넣고, 무엇을 기준으로 나누나요?','작품에서 운임이 확인되는 네 차례 운행'],
   ['src','데이터 확보','어디에서 어떻게 구하나요?','현진건 「운수 좋은 날」에서 직접 추출'],
   ['how','분석 방법과 시각화','무엇을 계산하고 어떤 그래프로 그리나요?','합계와 비율, 막대그래프']],
- five:[['claim','주장','탐구 질문에 대한 나의 답'],['ev','증거','주장을 뒷받침하는 숫자. 나의 답 표에서 가져오세요.'],['why','추론','이 증거가 주장을 뒷받침하는 이유'],['limit','한계','이번 분석으로 알 수 없는 것과 그 이유'],['idea','제안','작품 속 문제에 도움이 될 방법, 작품의 새로운 해석, 다음에 할 탐구 중 하나']]
+ five:[['claim','주장','탐구 질문에 대한 나의 답'],['ev','증거','주장을 뒷받침하는 숫자. 나의 답 표에서 가져오세요.'],['why','추론','이 증거가 주장을 뒷받침하는 이유'],['limit','한계','이번 분석으로 알 수 없는 것과 그 이유'],['idea','제안','작품 속 문제에 도움이 될 방법, 작품의 새로운 해석, 다음에 할 탐구 중 하나']],
+ back:[['hard','어려움과 해결','무엇이 어려웠고 어떻게 해결했나요?','작품과 관련된 공공데이터를 찾지 못했다. 그래서 작품에 나온 운임을 직접 표로 만들었다.'],
+  ['change','달라진 생각','데이터나 작품을 보는 생각이 어떻게 달라졌나요?','데이터는 찾는 것인 줄만 알았는데, 이야기 속에서 직접 만들 수도 있다는 것을 알았다.'],
+  ['life','생활에서 해 볼 탐구','내 생활이나 관심 분야에서 무엇을 데이터로 확인해 보고 싶나요?','요일에 따라 급식 잔반이 정말 다른지 일주일 동안 무게를 재어 확인해 보고 싶다.']]
 }
 const mnEmpty=(k,v)=>MN[k].filter(([i])=>i!=='h'&&!v?.[i]).map(x=>x[1])
-const mnDone=d=>!!d&&!mnEmpty('plan',d.plan).length&&!mnEmpty('five',d.five).length
+const mnDone=d=>!!d&&!mnEmpty('plan',d.plan).length&&!mnEmpty('five',d.five).length&&!mnEmpty('back',d.back).length
 const mnLines=(k,v)=>MN[k].filter(([i])=>v?.[i]).map(([i,n])=>`${n}: ${v[i]}`)
 /* 선생님 화면 */
-const mnState=r=>!r?null:mnDone(r.data)?'3일차 완료':r.data.five?'인사이트 중':'설계서 중'
+const mnState=r=>!r?null:mnDone(r.data)?'3일차 완료':r.data.back?'돌아보기 중':r.data.five?'인사이트 중':'설계서 중'
 const mnTeacher=(r,k)=>r?.data[k]?{meta:mnEmpty(k,r.data[k]).length?`아직 비어 있는 칸: ${mnEmpty(k,r.data[k]).join(', ')}`:'',lines:mnLines(k,r.data[k])}:null
 
 function mine(tab){
  const saved=rec.mine?.data||{},rd=rec.read?.data,un=draft('mine')||{}
- tab||=saved.five||un.five?'five':'plan'
+ tab||=saved.back||un.back?'back':saved.five||un.five?'five':'plan'
  const val=k=>un[k]||saved[k]||(k==='plan'&&rd?{book:`${rd.book.a} 「${rd.book.t}」`}:{})
  const go=t=>{mine(t);scrollTo(0,0)}
- const tabs=[['plan','① 설계서'],['five','② 인사이트'],['report','③ MY REPORT']]
+ const tabs=[['plan','① 설계서'],['five','② 인사이트'],['back','③ 돌아보기'],['report','④ MY REPORT']]
  const show=html=>{
   page(`<div class="noprint"><span class="tag">3일차 · 09, 11, 12차시</span><h1>나의 데이터 탐구</h1><div class="chips" id="tb">${tabs.map(([k,n])=>`<button type="button" aria-pressed="${k===tab}">${n}</button>`).join('')}</div></div>`+html)
   $('tb').childNodes.forEach((b,i)=>b.onclick=()=>go(tabs[i][0]))
@@ -34,29 +37,29 @@ function mine(tab){
  const one=s=>s.replace(/\s+/g,' ').trim()
 
  if(tab==='report'){
-  const p=saved.plan,f=saved.five
-  if(!p&&!f)return show('<section><p>아직 저장한 내용이 없습니다. 설계서부터 써 주세요.</p></section>')
-  const miss=[...mnEmpty('plan',p),...mnEmpty('five',f)],part=(k,v)=>MN[k].filter(([i])=>v?.[i]).map(([i,n])=>`<div class="st"><h3>${n}</h3><p style="white-space:pre-wrap">${esc(v[i])}</p></div>`).join('')
-  show(`${un.plan||un.five?'<p class="hint noprint">저장하지 않은 내용이 있습니다. 저장해야 여기에 나옵니다.</p>':''}${miss.length?`<p class="hint noprint">아직 비어 있는 칸: ${miss.join(', ')}</p>`:''}
+  const p=saved.plan,f=saved.five,b=saved.back
+  if(!p&&!f&&!b)return show('<section><p>아직 저장한 내용이 없습니다. 설계서부터 써 주세요.</p></section>')
+  const miss=[...mnEmpty('plan',p),...mnEmpty('five',f),...mnEmpty('back',b)],part=(k,v)=>MN[k].filter(([i])=>v?.[i]).map(([i,n])=>`<div class="st"><h3>${n}</h3><p style="white-space:pre-wrap">${esc(v[i])}</p></div>`).join('')
+  show(`${un.plan||un.five||un.back?'<p class="hint noprint">저장하지 않은 내용이 있습니다. 저장해야 여기에 나옵니다.</p>':''}${miss.length?`<p class="hint noprint">아직 비어 있는 칸: ${miss.join(', ')}</p>`:''}
   <section><small>MY REPORT · ${esc(me.sid)} ${esc(me.name)}</small><h2 class="big">${esc(p?.q||'나의 데이터 탐구')}</h2></section>
-  ${p?`<section><h2>탐구 설계</h2>${part('plan',p)}</section>`:''}${f?`<section><h2>나의 인사이트</h2>${part('five',f)}</section>`:''}
+  ${p?`<section><h2>탐구 설계</h2>${part('plan',p)}</section>`:''}${f?`<section><h2>나의 인사이트</h2>${part('five',f)}</section>`:''}${b?`<section><h2>돌아보기</h2>${part('back',b)}</section>`:''}
   <div class="noprint"><p class="muted">발표할 때 그래프는 Colab 노트북에서 보여 주세요.</p><div class="row"><button class="main" id="cp">복사하기</button><button id="pr">인쇄하기</button></div>${RAW}</div>`)
-  $('cp').onclick=e=>copy(e.target,['[탐구 설계]',...mnLines('plan',p),'','[나의 인사이트]',...mnLines('five',f)].join('\n'))
+  $('cp').onclick=e=>copy(e.target,['[탐구 설계]',...mnLines('plan',p),'','[나의 인사이트]',...mnLines('five',f),'','[돌아보기]',...mnLines('back',b)].join('\n'))
   $('pr').onclick=()=>print();return
  }
 
- const isPlan=tab==='plan',v={...val(tab)},keep=()=>{un[tab]=v;setDraft('mine',un)}
+ const isPlan=tab==='plan',isBack=tab==='back',v={...val(tab)},keep=()=>{un[tab]=v;setDraft('mine',un)}
  const left=()=>mnEmpty(tab,v)
  const notes=isPlan&&rd?.done?rd.notes:[]
  const p=val('plan')
- const before=isPlan?'':`<section><h2>나의 탐구 질문</h2>${p.q?`<p class="quote">${esc(p.q)}</p>${p.h?`<small>가설</small><p class="quote">${esc(p.h)}</p>`:''}`:'<p class="hint">설계서에 탐구 질문을 먼저 써 주세요.</p>'}</section>`
+ const before=isPlan||isBack?'':`<section><h2>나의 탐구 질문</h2>${p.q?`<p class="quote">${esc(p.q)}</p>${p.h?`<small>가설</small><p class="quote">${esc(p.h)}</p>`:''}`:'<p class="hint">설계서에 탐구 질문을 먼저 써 주세요.</p>'}</section>`
  const field=([i,n,hint,ex])=>`<div class="nb"><label for="m_${i}"><b>${n}</b> <span class="muted">${hint}</span></label>
   ${i==='scene'?notes.map((x,j)=>`<div class="askbox"><small>독서 미션에 쓴 장면과 궁금한 점</small><p>${esc(x.s)}<br>${esc(x.q)}</p><button type="button" data-n="${j}">이 내용 가져오기</button></div>`).join(''):''}
-  <textarea id="m_${i}" maxlength="400" style="min-height:${i==='book'?46:72}px;margin-top:5px">${esc(v[i])}</textarea>${ex?`<small>예: ${ex}</small>`:''}</div>`
- show(before+`<section><h2>${isPlan?'탐구 설계서':'나의 인사이트 다섯 칸'}</h2><p class="muted">${isPlan?'다 쓰지 못해도 저장할 수 있습니다. 분석하다가 계획이 바뀌면 고쳐서 다시 저장하세요.':'한 칸에 한두 문장이면 충분합니다. 12차시 발표에 그대로 사용합니다.'}</p>${MN[tab].map(field).join('')}</section>
+  <textarea id="m_${i}" maxlength="${isBack?300:400}" style="min-height:${i==='book'?46:72}px;margin-top:5px">${esc(v[i])}</textarea>${ex?`<small>예: ${ex}</small>`:''}</div>`
+ show(before+`<section><h2>${isPlan?'탐구 설계서':isBack?'돌아보기':'나의 인사이트 다섯 칸'}</h2><p class="muted">${isPlan?'다 쓰지 못해도 저장할 수 있습니다. 분석하다가 계획이 바뀌면 고쳐서 다시 저장하세요.':isBack?'분석 결과를 다시 쓰지 말고, 내가 겪고 배운 것을 한 칸에 한두 문장으로 쓰세요.':'한 칸에 한두 문장이면 충분합니다. 12차시 발표에 그대로 사용합니다.'}</p>${MN[tab].map(field).join('')}</section>
  <p class="err" id="err" role="alert"></p><p class="okline" id="ok" role="status"></p>
- <div class="row"><button class="main" id="sv">저장하기</button><button id="cp">${isPlan?'Colab용으로 복사':'AI 검토용으로 복사'}</button></div>
- <p class="muted">${isPlan?'복사한 글은 COLAB-10에서 <b>plan</b>의 따옴표 세 개(""") 사이에 있는 예시를 지우고 붙여 넣으세요.':'복사한 글을 AI에게 보내고, 받은 의견을 보고 고칠 칸만 고치세요.'}</p>${RAW}`)
+ <div class="row"><button class="main" id="sv">저장하기</button>${isBack?'':`<button id="cp">${isPlan?'Colab용으로 복사':'AI 검토용으로 복사'}</button>`}</div>
+ <p class="muted">${isBack?'':isPlan?'복사한 글은 COLAB-10에서 <b>plan</b>의 따옴표 세 개(""") 사이에 있는 예시를 지우고 붙여 넣으세요.':'복사한 글을 AI에게 보내고, 받은 의견을 보고 고칠 칸만 고치세요.'}</p>${RAW}`)
  MN[tab].forEach(([i])=>$('m_'+i).oninput=e=>{v[i]=e.target.value;$('ok').textContent='';keep()})
  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=notes[b.dataset.n],t=$('m_scene');t.value=((t.value.trim()?t.value.trim()+'\n':'')+n.s+' '+n.q).slice(0,400);t.oninput({target:t});t.focus()})
  $('sv').onclick=()=>busy($('sv'),'err',async()=>{
@@ -66,7 +69,7 @@ function mine(tab){
   rec.mine=await Store.save('mine',{...rec.mine?.data,[tab]:d});Object.assign(saved,rec.mine.data);Object.assign(v,d)
   delete un[tab];setDraft('mine',Object.keys(un).length?un:null)
   const m=left();$('ok').textContent='저장했습니다.'+(m.length?` 아직 비어 있는 칸: ${m.join(', ')}`:isPlan?'':' MY REPORT에서 한 장으로 볼 수 있습니다.')})
- $('cp').onclick=e=>{
+ if(!isBack)$('cp').onclick=e=>{
   $('err').textContent=''
   if(isPlan){
    if(!v.q?.trim())return $('err').textContent='탐구 질문을 쓴 뒤에 복사해 주세요.'
