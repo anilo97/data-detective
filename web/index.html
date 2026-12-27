@@ -1,8 +1,8 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 워크북 · DATA DETECTIVE</title>
-<link rel="stylesheet" href="style.css?v=20261228f">
+<link rel="stylesheet" href="style.css?v=20261228g">
 <div class="demo">시안입니다. 기록은 이 브라우저에만 저장됩니다. 실제로 쓰는 비밀번호는 넣지 마세요.</div>
 <main id="app"></main>
-<script src="config.js?v=20261228f"></script><script src="store.js?v=20261228f"></script><script src="web03.js?v=20261228f"></script><script src="web04.js?v=20261228f"></script><script src="web05.js?v=20261228f"></script><script src="web06.js?v=20261228f"></script><script src="colab.js?v=20261228f"></script><script src="read.js?v=20261228f"></script><script src="web07.js?v=20261228f"></script><script src="web08.js?v=20261228f"></script><script src="mine.js?v=20261228f"></script><script src="lab.js?v=20261228f"></script>
+<script src="config.js?v=20261228g"></script><script src="store.js?v=20261228g"></script><script src="web03.js?v=20261228g"></script><script src="web04.js?v=20261228g"></script><script src="web05.js?v=20261228g"></script><script src="web06.js?v=20261228g"></script><script src="colab.js?v=20261228g"></script><script src="read.js?v=20261228g"></script><script src="web07.js?v=20261228g"></script><script src="web08.js?v=20261228g"></script><script src="mine.js?v=20261228g"></script><script src="lab.js?v=20261228g"></script>
 <script>
 const app=document.getElementById('app'),$=id=>document.getElementById(id)
 const FORE='<div class="fore"><b>내일 예보</b><span>토요일</span><span>비</span><span>최고 29℃</span><span>8mm</span><span class="push">우산과 부채를 합쳐 100개 준비</span></div>'
@@ -41,7 +41,7 @@ function auth(up){
   if((await Store.me()).role==='teacher')return location.replace('teacher.html')
   await route()})}
 }
-const finished=k=>k==='mine'?mnDone(rec.mine?.data):k==='colab'?cDone(rec):k==='web08'?!!rec.insight08?.data.done:k==='web02'?rec.web02?.data.umbrella!=null:['web03','web04','web05','read','web07'].includes(k)?!!rec[k]?.data.done:!!rec[k]
+const finished=k=>k==='mine'?mnDone(mnAll(rec)):k==='colab'?cDone(rec):k==='web08'?!!rec.insight08?.data.done:k==='web02'?rec.web02?.data.umbrella!=null:['web03','web04','web05','read','web07'].includes(k)?!!rec[k]?.data.done:!!rec[k]
 function home(){
  page(`<h1>${esc(me.name)} 탐정의 활동 목록</h1>`+LIST.map(([d,a])=>`<section><h2>${d}</h2>${a.map(([n,t,k])=>k?k==='lab'?`<div class="item"><span>${n}</span><span>${t}</span><span class="push"><a class="btn" href="#lab">열기</a></span></div>`:`<div class="item"><span>${n}</span><span>${t}</span><span class="push">${finished(k)?'완료 ':''}<a class="btn${finished(k)?'':' main'}" href="#${k}">${finished(k)?'다시 보기':'시작하기'}</a></span></div>`:'').join('')}</section>`).join(''))
 }

@@ -1,11 +1,11 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>선생님 화면 · DATA DETECTIVE</title>
-<link rel="stylesheet" href="style.css?v=20261228f">
+<link rel="stylesheet" href="style.css?v=20261228g">
 <div class="demo">시안입니다. ‘예시’ 학생의 기록은 모두 지어낸 것입니다. 실제로는 선생님 계정으로 로그인해야 열립니다.</div>
 <main class="wide"><header><b class="logo">DATA DETECTIVE</b><small>선생님 화면</small><button class="push" id="re">새로 고침</button><a class="btn" href="index.html#home">학생 화면</a><button id="out" hidden>로그아웃</button></header>
 <div id="board" hidden>
 <h1>학생별 활동 기록</h1><div class="chips" id="flt"></div>
 <div class="cols"><section><table id="list"><thead><tr><th>학번</th><th>이름</th><th>1차<br>우산</th><th>2차<br>우산</th><th>최종<br>우산</th><th>진행</th></tr></thead><tbody></tbody></table></section><section id="one" aria-live="polite"></section></div></div></main>
-<script src="config.js?v=20261228f"></script><script src="store.js?v=20261228f"></script><script src="web03.js?v=20261228f"></script><script src="web04.js?v=20261228f"></script><script src="web05.js?v=20261228f"></script><script src="web06.js?v=20261228f"></script><script src="colab.js?v=20261228f"></script><script src="read.js?v=20261228f"></script><script src="web07.js?v=20261228f"></script><script src="web08.js?v=20261228f"></script><script src="mine.js?v=20261228f"></script>
+<script src="config.js?v=20261228g"></script><script src="store.js?v=20261228g"></script><script src="web03.js?v=20261228g"></script><script src="web04.js?v=20261228g"></script><script src="web05.js?v=20261228g"></script><script src="web06.js?v=20261228g"></script><script src="colab.js?v=20261228g"></script><script src="read.js?v=20261228g"></script><script src="web07.js?v=20261228g"></script><script src="web08.js?v=20261228g"></script><script src="mine.js?v=20261228g"></script>
 <script>
 const $=id=>document.getElementById(id)
 const R=(data,history=[])=>({data,history:history.map(data=>({data}))})
@@ -20,6 +20,7 @@ const FAKE=[
   web07:R({scene:'두 사람이 들판과 산으로 놀러 가는 장면',view:'격차',first:'요즘 고등학생도 이렇게 밖에서 놀 시간이 있을까?',type:'비교형',q:'고등학생의 하루 야외 활동 시간은 평일과 주말에 얼마나 다를까?',data:'요일, 학생별 야외 활동 시간',how:'직접 조사하기',done:true}),
   colab02:R({a:{...Object.fromEntries(C1['02'].q.map(q=>[q[0],''])),...Object.fromEntries(C1['02'].q.filter(q=>q[3]).map((q,i)=>[q[0],['비가 온 날인데 0mm로 바뀌어서 강수량과 우산의 관계가 약해 보일 수 있다.','- 가장 크게 달라진 통계량: 우산 판매량의 평균과 최댓값\n- 그 값을 크게 바꾼 기록: 잘못 적힌 큰 값 하나\n- 강수량이 비어 있는 기록을 지우지 않은 이유: 우산과 부채 판매량은 쓸 수 있어서'][i]]))}}),
   insight08:R({region:'북구',rule:W8.rules[2],ev:[1,2],why:'기준을 1km로 넓혀도 공원이 없는 학교가 두 곳 남아, 이 학생들은 공원에 가기가 특히 어렵다고 보았다.',limit:W8.limits[1],idea:'북구의 두 학교에서 실제로 걸어가는 길을 먼저 조사하고, 학교 안 쉼터를 만들 수 있는지 살펴보자.',done:true}),
+  run10:R({ans:'1. 질문: 김 첨지의 하루 수입은 가장 비싼 운행 한 번에 얼마나 의존했을까?\n결과: 가장 높은 운임 150전이 전체 290전의 51.7%를 차지했다.\n얻은 방법: 운임의 합계를 구하고 가장 높은 운임의 비율을 계산했다.\n\n가설과 비교하면: 가설과 같다',chk:'직접 계산: 150 / (30 + 50 + 150 + 60) * 100\n내가 계산한 값 51.72, AI의 결과 51.72. 두 값이 같았다.',link:''}),
   mine:R({plan:Object.fromEntries(MN.plan.map(x=>[x[0],x[3]])),five:{claim:'작품에 기록된 김 첨지의 하루 운임 수입은 운행 한 번에 크게 의존하고 있었다.',ev:'전체 운임 290전 중 한 번이 150전(약 51.7%)이었다. 나머지 세 번을 모두 합하면 140전이었다.',why:'한 번의 운임이 나머지를 모두 합한 것보다 많으므로, 그 운행을 못 했다면 수입이 절반 아래로 줄어든다.',limit:'하루 기록뿐이라 평소 수입은 알 수 없다. 운행 시간과 비용도 반영하지 못했다.',idea:'건별로 수입을 얻는 오늘날 직업의 소득 변동성과 비교해 보고 싶다.'},back:Object.fromEntries(MN.back.map(x=>[x[0],x[3]]))})}},
  {sid:'9902',name:'예시 둘',records:{web01:R({umbrella:80,reason:'비가 온다고 했으니 우산이 훨씬 많이 필요하다.'}),web02:R({umbrella:72,days:['7/7','7/13'],conds:['날씨','최고기온'],reason:'비 온 날에도 30℃였던 7월 7일에는 부채가 25개 팔렸다. 부채를 조금 늘렸다.'},[{umbrella:80,days:['7/18'],conds:['날씨'],reason:'7월 18일에 비가 와서 우산이 63개 팔렸으므로 그대로 두었다.'}])}},
  {sid:'9903',name:'예시 셋',records:{web01:R({umbrella:65,reason:'비가 오면 우산을 사는 사람이 더 많을 것이다.'}),web02:R({umbrella:65,days:['7/2','7/7','7/13','7/18'],conds:['날씨','판매량'],reason:'비 온 4일 모두 우산이 부채보다 많이 팔려서 처음 생각을 유지했다.'})}},
@@ -32,7 +33,7 @@ const d3=s=>w3Lines(s.records.web03)
 const d6=s=>s.records.web06?.data
 const nums=s=>[d1(s),d2(s),d6(s)].filter(Boolean).map(d=>d.umbrella),changed=s=>new Set(nums(s)).size>1
 const pass=s=>[true,changed(s),nums(s).length>1&&!changed(s),!d2(s)||!d3(s)||!s.records.web04?.data.done||!s.records.web05?.data.done||!d6(s)||!cDone(s.records),!s.records.read][f]
-const state=s=>mnState(s.records.mine)||(s.records.insight08?.data.done?'WEB-08 완료':s.records.web07?.data.done?'WEB-07 완료':d6(s)?cDone(s.records)?s.records.read?s.records.read.data.done?'독서 완료':'책 고름':'1일차 완료':'WEB-06 완료':s.records.web05?s.records.web05.data.done?'WEB-05 완료':'WEB-05 중':s.records.web04?s.records.web04.data.done?'WEB-04 완료':'WEB-04 중':d3(s)?'WEB-03 완료':s.records.web03?'WEB-03 중':d2(s)?'WEB-02 완료':s.records.web02?'WEB-02 중':d1(s)?'WEB-01 완료':'시작 전')
+const state=s=>mnState(s.records)||(s.records.insight08?.data.done?'WEB-08 완료':s.records.web07?.data.done?'WEB-07 완료':d6(s)?cDone(s.records)?s.records.read?s.records.read.data.done?'독서 완료':'책 고름':'1일차 완료':'WEB-06 완료':s.records.web05?s.records.web05.data.done?'WEB-05 완료':'WEB-05 중':s.records.web04?s.records.web04.data.done?'WEB-04 완료':'WEB-04 중':d3(s)?'WEB-03 완료':s.records.web03?'WEB-03 중':d2(s)?'WEB-02 완료':s.records.web02?'WEB-02 중':d1(s)?'WEB-01 완료':'시작 전')
 function list(){
  const a=all.filter(pass);if(!a.includes(sel))sel=a[0]
  $('flt').innerHTML=F.map((n,i)=>`<button aria-pressed="${i===f}">${n}</button>`).join('');$('flt').childNodes.forEach((b,i)=>b.onclick=()=>{f=i;list()})
@@ -41,7 +42,7 @@ function list(){
 }
 function parts(s){
  const a=d1(s),b=d2(s),p=[],e=w4Mine(s.records.web04)
- for(const [k,n] of [['plan','나의 탐구 설계서 (3일차)'],['five','나의 인사이트 (3일차)'],['back','돌아보기 (3일차)']]){const m=mnTeacher(s.records.mine,k);p.push([n,m?.meta,'',m?.lines])}
+ for(const [k,n] of [['plan','나의 탐구 설계서 (3일차)'],['run','나의 분석 결과 (3일차)'],['five','나의 인사이트 (3일차)'],['back','돌아보기 (3일차)']]){const m=mnTeacher(s.records,k);p.push([n,m?.meta,'',m?.lines,'',m?.link])}
  p.push(['내 생활의 질문과 분석 계획 (WEB-04)',e?.meta,e?.q])
  p.push(['처음 생각 (WEB-01)',a&&`우산 ${a.umbrella}개, 부채 ${100-a.umbrella}개`,a?.reason])
  for(const h of s.records.web02?.history||[])if(h.data.umbrella!=null)p.push(['두 번째 결정, 고치기 전',`우산 ${h.data.umbrella}개 · 참고한 날 ${h.data.days.join(', ')}`,h.data.reason])
@@ -57,7 +58,7 @@ function parts(s){
 function one(){
  if(!sel)return $('one').innerHTML=''
  const s=sel,p=parts(s)
- $('one').innerHTML=`<div class="row"><h2>${esc(s.sid)} ${esc(s.name)}</h2><button class="push" id="cp">기록 복사</button></div><small>학생이 쓴 문장과 고른 내용을 그대로 모았습니다. 생활기록부 문장은 자동으로 만들지 않습니다.</small>`+p.map(([t,m,q,l,x])=>`<div class="st${q||l?'':' none'}"><h3>${t}</h3>${q||l?`${m?`<small>${esc(m)}</small>`:''}${q?`<p class="quote">${esc(q)}</p>`:`<ul class="plain">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}${x?`<details><summary>모두 보기</summary>${x}</details>`:''}`:'<small>아직 기록이 없습니다.</small>'}</div>`).join('')+(LIVE?`<div class="st"><h3>비밀번호를 잊은 학생</h3><small>새 비밀번호를 정해 학생에게 알려 주세요.</small><form class="row" id="rp"><input id="np" autocomplete="off" aria-label="새 비밀번호" placeholder="6자 이상"><button id="rb">바꾸기</button></form><p class="err" id="rm" role="status"></p></div>`:'')
+ $('one').innerHTML=`<div class="row"><h2>${esc(s.sid)} ${esc(s.name)}</h2><button class="push" id="cp">기록 복사</button></div><small>학생이 쓴 문장과 고른 내용을 그대로 모았습니다. 생활기록부 문장은 자동으로 만들지 않습니다.</small>`+p.map(([t,m,q,l,x,u])=>`<div class="st${q||l?'':' none'}"><h3>${t}</h3>${q||l?`${m?`<small>${esc(m)}</small>`:''}${q?`<p class="quote">${esc(q)}</p>`:`<ul class="plain">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}${x?`<details><summary>모두 보기</summary>${x}</details>`:''}${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">학생의 Colab 노트북 열기</a></p>`:''}`:'<small>아직 기록이 없습니다.</small>'}</div>`).join('')+(LIVE?`<div class="st"><h3>비밀번호를 잊은 학생</h3><small>새 비밀번호를 정해 학생에게 알려 주세요.</small><form class="row" id="rp"><input id="np" autocomplete="off" aria-label="새 비밀번호" placeholder="6자 이상"><button id="rb">바꾸기</button></form><p class="err" id="rm" role="status"></p></div>`:'')
  if(LIVE)$('rp').onsubmit=async e=>{e.preventDefault();const v=$('np').value;if(v.length<6)return $('rm').textContent='6자 이상으로 써 주세요.';$('rb').disabled=true;try{await Store.resetPassword(s.sid,v);$('np').value='';$('rm').textContent=s.name+' 학생의 비밀번호를 바꿨습니다.'}catch(x){$('rm').textContent=x.name==='Error'?x.message:'연결하지 못했습니다. 다시 눌러 주세요.'}$('rb').disabled=false}
  $('cp').onclick=async e=>{const t=[s.sid+' '+s.name,...p.filter(x=>x[2]||x[3]).map(([t,m,q,l])=>`\n[${t}]${m?'\n'+m:''}\n${q?`"${q}"`:l.map(x=>'- '+x).join('\n')}`)].join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='복사했습니다'}catch{e.target.textContent='복사하지 못했습니다'}}
 }
