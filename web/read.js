@@ -17,18 +17,20 @@ function read(){
  const top='<span class="tag">READ · 독서 미션</span><h1>나의 탐구 도서와 독서 기록</h1>',go=f=>{f();scrollTo(0,0)}
  const d=()=>rec.read?.data
  function choose(){
-  let field=d()?.field||'';const cur=d()?.book,mine=cur&&!RD.books.some(b=>b[0]===cur.t&&b[1]===cur.a)
+  let field=d()?.field||'';const cur=d()?.book
   page(top+`${cur?'<button type="button" id="bk" style="margin-bottom:12px">← 책을 바꾸지 않고 돌아가기</button>':''}
-  <section><h2>1. 관심 분야를 고르세요</h2><p class="muted">고르면 어울리는 책이 위로 올라옵니다.</p><div class="chips" id="fd">${Object.keys(RD.fields).map(f=>`<button type="button">${f}</button>`).join('')}</div></section>
-  <section><h2>2. 읽을 책을 한 편 고르세요</h2><p class="muted">월요일까지 읽습니다. <b>책이 있어야 해요</b>라고 적힌 작품은 책이나 전자책을 구할 수 있을 때만 고르세요.</p><p class="err" id="err" role="alert"></p><div id="bs"></div></section>
-  <section><h2>다른 책을 읽고 싶다면</h2><p class="muted">인물과 사건이 있는 이야기를 고르세요.</p><label class="f">제목<input id="bt" maxlength="60" value="${esc(mine?cur.t:'')}"></label><label class="f">작가<input id="ba" maxlength="40" value="${esc(mine?cur.a:'')}"></label><p class="err" id="er2" role="alert"></p><button id="bo" style="margin-top:12px">이 책으로 정하기</button></section>`)
+  <section><h2>1. 관심 분야를 고르세요</h2><p class="muted">고르면 아래 추천 목록에서 어울리는 책이 위로 올라옵니다.</p><div class="chips" id="fd">${Object.keys(RD.fields).map(f=>`<button type="button">${f}</button>`).join('')}</div></section>
+  <section><h2>2. 읽을 책을 쓰세요</h2><p class="muted">이미 정한 책이 있으면 제목과 작가를 쓰세요. 인물과 사건이 있는 이야기면 됩니다. 월요일까지 읽습니다.</p><label class="f">제목<input id="bt" maxlength="60" value="${esc(cur?.t)}"></label><label class="f">작가<input id="ba" maxlength="40" value="${esc(cur?.a)}"></label><p class="err" id="er2" role="alert"></p><button class="main" id="bo" style="margin-top:12px">이 책으로 정하기</button></section>
+  <section><h2>아직 책을 정하지 못했나요?</h2><p class="muted">아래에서 한 편을 고르면 됩니다. <b>책이 있어야 해요</b>라고 적힌 작품은 책이나 전자책을 구할 수 있을 때만 고르세요.</p><p class="err" id="err" role="alert"></p><div id="bs"></div></section>`)
   if(cur)$('bk').onclick=()=>go(main)
   const save=(btn,err,t,a)=>busy(btn,err,async()=>{
    if(!field)throw new Error('1번에서 관심 분야를 먼저 골라 주세요.')
    if(t.length<1||a.length<1)throw new Error('제목과 작가를 모두 써 주세요.')
-   const same=cur&&cur.t===t&&cur.a===a,had=d()?.notes?.length||draft('read')
-   if(cur&&!same&&had&&btn.dataset.sure!=='1'){btn.dataset.sure='1';throw new Error('책을 바꾸면 앞에 쓴 독서 기록이 화면에서 사라집니다. 그래도 바꾸려면 한 번 더 눌러 주세요.')}
-   rec.read=await Store.save('read',{field,book:{t,a},notes:same?d().notes:[],done:same?d().done:false});if(!same)setDraft('read');go(main)})
+   const same=cur&&cur.t===t&&cur.a===a,had=d()?.notes?.length,un=draft('read')
+   /* 전에 이 책으로 저장한 기록이 있으면 되살린다 */
+   const back=same?d():(rec.read?.history||[]).map(h=>h.data).findLast(x=>x.book.t===t&&x.book.a===a&&x.notes.length)
+   if(cur&&!same&&(had||un)&&btn.dataset.sure!=='1'){btn.dataset.sure='1';throw new Error(`${had?`책을 바꾸면 「${cur.t}」에 저장한 독서 기록이 화면에서 사라집니다. 나중에 이 책을 다시 고르면 되살아납니다.`:''}${un?`${had?' ':''}아직 저장하지 않은 글은 지워지고 되살릴 수 없습니다.`:''} 그래도 바꾸려면 한 번 더 눌러 주세요.`)}
+   rec.read=await Store.save('read',{field,book:{t,a},notes:back?.notes||[],done:back?.done||false});if(!same)setDraft('read');go(main)})
   const paint=()=>{
    $('fd').childNodes.forEach(b=>b.setAttribute('aria-pressed',b.textContent===field))
    const fit=RD.fields[field]||[],order=[...fit,...RD.books.keys()].filter((v,i,a)=>a.indexOf(v)===i)

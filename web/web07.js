@@ -1,4 +1,4 @@
-/* WEB-07 3일차 미리 연습하기(05차시 「소나기」). 함께 한 공원 탐구를 예시로 보며 다른 궁금증으로 같은 칸을 채운다. 저장 형태 = {scene, view, first 처음 궁금증, type, q 탐구 질문, data, how, done} (예전 기록에는 dist도 있다)
+/* WEB-07 문제 발견 연습하기(05차시 「소나기」). 함께 한 공원 탐구를 예시로 보며 다른 궁금증으로 같은 칸을 채운다. 저장 형태 = {scene, view, first 처음 궁금증, type, q 탐구 질문, data, how, done} (예전 기록에는 dist도 있다)
    질문 유형은 W4.types를 함께 쓴다. */
 const W7={
  scenes:['소녀가 징검다리에 앉아 물장난을 하는 장면','소년이 징검다리 앞에서 기다리는 장면','두 사람이 개울가에서 만나는 장면','두 사람이 들판과 산으로 놀러 가는 장면','갑자기 소나기가 내리는 장면'],
@@ -9,7 +9,7 @@ const W7={
 const w7Teacher=r=>r?.data.done?{meta:`장면: ${r.data.scene} · 관점: ${r.data.view}`,lines:[`처음 궁금증: ${r.data.first}`,`데이터 탐구 질문(${r.data.type}): ${r.data.q}`,`필요한 데이터: ${r.data.data} (${r.data.how})`]}:null
 
 function web07(){
- const top='<span class="tag">WEB-07 · 05차시</span><h1>3일차 미리 연습하기</h1>'+flow(0),go=f=>{f();scrollTo(0,0)}
+ const top='<span class="tag">WEB-07 · 05차시</span><h1>문제 발견 연습하기</h1>'+flow(0),go=f=>{f();scrollTo(0,0)}
  const old=rec.web07?.data
  const s=draft('web07')||(old?structuredClone(old):{scene:'',view:'',first:'',type:'',q:'',data:'',how:'',done:false})
  const keep=()=>setDraft('web07',s)
@@ -50,6 +50,7 @@ function web07(){
   page(top+`<div class="ok"><b>연습을 저장했습니다.</b></div>
   <section><h2>궁금증이 이렇게 바뀌었습니다</h2><small>${esc(d.scene)} · ${esc(d.view)}</small><p style="margin-top:10px"><b>처음 궁금증</b></p><p class="quote">${esc(d.first)}</p><p><b>데이터 탐구 질문</b> <small>${esc(d.type)}</small></p><p class="quote"><b>${esc(d.q)}</b></p><p><b>필요한 데이터</b> ${esc(d.data)} <small>${esc(d.how)}</small></p><button id="ed">고치기</button></section>
   ${r?.done?`<section><h2>내 책에서도 이렇게 합니다</h2><small>「${esc(r.book.t)}」을 읽고 궁금했던 점</small>${r.notes.map(n=>`<p class="quote">${esc(n.q)}</p>`).join('')}<p>3일차에는 이 궁금증으로 오늘 연습한 칸을 다시 채웁니다. 지금은 쓰지 않아도 됩니다.</p></section>`:''}
+  <p class="muted">계획과 데이터는 06차시에 함께, 분석은 07차시 Colab에서 합니다. 워크북에는 쓰지 않아도 됩니다. 분석을 마친 뒤 WEB-08에서 결론을 씁니다.</p>
   ${nextBtn('web07')}`)
   $('ed').onclick=()=>go(form)
  }
