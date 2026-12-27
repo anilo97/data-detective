@@ -1,17 +1,17 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 워크북 · DATA DETECTIVE</title>
-<link rel="stylesheet" href="style.css?v=20261228e">
+<link rel="stylesheet" href="style.css?v=20261228f">
 <div class="demo">시안입니다. 기록은 이 브라우저에만 저장됩니다. 실제로 쓰는 비밀번호는 넣지 마세요.</div>
 <main id="app"></main>
-<script src="config.js?v=20261228e"></script><script src="store.js?v=20261228e"></script><script src="web03.js?v=20261228e"></script><script src="web04.js?v=20261228e"></script><script src="web05.js?v=20261228e"></script><script src="web06.js?v=20261228e"></script><script src="colab.js?v=20261228e"></script><script src="read.js?v=20261228e"></script><script src="web07.js?v=20261228e"></script><script src="web08.js?v=20261228e"></script><script src="mine.js?v=20261228e"></script><script src="lab.js?v=20261228e"></script>
+<script src="config.js?v=20261228f"></script><script src="store.js?v=20261228f"></script><script src="web03.js?v=20261228f"></script><script src="web04.js?v=20261228f"></script><script src="web05.js?v=20261228f"></script><script src="web06.js?v=20261228f"></script><script src="colab.js?v=20261228f"></script><script src="read.js?v=20261228f"></script><script src="web07.js?v=20261228f"></script><script src="web08.js?v=20261228f"></script><script src="mine.js?v=20261228f"></script><script src="lab.js?v=20261228f"></script>
 <script>
 const app=document.getElementById('app'),$=id=>document.getElementById(id)
 const FORE='<div class="fore"><b>내일 예보</b><span>토요일</span><span>비</span><span>최고 29℃</span><span>8mm</span><span class="push">우산과 부채를 합쳐 100개 준비</span></div>'
 const STAGES=['문제','계획','데이터','분석','결론']
 const LIST=[
- ['1일차',[['DATA LAB','개념 실습 모아 보기','lab'],['WEB-01','첫 번째 결정','web01'],['WEB-02','두 번째 결정','web02'],['WEB-03','데이터 오류 탐정','web03'],['WEB-04','분석 방법 고르기','web04'],['WEB-05','수상한 상관관계','web05'],['WEB-06','최종 결정','web06'],['COLAB','실습 기록 등록','colab']]],
+ ['1일차 데이터 분석가의 도구 익히기',[['DATA LAB','개념 실습 모아 보기','lab'],['WEB-01','첫 번째 결정','web01'],['WEB-02','두 번째 결정','web02'],['WEB-03','데이터 오류 탐정','web03'],['WEB-04','분석 방법 고르기','web04'],['WEB-05','수상한 상관관계','web05'],['WEB-06','최종 결정','web06'],['COLAB','실습 기록 등록','colab']]],
  ['독서 미션',[['READ','탐구 도서와 독서 기록','read']]],
  ['2일차 「소나기」 공동 탐구',[['WEB-07','문제 발견 연습하기','web07'],['WEB-08','「소나기」 인사이트','web08']]],
- ['3일차',[['WEB-09','나의 데이터 탐구','mine']]]]
+ ['3일차 나만의 데이터 탐정 프로젝트',[['WEB-09','나의 데이터 탐구','mine']]]]
 let me,rec
 const flow=i=>'<ol class="flow" aria-label="데이터 탐구 과정">'+STAGES.map((s,j)=>`<li${i===j?' aria-current="step"':''}>${s}</li>`).join('')+'</ol>'
 const head=()=>`<header><b class="logo">DATA DETECTIVE</b><small>${esc(me.sid)} ${esc(me.name)}</small>${me.role==='teacher'?'<a class="btn" href="teacher.html">선생님 화면</a>':''}<a class="btn push" href="#home">활동 목록</a><button id="out">로그아웃</button></header>`
