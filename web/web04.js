@@ -121,7 +121,7 @@ function web04(){
   const q=s.mine,left=Object.keys(W4.m).filter(i=>!w4Ok(s,i)).length
   page(top+`<div class="ok"><b>내 질문을 저장했습니다.</b> 12차시에서 자동으로 불러옵니다. 다시 쓰지 않아도 됩니다.</div>
   <section><h2>내 생활의 질문</h2><p class="quote"><b>${esc(q.q)}</b>\n${esc(q.why)}</p><p>${esc(q.type)} · 모을 데이터: ${esc(q.data)} · ${esc(q.graph)}</p><button id="ed">내 질문 고치기</button></section>
-  <section><h2>내가 푼 미션</h2><ul class="plain">${Object.keys(W4.m).filter(i=>w4Ok(s,i)).map(i=>`<li><b>${W4.m[i].q}</b><br>${W4.m[i].type} · ${esc(s.m[i].pick.calc)} · ${esc(s.m[i].pick.graph)}</li>`).join('')}</ul>${left?`<button id="mo" style="margin-top:8px">남은 미션 ${left}개 더 풀기</button>`:''}</section><a class="btn main" href="#home">나의 활동으로 가기</a>`)
+  <section><h2>내가 푼 미션</h2><ul class="plain">${Object.keys(W4.m).filter(i=>w4Ok(s,i)).map(i=>`<li><b>${W4.m[i].q}</b><br>${W4.m[i].type} · ${esc(s.m[i].pick.calc)} · ${esc(s.m[i].pick.graph)}</li>`).join('')}</ul>${left?`<button id="mo" style="margin-top:8px">남은 미션 ${left}개 더 풀기</button>`:''}</section>${nextBtn('web04')}`)
   $('ed').onclick=()=>go(mine);if(left)$('mo').onclick=()=>go(list)
  }
  s.done&&!draft('web04')?done():list()

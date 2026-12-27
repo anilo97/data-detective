@@ -28,7 +28,7 @@ function web08(edit){
  const old=rec.insight08?.data,top='<span class="tag">WEB-08 · 08차시</span><h1>소년과 소녀에게 답해 봅시다</h1>'+flow(4)
  if(old?.done&&edit!==true&&!draft('web08')){
   page(top+`<div class="ok"><b>나의 인사이트를 저장했습니다.</b> 3일차의 MY REPORT에도 자동으로 들어갑니다.</div>
-  <section><h2>나의 인사이트</h2>${w8Lines(rec.insight08).map(([n,t])=>`<div class="st"><h3>${n}</h3><p style="white-space:pre-wrap">${esc(t)}</p></div>`).join('')}<button id="ed">고치기</button></section><a class="btn main" href="#home">나의 활동으로 가기</a>`)
+  <section><h2>나의 인사이트</h2>${w8Lines(rec.insight08).map(([n,t])=>`<div class="st"><h3>${n}</h3><p style="white-space:pre-wrap">${esc(t)}</p></div>`).join('')}<button id="ed">고치기</button></section>${nextBtn('web08')}`)
   $('ed').onclick=()=>{web08(true);scrollTo(0,0)};return
  }
  const s=draft('web08')||(old?structuredClone(old):{region:'',rule:'',ev:[],why:'',limit:'',idea:'',done:false}),keep=()=>setDraft('web08',s)

@@ -14,7 +14,7 @@ function web06(edit){
  if(r&&!edit&&!draft('web06')){
   page(top+`<div class="ok"><b>최종 결정을 저장했습니다.</b> ${a?'첫 번째 결정과 비교: '+diff(a.umbrella,r.umbrella):''}</div>
   <section><h2>나의 세 번의 결정</h2>${before}${past('최종 결정',r,`Colab 분석 · ${esc(r.picks.map(p=>`${p.name}(${p.days}일, 우산 ${p.umb}개)`).join(', '))}`)}</section>
-  <section><h2>더 정확히 정하려면 필요한 데이터</h2><small>내 기준: ${esc(r.rule)}</small><p class="quote">${esc(r.need)}</p><button id="ed">최종 결정 고치기</button></section><a class="btn main" href="#home">나의 활동으로 가기</a>`)
+  <section><h2>더 정확히 정하려면 필요한 데이터</h2><small>내 기준: ${esc(r.rule)}</small><p class="quote">${esc(r.need)}</p><button id="ed">최종 결정 고치기</button></section>${nextBtn('web06')}`)
   $('ed').onclick=()=>{web06(true);scrollTo(0,0)};return
  }
  const s=draft('web06')||(r?structuredClone(r):{picks:[],umbrella:b?.umbrella??a?.umbrella??50,reason:'',rule:'',need:''})

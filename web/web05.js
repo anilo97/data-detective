@@ -69,7 +69,7 @@ function web05(){
  function done(){
   page(top+`<div class="ok"><b>사건 4개를 모두 해결했습니다.</b> 함께 변한다고 해서 원인이라고 바로 말할 수는 없습니다.</div>
   <section><h2>나의 추리</h2><ul class="plain">${A.map((c,i)=>{const x=s.c[c.id];return`<li><b>${c.name}</b><br>처음 ‘${esc(x.first)}’ → ${esc(x.clues.map(k=>c.clues[k]?.[0]).join(', '))} 확인 → <b>${c.short}</b></li>`}).join('')}</ul></section>
-  <section><h2>나만의 기준</h2><p>“A 때문에 B가 달라졌다”는 말을 들으면 가장 먼저 확인할 것:</p><p class="quote"><b>${esc(s.rule)}</b></p><div class="row"><button id="ed">기준 바꾸기</button><small>WEB-06에서 최종 결정을 할 때 다시 보여 줍니다.</small></div></section><a class="btn main" href="#home">나의 활동으로 가기</a>`)
+  <section><h2>나만의 기준</h2><p>“A 때문에 B가 달라졌다”는 말을 들으면 가장 먼저 확인할 것:</p><p class="quote"><b>${esc(s.rule)}</b></p><div class="row"><button id="ed">기준 바꾸기</button><small>WEB-06에서 최종 결정을 할 때 다시 보여 줍니다.</small></div></section>${nextBtn('web05')}`)
   $('ed').onclick=()=>go(list)
  }
  s.done&&!draft('web05')?done():list()

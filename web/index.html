@@ -1,8 +1,8 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 워크북 · DATA DETECTIVE</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261228">
 <div class="demo">시안입니다. 기록은 이 브라우저에만 저장됩니다. 실제로 쓰는 비밀번호는 넣지 마세요.</div>
 <main id="app"></main>
-<script src="config.js"></script><script src="store.js"></script><script src="web03.js"></script><script src="web04.js"></script><script src="web05.js"></script><script src="web06.js"></script><script src="colab.js"></script><script src="read.js"></script><script src="web07.js"></script><script src="web08.js"></script><script src="mine.js"></script><script src="lab.js"></script>
+<script src="config.js?v=20261228"></script><script src="store.js?v=20261228"></script><script src="web03.js?v=20261228"></script><script src="web04.js?v=20261228"></script><script src="web05.js?v=20261228"></script><script src="web06.js?v=20261228"></script><script src="colab.js?v=20261228"></script><script src="read.js?v=20261228"></script><script src="web07.js?v=20261228"></script><script src="web08.js?v=20261228"></script><script src="mine.js?v=20261228"></script><script src="lab.js?v=20261228"></script>
 <script>
 const app=document.getElementById('app'),$=id=>document.getElementById(id)
 const FORE='<div class="fore"><b>내일 예보</b><span>토요일</span><span>비</span><span>최고 29℃</span><span>8mm</span><span class="push">우산과 부채를 합쳐 100개 준비</span></div>'
@@ -14,7 +14,9 @@ const LIST=[
  ['3일차',[['3일차','나의 데이터 탐구','mine']]]]
 let me,rec
 const flow=i=>'<ol class="flow" aria-label="데이터 탐구 과정">'+STAGES.map((s,j)=>`<li${i===j?' aria-current="step"':''}>${s}</li>`).join('')+'</ol>'
-const head=()=>`<header><b class="logo">DATA DETECTIVE</b><small>${esc(me.sid)} ${esc(me.name)}</small>${me.role==='teacher'?'<a class="btn" href="teacher.html">선생님 화면</a>':''}<a class="btn push" href="#home">나의 활동</a><button id="out">로그아웃</button></header>`
+const head=()=>`<header><b class="logo">DATA DETECTIVE</b><small>${esc(me.sid)} ${esc(me.name)}</small>${me.role==='teacher'?'<a class="btn" href="teacher.html">선생님 화면</a>':''}<a class="btn push" href="#home">활동 목록</a><button id="out">로그아웃</button></header>`
+/* 화면 아래 단추: 활동 목록의 차례대로 다음 활동으로 간다. DATA LAB은 저장하지 않는 연습이라 건너뛴다. */
+const nextBtn=(k,main=true)=>{const a=LIST.flatMap(x=>x[1]).filter(x=>x[2]!=='lab'),n=a[a.findIndex(x=>x[2]===k)+1];return`<a class="btn${main?' main':''}" href="#${n[2]}">다음 활동: ${n[0]} ${n[1]} →</a>`}
 const draftKey=k=>'dd-draft-'+me.sid+'-'+k
 const draft=k=>JSON.parse(sessionStorage.getItem(draftKey(k))||'null')
 const setDraft=(k,v)=>v?sessionStorage.setItem(draftKey(k),JSON.stringify(v)):sessionStorage.removeItem(draftKey(k))
@@ -41,7 +43,7 @@ function auth(up){
 }
 const finished=k=>k==='mine'?mnDone(rec.mine?.data):k==='colab'?cDone(rec):k==='web08'?!!rec.insight08?.data.done:k==='web02'?rec.web02?.data.umbrella!=null:['web03','web04','web05','read','web07'].includes(k)?!!rec[k]?.data.done:!!rec[k]
 function home(){
- page(`<h1>${esc(me.name)} 탐정의 활동</h1>`+LIST.map(([d,a])=>`<section><h2>${d}</h2>${a.map(([n,t,k])=>k?k==='lab'?`<div class="item"><span>${n}</span><span>${t}</span><span class="push"><a class="btn" href="#lab">열기</a></span></div>`:`<div class="item"><span>${n}</span><span>${t}</span><span class="push">${finished(k)?'완료 ':''}<a class="btn${finished(k)?'':' main'}" href="#${k}">${finished(k)?'다시 보기':'시작하기'}</a></span></div>`:`<div class="item off"><span>${n}</span><span>${t}</span><span class="push">준비 중</span></div>`).join('')}</section>`).join(''))
+ page(`<h1>${esc(me.name)} 탐정의 활동 목록</h1>`+LIST.map(([d,a])=>`<section><h2>${d}</h2>${a.map(([n,t,k])=>k?k==='lab'?`<div class="item"><span>${n}</span><span>${t}</span><span class="push"><a class="btn" href="#lab">열기</a></span></div>`:`<div class="item"><span>${n}</span><span>${t}</span><span class="push">${finished(k)?'완료 ':''}<a class="btn${finished(k)?'':' main'}" href="#${k}">${finished(k)?'다시 보기':'시작하기'}</a></span></div>`:'').join('')}</section>`).join(''))
 }
 const picker=v=>`<div class="split"><div>우산<strong><span id="u">${v}</span>개</strong></div><div>부채<strong><span id="fa">${100-v}</span>개</strong></div></div>
  <input type="range" id="rg" min="0" max="100" value="${v}" aria-label="우산 수량"><div class="fine"><button type="button" id="mi" aria-label="우산 1개 줄이기">−1</button><label>우산 <input type="number" id="nb" min="0" max="100" value="${v}"> 개</label><button type="button" id="pl" aria-label="우산 1개 늘리기">+1</button></div>`
@@ -57,7 +59,7 @@ function web01(edit){
  const top=`<span class="tag">WEB-01 · 01차시</span><h1>내일 우산과 부채를 몇 개씩 준비할까요?</h1>${flow(0)}${FORE}`
  if(r&&!(edit&&!locked)){
   page(top+`<div class="ok"><b>첫 번째 결정을 저장했습니다.</b> 이 기록은 WEB-02와 WEB-06에서 자동으로 불러옵니다.</div>
-  <section><h2>나의 첫 번째 결정</h2><div class="bars">${bar('첫 번째',r.data.umbrella)}</div><p class="quote">${esc(r.data.reason)}</p>${locked?'<small>판매 기록을 열어 본 뒤에는 첫 번째 결정을 고칠 수 없습니다. 처음 생각과 나중 생각을 비교하기 위해서입니다.</small>':'<button id="ed">고치기</button>'}</section><a class="btn main" href="#web02">WEB-02로 가기</a>`)
+  <section><h2>나의 첫 번째 결정</h2><div class="bars">${bar('첫 번째',r.data.umbrella)}</div><p class="quote">${esc(r.data.reason)}</p>${locked?'<small>판매 기록을 열어 본 뒤에는 첫 번째 결정을 고칠 수 없습니다. 처음 생각과 나중 생각을 비교하기 위해서입니다.</small>':'<button id="ed">고치기</button>'}</section>${nextBtn('web01')}`)
   if(!locked)$('ed').onclick=()=>web01(true);return
  }
  const s=draft('web01')||(r?{...r.data}:{umbrella:50,reason:''})
@@ -80,7 +82,7 @@ function web02(edit){
  const r=rec.web02.data
  if(r.umbrella!=null&&!edit){
   page(top+`<div class="ok"><b>두 번째 결정을 저장했습니다.</b> ${diff(a.umbrella,r.umbrella)}</div><section><h2>두 결정 비교하기</h2><div class="bars">${bar('첫 번째',a.umbrella)}${bar('두 번째',r.umbrella)}</div></section>
-  <section><h2>나의 이유</h2><small>첫 번째</small><p class="quote">${esc(a.reason)}</p><small>두 번째 · 참고한 날 ${esc(r.days.join(', '))} · 살펴본 정보 ${esc(r.conds.join(', '))}</small><p class="quote">${esc(r.reason)}</p><button id="ed">두 번째 결정 고치기</button></section><a class="btn main" href="#home">나의 활동으로 가기</a>`)
+  <section><h2>나의 이유</h2><small>첫 번째</small><p class="quote">${esc(a.reason)}</p><small>두 번째 · 참고한 날 ${esc(r.days.join(', '))} · 살펴본 정보 ${esc(r.conds.join(', '))}</small><p class="quote">${esc(r.reason)}</p><button id="ed">두 번째 결정 고치기</button></section>${nextBtn('web02')}`)
   $('ed').onclick=()=>web02(true);return
  }
  const s=draft('web02')||(r.umbrella!=null?structuredClone(r):{umbrella:a.umbrella,days:[],conds:[],reason:''})

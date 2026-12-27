@@ -242,7 +242,7 @@ function colab(){
   <section><h2>2. 내려받은 파일을 고르세요</h2><p class="muted">Ctrl 키를 누른 채 고르면 여러 개를 한 번에 고를 수 있습니다. 하나씩 골라도 됩니다.</p><input type="file" id="fi" multiple aria-label="Colab 파일 고르기"><div role="status">${notes.map(t=>`<p class="err">${esc(t)}</p>`).join('')}</div></section>
   <section><h2>3. 답을 확인하고 저장하세요</h2>${Object.keys(C1).map(n=>{const d=wait[n]||rec[cKey(n)]?.data,all=C1[n].q.length,c=d&&cCount(n,d);return`<div class="nb"><b>${n}차시</b> ${C1[n].title}<br>${d?`<span class="${c<all?'hint':'okline'}">${all}칸 중 ${c}칸을 썼습니다.</span> <small>${wait[n]?'아직 저장하지 않았습니다.':'저장했습니다.'}</small><details><summary>내가 쓴 답 보기</summary>${cAll(n,d)}</details>`:'<small>아직 고르지 않았습니다.</small>'}</div>`}).join('')}
   ${keys.some(n=>cCount(n,wait[n])<C1[n].q.length)?'<p class="muted">빈칸이 있어도 저장할 수 있습니다. Colab에서 더 쓰고 저장한 뒤 다시 내려받아 고르면 새 답으로 바뀝니다.</p>':''}<p class="err" id="err" role="alert"></p>${keys.length?`<button class="main" id="sv" style="margin-top:9px">${keys.sort().join(', ')}차시 답 저장하기</button>`:''}</section>
-  <a class="btn${cDone(rec)&&!keys.length?' main':''}" href="#home">나의 활동으로 가기</a>`)
+  ${nextBtn('colab',cDone(rec)&&!keys.length)}`)
   $('fi').onchange=async e=>{
    notes=[]
    for(const f of e.target.files){

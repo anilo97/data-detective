@@ -47,7 +47,7 @@ function web03(again){
   page(top+`<div class="ok"><b>문제 6개를 모두 찾아 처리했습니다.</b> 이제 분석할 수 있는 데이터가 되었습니다.</div>
   <section><h2>나의 판단</h2><ul class="plain">${W3.issues.map(x=>{const f=r.first[x.id];return`<li><b>${x.name}</b><br>${f!==w3Right(x)?`처음: ${esc(x.opts[f]?.[0])} → `:''}${x.opts[w3Right(x)][0]}</li>`}).join('')}</ul></section>
   <section><h2>우산 계산 결과</h2>${w3Compare()}<p><b>내가 고른, 결과를 가장 크게 바꾼 문제:</b> ${esc(W3.issues.find(x=>x.id===r.big)?.name)}</p><p>${r.big==='out'?'표에서도 확인됩니다. ':'표를 다시 보세요. '}999를 63으로 고치자 평균이 142.6개에서 25.6개로 바뀌었습니다.</p><p class="muted">다른 문제는 우산 합계를 바꾸지 않지만, 날씨별·요일별로 비교하거나 기온을 계산할 때 결과를 바꿉니다.</p></section>
-  <div class="row"><a class="btn main" href="#home">나의 활동으로 가기</a><button id="ag">처음부터 다시 하기</button></div>`)
+  <div class="row">${nextBtn('web03')}<button id="ag">처음부터 다시 하기</button></div>`)
   $('ag').onclick=()=>{web03(true);scrollTo(0,0)};return
  }
  const s=draft('web03')||(r&&!r.done&&!again?structuredClone(r):{found:[],hints:0,clue:[],first:{},pick:{},big:''}),I=W3.issues

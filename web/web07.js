@@ -50,7 +50,7 @@ function web07(){
   page(top+`<div class="ok"><b>연습을 저장했습니다.</b></div>
   <section><h2>궁금증이 이렇게 바뀌었습니다</h2><small>${esc(d.scene)} · ${esc(d.view)}</small><p style="margin-top:10px"><b>처음 궁금증</b></p><p class="quote">${esc(d.first)}</p><p><b>데이터 탐구 질문</b> <small>${esc(d.type)}</small></p><p class="quote"><b>${esc(d.q)}</b></p><p><b>필요한 데이터</b> ${esc(d.data)} <small>${esc(d.how)}</small></p><button id="ed">고치기</button></section>
   ${r?.done?`<section><h2>내 책에서도 이렇게 합니다</h2><small>「${esc(r.book.t)}」을 읽고 궁금했던 점</small>${r.notes.map(n=>`<p class="quote">${esc(n.q)}</p>`).join('')}<p>3일차에는 이 궁금증으로 오늘 연습한 칸을 다시 채웁니다. 지금은 쓰지 않아도 됩니다.</p></section>`:''}
-  <a class="btn main" href="#home">나의 활동으로 가기</a>`)
+  ${nextBtn('web07')}`)
   $('ed').onclick=()=>go(form)
  }
  old?.done&&!draft('web07')?done():form()

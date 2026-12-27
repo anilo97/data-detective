@@ -43,7 +43,7 @@ function read(){
   if(!d())return choose()
   if(d().done&&edit!==true&&!draft('read')){
    page(top+`<div class="ok"><b>독서 기록을 저장했습니다.</b> 09차시에서 자동으로 불러옵니다. 다시 쓰지 않아도 됩니다.</div>${card()}
-   <section><h2>나의 독서 기록</h2>${d().notes.map(n=>`<div class="nb"><small>${esc(n.kind)}</small><p class="quote">${esc(n.s)}</p><small>궁금한 점</small><p class="quote">${esc(n.q)}</p></div>`).join('')}<button id="ed">고치거나 장면 더하기</button></section><a class="btn main" href="#home">나의 활동으로 가기</a>`)
+   <section><h2>나의 독서 기록</h2>${d().notes.map(n=>`<div class="nb"><small>${esc(n.kind)}</small><p class="quote">${esc(n.s)}</p><small>궁금한 점</small><p class="quote">${esc(n.q)}</p></div>`).join('')}<button id="ed">고치거나 장면 더하기</button></section>${nextBtn('read')}`)
    $('ch').onclick=()=>go(choose);$('ed').onclick=()=>go(()=>main(true));return
   }
   const s=draft('read')||{notes:d().notes.length?structuredClone(d().notes):[{s:'',kind:'',q:''}]},keep=()=>setDraft('read',s)
